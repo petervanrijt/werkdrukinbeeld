@@ -877,30 +877,6 @@ tr.jump:hover td { background: var(--accent-soft); }
   .document li.verdwijnt { background: color-mix(in srgb, var(--klaar) 20%, transparent); border-radius: 4px; transition: opacity .9s ease; opacity: .35; }
   .urgentblok { margin: 0; padding: 18px 48px 0; font-family: var(--font-body); }
   .urgentblok:focus { outline: none; }
-  .urgentblok-vlak {
-    border: 2px solid var(--urgent); border-radius: 10px;
-    background: var(--urgent-zacht); padding: 12px 18px 14px;
-  }
-  .urgentblok summary {
-    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px;
-    margin: 0; font-size: var(--fs-l); font-weight: 700; color: var(--urgent);
-    text-transform: uppercase; letter-spacing: .07em;
-  }
-  .urgentblok summary::-webkit-details-marker { display: none; }
-  .urgentblok summary::before {
-    content: ''; width: 7px; height: 7px; flex: none;
-    border-right: 2px solid var(--urgent); border-bottom: 2px solid var(--urgent);
-    transform: rotate(-45deg); transition: transform .15s;
-  }
-  .urgentblok details[open] summary::before { transform: rotate(45deg); }
-  .urgentblok details[open] summary { margin-bottom: 6px; }
-  .urgentblok summary span { font-weight: 500; text-transform: none; letter-spacing: normal; color: var(--grijs); }
-  .urgentblok ol { margin: 0; padding-left: 1.5em; }
-  .urgentblok li { padding: 5px 0; }
-  .urgentblok li::marker { color: var(--urgent); font-weight: 600; }
-  .urgentblok a { color: var(--inkt); text-decoration: none; font-size: var(--fs-l); }
-  .urgentblok a:hover .urgent-tekst { text-decoration: underline; }
-  .urgentblok .pad { display: block; font-size: var(--fs-s); color: var(--grijs); margin-top: 1px; }
 
   
   /* Tabbladen */
@@ -2552,6 +2528,24 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v342</span> Opgeruimd: vijf stukken code die nooit iets deden <span class="datum">28 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Je ziet niets veranderen. Op jouw verzoek is code weggehaald die nooit meer werd uitgevoerd of nooit iets uitmaakte: het deel dat het kader <i>Urgent</i> onder de index opbouwde (vervallen sinds v75; de knop <i>Alleen urgent</i> nam die rol over) met de opmaak van dat kader, een waarde die bij het vergelijken van regels werd bijgehouden maar nergens gelezen, drie toewijzingen bij het invoegen van links die daarna niet meer werden gebruikt, een voorrang voor opsommingspunten bij de knop Urgent die nooit kon gelden, en een factor 2 voor tweewekelijkse taken in de weekverdeling die nooit werd bereikt. Samen 61 regels.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: een nieuwe structuurtest bewaakt dat de vijf stukken wegblijven (hij faalt op v341 en op vijf kopieën waarin telkens één stuk is teruggezet). Voor de twee voorwaarden is met een proef nagegaan dat ze nooit iets deden: 200.000 aanroepen op 40.000 willekeurige documenten en 504 combinaties van frequentie en dagen. De vastgelegde uitkomsten van de werkdrukberekening, Document, de gegevensacties en Code omzetten zijn exact gelijk gebleven; de opmaak is in alle situaties gemeten en precies gelijk. Hulp niet geraakt.</li>
+      <li>Niet weggehaald: het kenmerk <code>data-geenwerkdruk</code> op koppen. De pagina leest het nergens, maar het staat in de vastgelegde uitkomsten van Document; weghalen vraagt dat die opnieuw worden vastgelegd. Ook het lege, verborgen element van het oude kader staat er nog.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v341</span> Eigenschapregel na een subpunt hoort bij de taak <span class="datum">28 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Een eigenschapregel op de inspringing van een taak (<code>- Uren: 3</code>) hoort nu bij die taak, ook als er subpunten tussen staan. Tot nu toe ging hij naar het laatste subpunt of naar de kop erboven: de taak telde dan stil zonder uren (of zonder frequentie, wanneer of categorie), een kop kon zelf een taak worden, en een subpunt kon een eigen taak worden of zijn eigen uren kwijtraken. Document (de markering van herkende tijd en het label <i>werkdruk: … ontbreekt</i>) leest hetzelfde.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: twee nieuwe, voor de varianten rond het voorbeeld (twee subpunten, een dieper subpunt, een subpunt dat zelf een taak is, een lege regel, onder een kop, een genummerde lijst, Frequentie, Wanneer en Categorie) en voor de markering; de bekende fout F-gat7 is geen todo meer. Ze falen op v340. De golden masters en de momentopnames zijn ongewijzigd. Hulp niet geraakt: <i>Je takenlijst aanleveren</i> beschreef dit al zo.</li>
+      <li>Nog bekend, niet gewijzigd: staat er een eigenschapregel onder een taak, dan wint die regel van wat je in <i>Taak bewerken</i> invult (pas je de uren aan in het venster, dan blijft de regel eronder gelden), en bij verplaatsen gaat een eigenschapregel zonder inspringing niet mee. Dat was bij de ingesprongen schrijfwijze al zo. Een eigenschapregel die minder inspringt dan alle punten erboven, gaat nog naar het laatste subpunt.</li>
+      <li>Handmatige actie: kijk in je takenlijst of je een eigenschapregel zonder inspringing hebt staan na een subpunt van een taak (bijvoorbeeld <code>- Uren: 3</code> na <code>&nbsp;&nbsp;- eerst cijfers verzamelen</code>). Die taak telt nu met die eigenschap mee; een kop of subpunt dat daardoor een taak was, is dat niet meer. Controleer in het tabblad Taken en in het weektotaal of het klopt.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v340</span> Sterretjes om alleen een spatie blijven staan <span class="datum">28 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Staan er sterretjes, streepjes of tildes om alleen een spatie in werkdruk.md of in een notitie (zoals <code>Typ * * hier</code>, <code>a __ __ b</code> of <code>** **</code>), dan is dat geen nadruk meer: je ziet de tekens gewoon. Tot nu toe werd het onzichtbare nadruk, en typte je in die alinea of dat punt, dan verdwenen de tekens uit het bestand. Dat geldt ook met twee spaties, een tab of een regeleinde ertussen, en in een kop, tabelcel, citaat en taak. Gewone nadruk, ook met spaties binnen de tekens (<code>_ los _</code>), blijft werken zoals het was.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: twee nieuwe (één in Node, één in de browser: typen in zo'n alinea, punt en taak, en opslaan) en de bekende fout F-spatie1 is geen todo meer; ze falen op v339. Eén momentopname is bewust opnieuw vastgelegd (het terugschrijven van opmaak over 600 gegenereerde alinea's): precies vijf gevallen veranderen, alle vijf van deze fout, en in alle vijf blijven de tekens nu staan. De golden masters zijn ongewijzigd. Hulp niet geraakt.</li>
+      <li>Gevonden in de proef met ingebouwde fouten op v339. Nog bekend, niet gewijzigd: een tab in een alinea die je bewerkt, wordt vier spaties; twee spaties in een kop of tabelcel die je bewerkt, worden er één; en het tabblad Taken haalt <code>** **</code>, <code>__ __</code> en <code>~~ ~~</code> uit de naam van een taak, terwijl Document ze nu toont.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v339</span> Notities zonder map via de gegevenslaag <span class="datum">25 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Werk je zonder map (geen map gekozen, het voorbeeld, of een map die de browser alleen laat lezen), dan lopen je notities en hun versies nu via dezelfde vaste weg als met een map. Tot v338 hield het notitievenster daarvoor een eigen geheugen bij, met eigen stappen voor opslaan, afvinken en Code omzetten. Verder zie je geen verschil, op één randgeval na: een versie van een notitie die niet op een regeleinde eindigde, krijgt er nu een, net als met een map. Daardoor kan de telling bij Versies één regel anders zijn, en geeft Terugzetten één regeleinde extra.</li>
       <li>Ook gelijkgetrokken met de werking met een map: het rapport van Code omzetten zegt bij een code die alleen een versiebestand heeft <i>bestaan al versies</i> in plaats van <i>notities (leeg)</i>.</li>
@@ -5566,7 +5560,7 @@ WIB.gegevens = (function () {
       if (a0 >= a1 || b0 >= b1) return;
       const tel = new Map();
       for (let i = a0; i < a1; i++) { const t = tel.get(oud[i]) || { a: 0, b: 0, i: -1 }; t.a++; t.i = i; tel.set(oud[i], t); }
-      for (let j = b0; j < b1; j++) { const t = tel.get(nieuw[j]); if (t) { t.b++; t.j = j; } }
+      for (let j = b0; j < b1; j++) { const t = tel.get(nieuw[j]); if (t) t.b++; }
       const uniek = [];
       for (let j = b0; j < b1; j++) { const t = tel.get(nieuw[j]); if (t && t.a === 1 && t.b === 1) uniek.push([t.i, j]); }
       if (uniek.length) {
@@ -7240,8 +7234,9 @@ function eigenschapDoel(isList, indent, liStack, lastHeading, lastNonProp) {
   let target = null;
   if (isList) {
     for (let i = liStack.length - 1; i >= 0; i--) if (liStack[i].indent < indent) { target = liStack[i].node; break; }
-    if (!target && lastNonProp && lastNonProp.kind === 'li' && lastNonProp.indent === indent &&
-      (!lastHeading || lastNonProp.line > lastHeading.line)) target = lastNonProp;
+    // v341: het vorige lijstpunt op dezelfde inspringing, ook als er subpunten tussen staan (tot v340 alleen het allerlaatste
+    // lijstpunt, zodat "- Uren: 3" na een subpunt bij dat subpunt kwam). liStack begint na elke kop opnieuw.
+    if (!target) for (let i = liStack.length - 1; i >= 0; i--) if (liStack[i].indent === indent) { target = liStack[i].node; break; }
     if (!target) target = lastHeading || lastNonProp;
   } else {
     target = lastNonProp;
@@ -7722,7 +7717,7 @@ function weekGewicht(task, w, L, win, days, wd) {
     const single = ['nth', 'eerstedag', 'laatstedag'].includes(w.pos) || (w.dows && (w.dows.size === 1 || task.freq === '2week'));
     if (single) weight = 1;
     else if (w.dows) {
-      const perWeek = [...w.dows].filter(d => wd.includes(d)).length * (task.freq === '2week' ? 2 : 1);
+      const perWeek = [...w.dows].filter(d => wd.includes(d)).length;
       if (perWeek) weight = Math.min(1, L.filter(i => days[i].isWork).length / perWeek);
     }
   }
@@ -7963,15 +7958,20 @@ WIB.kern.document = (function () {
   // Het kenmerk komt er pas aan het eind in (via \u0002 en \u0003): een _ in een kenmerk zou de regels voor _ hinderen.
   // v331: staat er witruimte binnen de tekens (_ los _, ** vet **; dat is hier gewoon nadruk), dan krijgt het element
   // data-rand (via \u0004), zodat die witruimte bij terugzetten binnen de tekens blijft (zie omhul).
+  // v340: staat er tussen de tekens alleen witruimte (* *, __ __, ~~ ~~, ook een tab of een regeleinde), dan is dat geen nadruk
+  // (zoals in CommonMark): de tekens blijven gewone tekst. Voorheen werd dat <em> </em>, en bij typen in de alinea gingen de
+  // tekens uit het bestand verloren. Elke regel vindt dezelfde plekken als voorheen; alleen kan een latere regel zo'n teken dat
+  // tekst blijft nog lezen (in *a ** ** b wordt *a * schuin). Wat je niet aanraakt, blijft teken voor teken in het bestand.
   function nadruk(s) {
     const rand = function (t) { return /^\s|\s$/.test(t) ? '\u0004' : ''; };
+    const leeg = function (t) { return !/\S/.test(t); };
     s = s.replace(/!!(?=\S)([^\n]*?\S)!!/g, '<span class="urgent">$1</span>');
-    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, function (_, t) { return '<strong><em' + rand(t) + '>' + t + '</em></strong>'; });
-    s = s.replace(/\*\*([^*]+)\*\*/g, function (_, t) { return '<strong' + rand(t) + '>' + t + '</strong>'; });
-    s = s.replace(/__([^_]+)__/g, function (_, t) { return '<strong\u0003' + rand(t) + '>' + t + '</strong>'; });
-    s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, function (_, v, t) { return v + '<em' + rand(t) + '>' + t + '</em>'; });
-    s = s.replace(/(^|[^_\w])_([^_\n]+)_(?!\w)/g, function (_, v, t) { return v + '<em\u0002' + rand(t) + '>' + t + '</em>'; });
-    s = s.replace(/~~([^~]+)~~/g, function (_, t) { return '<del' + rand(t) + '>' + t + '</del>'; });
+    s = s.replace(/\*\*\*([^*]+)\*\*\*/g, function (_, t) { return leeg(t) ? _ : '<strong><em' + rand(t) + '>' + t + '</em></strong>'; });
+    s = s.replace(/\*\*([^*]+)\*\*/g, function (_, t) { return leeg(t) ? _ : '<strong' + rand(t) + '>' + t + '</strong>'; });
+    s = s.replace(/__([^_]+)__/g, function (_, t) { return leeg(t) ? _ : '<strong\u0003' + rand(t) + '>' + t + '</strong>'; });
+    s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\w)/g, function (_, v, t) { return leeg(t) ? _ : v + '<em' + rand(t) + '>' + t + '</em>'; });
+    s = s.replace(/(^|[^_\w])_([^_\n]+)_(?!\w)/g, function (_, v, t) { return leeg(t) ? _ : v + '<em\u0002' + rand(t) + '>' + t + '</em>'; });
+    s = s.replace(/~~([^~]+)~~/g, function (_, t) { return leeg(t) ? _ : '<del' + rand(t) + '>' + t + '</del>'; });
     return s.replace(/\u0002/g, ' data-md="_"').replace(/\u0003/g, ' data-md="__"').replace(/\u0004/g, ' data-rand=""');
   }
   function inline(tekst) {
@@ -8112,7 +8112,7 @@ WIB.kern.document = (function () {
     while ((m = re.exec(html))) {
       const van = +m[2], t = /\bdata-tot="(\d+)"/.exec(m[0]), tot = t ? +t[1] : van;
       if (van > nr || tot < nr) continue;
-      if (!beste || van > beste.nr || (van === beste.nr && m[1] === 'li')) beste = { nr: van, tot: tot };
+      if (!beste || van > beste.nr) beste = { nr: van, tot: tot };
     }
     return beste;
   }
@@ -9102,7 +9102,7 @@ WIB.kern.document = (function () {
       const vorige = begin > 0 ? t.slice(regelBegin(begin - 1), begin - 1) : '', volgende = eind < t.length ? t.slice(eind + 1, regelEind(eind + 1)) : '';
       return { op: begin, tekst: (vorige && !isLeeg(vorige) ? leeg + '\n' : '') + citaat + L + (volgende && !isLeeg(volgende) ? '\n' + leeg : ''), regel: nrVan(begin) + (vorige && !isLeeg(vorige) ? 1 : 0) };
     }
-    if (los) { eind = t.replace(/\n+$/, '').length; begin = regelBegin(eind); }
+    if (los) eind = t.replace(/\n+$/, '').length;
     else if (!kop.test(regel)) {
       // een alinea of tabel: tot de laatste regel ervan; in of op het begin van een codeblok: tot het afsluitende hek
       const hekken = t.slice(0, begin).split('\n').filter(function (x) { return hek.test(x); }).length;
@@ -9110,9 +9110,9 @@ WIB.kern.document = (function () {
       if (inCode || !hek.test(regel)) {
         while (eind < t.length) {
           const vb = eind + 1, ve = regelEind(vb), v = t.slice(vb, ve);
-          if (inCode) { begin = vb; eind = ve; if (hek.test(v)) break; continue; }
+          if (inCode) { eind = ve; if (hek.test(v)) break; continue; }
           if (isLeeg(v) || kop.test(v) || rePuntBegin.test(v) || hek.test(v)) break;
-          begin = vb; eind = ve;
+          eind = ve;
         }
       }
     }
@@ -10286,45 +10286,15 @@ WIB.kern.document = (function () {
 
   /* ---------- Urgent-kader onder de index ---------- */
   const urgentblok = document.getElementById('urgentblok');
-  let urgentOpen = false; // kader opent standaard ingeklapt; de stand blijft bewaard bij verversen
   function bouwUrgent() {
     urgentblok.innerHTML = '';
-    const items = [];
     doc.querySelectorAll('.urgent').forEach(function (el, n) {
       el.id = 'urgent-item-' + (n + 1);
       const li = el.closest('li.taak');
       const vakje = li && li.querySelector(':scope > input[type="checkbox"]');
-      if (vakje && vakje.checked) { el.classList.add('afgerond'); return; } // afgevinkt: niet meer urgent
-      items.push(el);
+      if (vakje && vakje.checked) el.classList.add('afgerond'); // afgevinkt: niet meer urgent
     });
     urgentblok.hidden = true; // het kader is vervallen (v75): de knop "Alleen urgent" neemt die rol over
-    if (!items.length || true) return;
-    const vlak = document.createElement('details'); vlak.className = 'urgentblok-vlak';
-    vlak.open = urgentOpen;
-    vlak.addEventListener('toggle', function () { urgentOpen = vlak.open; });
-    const kop = document.createElement('summary'); kop.textContent = 'Urgent';
-    const aantal = document.createElement('span'); aantal.textContent = items.length + (items.length === 1 ? ' item' : ' items');
-    kop.appendChild(aantal);
-    const lijst = document.createElement('ol');
-    items.forEach(function (el) {
-      let pad = [], sec = el.closest('.sectie');
-      while (sec) { pad.unshift(kopVan(sec).getAttribute('data-titel')); sec = sec.parentNode.closest('.sectie'); }
-      let tekst = el.textContent.replace(/\s+/g, ' ').trim();
-      if (tekst.length > 220) tekst = tekst.slice(0, 217).trim() + '…';
-      const li = document.createElement('li');
-      const a = document.createElement('a'); a.href = '#' + el.id;
-      const t = document.createElement('span'); t.className = 'urgent-tekst'; t.textContent = tekst;
-      a.appendChild(t);
-      if (pad.length) {
-        const p = document.createElement('span'); p.className = 'pad'; p.textContent = pad.join(' › ');
-        a.appendChild(p);
-      }
-      li.appendChild(a);
-      lijst.appendChild(li);
-    });
-    vlak.appendChild(kop); vlak.appendChild(lijst);
-    urgentblok.appendChild(vlak);
-    urgentblok.hidden = false;
   }
 
   /* ---------- 2. Voortgang van taken ---------- */
