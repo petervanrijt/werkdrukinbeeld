@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <!--
   Werkdruk in beeld.
-  Beveiliging: deze pagina mag met niets buiten zichzelf praten.
+  Beveiliging: deze pagina mag met niets buiten zichzelf praten, met één uitzondering (v350, hieronder).
   - default-src 'none'   : geen enkele externe bron (scripts, fonts, fetch, XHR, websockets, frames)
   - img-src data:        : alleen afbeeldingen die letterlijk in het bestand zitten (data-URI)
-  - connect-src 'none'   : geen netwerkverzoeken vanuit JavaScript (bestanden gaan via de bestandstoegang van de browser)
+  - connect-src          : alleen het ene vaste adres bij GitHub (exact dit pad) voor Controleren op een nieuwe versie (v350):
+                           alleen na een klik op de knop in de zijbalk of met de instelling die standaard uit staat. Verder
+                           geen netwerkverzoeken vanuit JavaScript (bestanden gaan via de bestandstoegang van de browser).
   - form-action 'none'   : geen formulieren die ergens naartoe kunnen posten
   Er wordt bovendien geen localStorage, IndexedDB, cookie of sessionStorage gebruikt; alles staat in
   de bestanden in de gekozen map, of in het geheugen van dit tabblad.
@@ -41,7 +43,7 @@
   - HTML die in code wordt opgebouwd, gaat altijd door WIB.hulp.esc (of de lokale naam esc/escapeHtml).
 -->
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src https://api.github.com/repos/petervanrijt/werkdrukinbeeld/commits; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Werkdruk in beeld</title>
@@ -1564,7 +1566,7 @@ body {
 :root[data-stijl="crazy"] .overlay { background: color-mix(in srgb, var(--accent) 30%, rgba(8, 4, 24, .6)); backdrop-filter: blur(3px); }
 :root[data-stijl="crazy"] .modal { border: 2px solid var(--rand); box-shadow: 8px 8px 0 var(--pop-1), 16px 16px 0 var(--pop-2); }
 :root[data-stijl="crazy"] #toast { background: var(--pop-2); color: var(--pop-ink); border: 2px solid var(--pop-ink); box-shadow: 4px 4px 0 var(--pop-1); }
-:root[data-stijl="crazy"] #lic-melding, :root[data-stijl="crazy"] #na-melding { border: 2px solid var(--rand); box-shadow: var(--slag-l) var(--pop-5); }
+:root[data-stijl="crazy"] #lic-melding, :root[data-stijl="crazy"] #na-melding, :root[data-stijl="crazy"] #versie-melding { border: 2px solid var(--rand); box-shadow: var(--slag-l) var(--pop-5); }
 :root[data-stijl="crazy"] .wd-badge { border-radius: var(--radius-pill); }
 :root[data-stijl="crazy"] .nr-label { transition: transform .16s cubic-bezier(.34, 1.56, .64, 1); }
 :root[data-stijl="crazy"] .nr-label:hover { transform: rotate(-3deg) scale(1.08); }
@@ -1859,12 +1861,15 @@ body {
 /* v349: de ballonnetjes rechtsonder boven elkaar (Na een update boven dat van de licenties), zonder overlap; tot v348 stond
    #lic-melding hier zelf vast */
 #ballonnen { position: fixed; right: 18px; bottom: 18px; z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-#lic-melding, #na-melding { max-width: 380px; background: var(--surface); color: var(--ink);
+#lic-melding, #na-melding, #versie-melding { max-width: 380px; background: var(--surface); color: var(--ink);
   border: 1px solid var(--line-strong); border-left: 5px solid var(--urg); border-radius: var(--radius-l); box-shadow: var(--shadow), 0 10px 30px rgba(0,0,0,.18); padding: 14px 16px; font-size: var(--fs-l); }
 #lic-melding.alleen-binnenkort { border-left-color: var(--warn); }
-#na-melding { border-left-color: var(--accent); }
-#lic-melding p, #na-melding p { margin: 0 0 10px; }
-#lic-melding .knoppen, #na-melding .knoppen { display: flex; gap: 8px; }
+#na-melding, #versie-melding { border-left-color: var(--accent); }
+#lic-melding p, #na-melding p, #versie-melding p { margin: 0 0 10px; }
+#lic-melding .knoppen, #na-melding .knoppen, #versie-melding .knoppen { display: flex; gap: 8px; }
+/* v350: een nieuwe versie op GitHub: altijd bovenaan de stapel, ook als de andere ballonnetjes er later bij komen */
+#versie-melding { order: -1; }
+#versie-melding a.knop { text-decoration: none; }
 
 /* ---------- Telefoon: vensters en licentiedatum ---------- */
 
@@ -2146,20 +2151,22 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 #hoofd { margin-left: var(--zijbalk); --sleep-plek: fixed; --sleep-rand: var(--sleep-boven, calc(var(--balkhoogte, 56px) + 12px)) 12px 12px calc(var(--zijbalk) + 12px); --sleep-laag: 60; }
 .zijbalk .tabgroep { display: flex; flex-direction: column; align-items: stretch; gap: 1px; border: 0; background: transparent; padding: 0; border-radius: 0; }
 .zijbalk .gebiedsnaam { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 0 14px 4px; white-space: nowrap; }
-.zijbalk button[role="tab"] {
+.zijbalk button[role="tab"], .zijbalk .zb-actie {
   display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
   font: inherit; font-size: var(--fs-l); font-weight: 700; color: var(--muted);
   background: transparent; border: 0; border-radius: var(--radius-pill); padding: 5px 13px 5px 14px; cursor: pointer; white-space: nowrap;
 }
-.zijbalk button[role="tab"]:hover:not([aria-selected="true"]) { color: var(--ink); }
+.zijbalk button[role="tab"]:hover:not([aria-selected="true"]), .zijbalk .zb-actie:hover:not(:disabled) { color: var(--ink); }
 .zijbalk button[role="tab"][aria-selected="true"] { background: var(--ink); color: var(--surface); }
-.zijbalk button[role="tab"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.zijbalk button[role="tab"]:focus-visible, .zijbalk .zb-actie:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* nog niet beschikbaar (Mindmap en Bewerken vóór het laden; v136): wel zichtbaar, niet te kiezen */
 .zijbalk button[role="tab"]:disabled { opacity: .42; cursor: not-allowed; }
+/* v350: Nieuwe versie? (een knop, geen tabblad) terwijl de controle loopt */
+.zijbalk .zb-actie:disabled { opacity: .6; cursor: progress; }
 .zijbalk button[role="tab"]:disabled:hover { color: var(--muted); }
 :root[data-stijl="papier"] .zijbalk button[role="tab"][aria-selected="true"], :root[data-stijl="zacht"] .zijbalk button[role="tab"][aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
 :root[data-stijl="compact"] .zijbalk { padding-top: 5px; padding-bottom: 6px; }
-:root[data-stijl="compact"] .zijbalk button[role="tab"] { padding: 3px 10px; font-size: var(--fs-m); }
+:root[data-stijl="compact"] .zijbalk button[role="tab"], :root[data-stijl="compact"] .zijbalk .zb-actie { padding: 3px 10px; font-size: var(--fs-m); }
 .zijbalk .tab-ikoon { width: 18px; height: 18px; flex: none; }
 .zijbalk .tab-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* v197: de menuopties in Instellingen, per groep */
@@ -2186,7 +2193,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
   html[data-zijbalk="ingeklapt"] .zijbalk { padding-left: 8px; padding-right: 8px; }
   html[data-zijbalk="ingeklapt"] .zijbalk .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   html[data-zijbalk="ingeklapt"] .zijbalk .gebiedsnaam { font-size: 0; padding: 0; height: 1px; margin: 2px 6px 4px; background: var(--line); }
-  html[data-zijbalk="ingeklapt"] .zijbalk button[role="tab"], html[data-zijbalk="ingeklapt"] .zijbalk .zijbalk-wissel { justify-content: center; padding-left: 0; padding-right: 0; }
+  html[data-zijbalk="ingeklapt"] .zijbalk button[role="tab"], html[data-zijbalk="ingeklapt"] .zijbalk .zb-actie, html[data-zijbalk="ingeklapt"] .zijbalk .zijbalk-wissel { justify-content: center; padding-left: 0; padding-right: 0; }
   html[data-zijbalk="ingeklapt"] .zijbalk .zijbalk-wissel svg { transform: scaleX(-1); }
 }
 
@@ -2243,7 +2250,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
   .zijbalk .zijbalk-wissel { display: none; }
   .zijbalk .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .zijbalk .gebiedsnaam { font-size: 0; padding: 0; height: 1px; margin: 2px 4px 4px; background: var(--line); }
-  .zijbalk button[role="tab"] { justify-content: center; padding-left: 0; padding-right: 0; }
+  .zijbalk button[role="tab"], .zijbalk .zb-actie { justify-content: center; padding-left: 0; padding-right: 0; }
   .zijbalk .zb-kaart { justify-content: center; padding: 6px 0; background: transparent; border-color: transparent; }
   .zijbalk .zb-stip { display: block; }
   .zijbalk .zb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -2277,8 +2284,8 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 :root[data-stijl="crazy"] .zijbalk { border-right: 2px solid var(--rand); background-image: linear-gradient(180deg, color-mix(in srgb, var(--pop-2) 20%, var(--bg)), var(--bg) 45%, color-mix(in srgb, var(--pop-3) 14%, var(--bg))); }
 :root[data-stijl="crazy"] .zijbalk .tabgroep:nth-of-type(4n+1) .gebiedsnaam { color: var(--ver); }
 :root[data-stijl="crazy"] .zijbalk .tabgroep:nth-of-type(4n+2) .gebiedsnaam { color: var(--accent); }
-:root[data-stijl="crazy"] .zijbalk button[role="tab"], :root[data-stijl="crazy"] .zijbalk .zijbalk-wissel { border: 2px solid transparent; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), background-color .18s, color .18s, box-shadow .18s; }
-:root[data-stijl="crazy"] .zijbalk button[role="tab"]:hover:not([aria-selected="true"]):not(:disabled) { transform: translateX(3px) rotate(-1.5deg); background: var(--surface); border-color: var(--rand); }
+:root[data-stijl="crazy"] .zijbalk button[role="tab"], :root[data-stijl="crazy"] .zijbalk .zb-actie, :root[data-stijl="crazy"] .zijbalk .zijbalk-wissel { border: 2px solid transparent; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), background-color .18s, color .18s, box-shadow .18s; }
+:root[data-stijl="crazy"] .zijbalk button[role="tab"]:hover:not([aria-selected="true"]):not(:disabled), :root[data-stijl="crazy"] .zijbalk .zb-actie:hover:not(:disabled) { transform: translateX(3px) rotate(-1.5deg); background: var(--surface); border-color: var(--rand); }
 :root[data-stijl="crazy"] .zijbalk button[role="tab"][aria-selected="true"] { background: var(--pop-2); color: var(--pop-ink); border-color: var(--rand); box-shadow: var(--slag-s) var(--slag-kleur); transform: rotate(-1deg); }
 :root[data-stijl="crazy"] .zijbalk .zijbalk-wissel { border-color: var(--rand); }
 @media (prefers-reduced-motion: no-preference) {
@@ -2377,6 +2384,8 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <div class="tabgroep" data-gebied="Over">
       <span class="gebiedsnaam" aria-hidden="true">Over</span>
       <button type="button" role="tab" id="tab-releasenotes" aria-selected="false" aria-controls="releasenotes" tabindex="-1" title="Release notes"><svg class="tab-ikoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg><span class="tab-label">Release notes</span></button>
+      <!-- v350: geen tabblad, maar een knop: vraagt alleen na een klik bij GitHub op of er een nieuwere versie is -->
+      <button type="button" class="zb-actie" id="versiecontrole" data-act="versie-controle" title="Controleer op een nieuwe versie: de pagina vraagt dan één keer bij GitHub op wat de nieuwste versie is" aria-label="Controleer op nieuwe versie"><svg class="tab-ikoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/><path d="M12 8v7M9 12l3 3 3-3"/></svg><span class="tab-label">Nieuwe versie?</span></button>
     </div>
     <!-- de bron: welk bestand of welke map, wanneer opgeslagen, en of wijzigingen vanzelf verschijnen (v153; stond in de balk) -->
     <div class="zijbalk-bron" id="zijbalkbron" hidden>
@@ -2408,7 +2417,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <div class="fout" id="fout" role="alert"></div>
     </div>
     <div class="uitleg">
-      <p>De pagina werkt volledig lokaal op je computer, ook zonder internet. Je gegevens worden opgeslagen in tekstbestanden in <a href="https://markdownformatting.com/cheat-sheet" target="_blank" rel="noopener noreferrer nofollow">Markdown</a> formaat. De pagina gebruikt geen externe bibliotheken. Een ingebouwde beveiligingsregel blokkeert elke poging van de pagina om gegevens op te halen of te versturen. De pagina slaat niets op in de browser: geen cookies en geen browseropslag. Na het sluiten van het tabblad vervalt de toegang tot de map; niet opgeslagen wijzigingen gaan verloren.</p>
+      <p>De pagina werkt volledig lokaal op je computer, ook zonder internet. Je gegevens worden opgeslagen in tekstbestanden in <a href="https://markdownformatting.com/cheat-sheet" target="_blank" rel="noopener noreferrer nofollow">Markdown</a> formaat. De pagina gebruikt geen externe bibliotheken. Een ingebouwde beveiligingsregel blokkeert elke poging van de pagina om gegevens op te halen of te versturen; alleen als je erom vraagt, mag ze bij GitHub opvragen of er een nieuwe versie is. De pagina slaat niets op in de browser: geen cookies en geen browseropslag. Na het sluiten van het tabblad vervalt de toegang tot de map; niet opgeslagen wijzigingen gaan verloren.</p>
       <p>In Edge of Chrome leest en schrijft de pagina rechtstreeks in de map. Wijzigingen van buitenaf verschijnen direct of binnen enkele seconden. In Firefox en Safari heeft de pagina alleen leesrechten op de map; sla wijzigingen op via Downloaden.</p>
       <p>Druk op <kbd>?</kbd> voor sneltoetsen, opmaakcodes en uitleg van alle onderdelen.</p>
     </div>
@@ -2533,6 +2542,14 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v350</span> Controleren op een nieuwe versie <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>In de zijbalk staat onder Release notes de knop <i>Nieuwe versie?</i>. Klik je erop, dan vraagt de pagina één keer bij GitHub op wat de nieuwste versie van Werkdruk in beeld is. Is er een nieuwere, dan verschijnt rechtsonder, boven de andere ballonnetjes, bijvoorbeeld <i>Nieuwe versie: v352 staat op GitHub; je gebruikt v350.</i>, met <i>Naar GitHub</i> en <i>Sluiten</i>. Download het bestand daar en zet het zelf in de plaats van je huidige: de pagina werkt zichzelf niet bij. Heb je de nieuwste, dan zie je <i>Je gebruikt de nieuwste versie (v350).</i> Lukt het niet (geen verbinding of geblokkeerd op je werkplek, te vaak gevraagd, een onleesbaar antwoord of geen antwoord binnen 8 seconden), dan zegt een melding waarom; er is dan niets aan de hand.</li>
+      <li><span class="soort nieuw">nieuw</span>In Instellingen staat de schakelaar <i>Bij het openen controleren op een nieuwe versie</i>, standaard uit. Zet je hem aan, dan controleert de pagina elke keer dat je haar opent, zodra je de map hebt gekozen, één keer; alleen een nieuwere versie komt dan in beeld, en op een afgesloten werkplek mislukt het stil. Niet opnieuw bij Opnieuw inladen of een andere map, en aanzetten doet pas iets bij het volgende openen van de pagina. In instellingen.md komt dan <code>- Bij het openen controleren op een nieuwe versie: aan</code>; zolang je de schakelaar niet omzet, verandert je instellingen.md niet.</li>
+      <li><span class="soort nieuw">nieuw</span>Dit is de enige verbinding die de pagina zelf maakt, en alleen als je erom vraagt; het is een bewuste uitzondering op de regel dat de pagina geen netwerkverkeer heeft. Eén vast adres bij GitHub, zonder cookies of verwijzing, en er gaat niets van je bestanden, instellingen of mapnaam mee; GitHub ziet, zoals bij elke website, je IP-adres. De pagina leest alleen het versienummer: ze downloadt niets en werkt zichzelf nooit bij. De beveiligingsregel (Content-Security-Policy) laat precies dat ene adres toe en blokkeert al het andere, zoals tot nu toe. De tekst op het startscherm en in de hulp over je gegevens is hierop aangepast.</li>
+      <li>Tests: zeven nieuwe zonder browser (precies één netwerkaanroep naar één vast adres en de beveiligingsregel met dat ene pad, geen ander adres in de code, het versienummer uit het antwoord, de uitkomst en de meldingen, de instelling heen en terug en de leesvarianten, en dat het laden van de pagina niets opvraagt) en zeven in een echte browser met een nagebootste verbinding (geen enkele aanroep met de standaardinstellingen, de knop, het ballonnetje op 1400 en 420 breed, de melding bij dezelfde of een oudere versie, geen verbinding, te vaak gevraagd, onzin en een antwoord dat niet komt, de schakelaar aan en uit, en dat de beveiligingsregel andere adressen tegenhoudt); ze falen op v349. De tests doen zelf nooit een echt verzoek. Golden masters en momentopnames zijn ongewijzigd. Hulp bijgewerkt: <i>De balk en de tabbladen</i> en <i>Je gegevens</i>.</li>
+      <li>Gezien, niet gewijzigd: door de extra knop past de zijbalk op een venster van ongeveer 900 px hoog en 1000 px breed niet meer helemaal; hij schuift dan 29 px en de kaart <i>Bron</i> zakt deels uit beeld (de zijbalk kon al schuiven).</li>
+      <li>Handmatige actie: geen. De controle staat uit tot je op de knop klikt of de schakelaar aanzet.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v349</span> Een ballonnetje als er na een update iets na te lopen is <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>Vindt Tekstcontrole in de soort <i>Na een update</i> waarschuwingen (plekken die horen bij een handmatige actie uit de release notes), dan verschijnt na het openen van de map, het voorbeeld of een bestand, en na <i>Opnieuw inladen</i>, rechtsonder een ballonnetje zoals dat van de licenties, bijvoorbeeld <i>Na een update: 3 plekken om na te lopen (v347, v341).</i> Staan beide er, dan staat dit ballonnetje boven dat van de licenties. Tips (zoals een jaartal bij <i>wanneer</i>, v220, en een licentie met een afvinkvakje, v282) staan wel in Tekstcontrole, maar geven geen ballonnetje. De controle loopt alleen deze soort na, ook als Tekstcontrole niet open is, en maakt het openen van de map niet merkbaar trager. Staat <i>Tekstcontrole na een update</i> uit, dan komt er geen ballonnetje.</li>
       <li><span class="soort nieuw">nieuw</span>Het ballonnetje heeft drie knoppen: <i>Bekijk</i> opent Tekstcontrole met de soort <i>Na een update</i> gekozen; <i>Nagelopen</i> legt vast dat je alles tot en met deze versie hebt nagelopen; <i>Sluiten</i> haalt het alleen deze keer weg. Na <i>Nagelopen</i> staat in instellingen.md onder <i>Weergave</i> de regel <code>- Nagelopen tot en met: v349</code>: de bevindingen tot en met die versie staan dan niet meer in Tekstcontrole en geven geen ballonnetje meer. Vindt een latere versie iets nieuws, dan verschijnen die bevindingen en het ballonnetje vanzelf weer. Dezelfde knop <i>Nagelopen</i> staat in Tekstcontrole als je de soort <i>Na een update</i> kiest en er bevindingen zijn.</li>
@@ -4534,7 +4551,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
-      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): uren, parttimedag, verlof, feestdagen, geboorteverlof, weergave (waaronder <i>Herkende tijd in taken</i>: hoe Document laat zien wat de pagina als tijd leest, en <i>Tekstcontrole na een update</i>: of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>), historie en codes voor notities. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Het venster heeft twee delen: <i>Algemeen</i> geldt voor elk jaar; <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Onderaan staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof. werkdruk.md, je notities en de historie blijven staan. Je klikt twee keer om te bevestigen.</li>
+      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): uren, parttimedag, verlof, feestdagen, geboorteverlof, weergave (waaronder <i>Herkende tijd in taken</i>: hoe Document laat zien wat de pagina als tijd leest, en <i>Tekstcontrole na een update</i>: of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>, en <i>Bij het openen controleren op een nieuwe versie</i>: standaard uit, zie <i>Je gegevens</i>), historie en codes voor notities. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Het venster heeft twee delen: <i>Algemeen</i> geldt voor elk jaar; <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Onderaan staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof. werkdruk.md, je notities en de historie blijven staan. Je klikt twee keer om te bevestigen.</li>
       <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd.</li>
       <li><b>Vergrootglas</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): zoeken in alles, zie <i>Zoeken in alles</i>.</li>
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
@@ -4543,7 +4560,8 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>Op een smal scherm (telefoon) staan de knoppen achter <b>☰</b>, staat de titel op een eigen regel en is de zijbalk altijd een smalle strook met icoontjes.</li>
     </ul>
     <h4>De tabbladen</h4>
-    <p>De tabbladen staan in de <b>zijbalk</b> links, gegroepeerd per werkgebied: <i>Overzicht</i> (Document, Mindmap, Tekstcontrole, en Totaaloverzicht en Bewerken als je die in Instellingen aanzet), <i>Werkdruk</i> (Jaar, Maand, Week, Dag, Taken), <i>Projecten</i> (Dossier, Licenties, Overgang), <i>Logboek</i> (Daginvoer, Historie) en <i>Over</i> (Release notes, met de nieuwste versie erachter, zoals <i>Release notes v189</i>). Elk tabblad heeft een icoontje. Zolang er nog geen bestand, map of het voorbeeld is geladen, zijn alleen Document (met het beginscherm) en Release notes te kiezen; de andere tabbladen staan er wel, maar zijn grijs. Daarna opent de pagina je starttabblad: Document, tenzij je bij Instellingen → Starttabblad een ander kiest. Tabbladen die je niet gebruikt, verberg je in Instellingen onder <i>Menu</i>, met een schakelaar per tabblad van Werkdruk, Projecten en Logboek; een groep zonder tabbladen verdwijnt dan met zijn naam. Totaaloverzicht en Bewerken staan standaard uit en hebben in Instellingen elk een eigen schakelaar (<i>Tabblad Totaaloverzicht</i>, <i>Tabblad Bewerken</i>). Een verborgen tabblad opent niet met zijn sneltoets, en is het je starttabblad, dan opent Document. Met <b>Inklappen</b> bovenaan maak je de zijbalk smal: dan zie je alleen de icoontjes, en wijs je een icoontje aan voor de naam; met <b>»</b> klap je hem weer uit. Die keuze wordt bewaard in instellingen.md. In de zijbalk kies je met <kbd>↑</kbd> en <kbd>↓</kbd> het vorige of volgende tabblad; <kbd>←</kbd> en <kbd>→</kbd> bladeren in Maand, Week en Dag, ook als je net op het tabblad hebt geklikt. Bij Jaar tot en met Taken staan boven de samenvatting de jaarkeuze (‹ 2026 ›) en de knop <i>Verlof plannen</i>; de samenvatting zelf staat alleen bij die tabbladen.</p>
+    <p>De tabbladen staan in de <b>zijbalk</b> links, gegroepeerd per werkgebied: <i>Overzicht</i> (Document, Mindmap, Tekstcontrole, en Totaaloverzicht en Bewerken als je die in Instellingen aanzet), <i>Werkdruk</i> (Jaar, Maand, Week, Dag, Taken), <i>Projecten</i> (Dossier, Licenties, Overgang), <i>Logboek</i> (Daginvoer, Historie) en <i>Over</i> (Release notes, met de nieuwste versie erachter, zoals <i>Release notes v189</i>, en daaronder de knop <i>Nieuwe versie?</i>). Elk tabblad heeft een icoontje. Zolang er nog geen bestand, map of het voorbeeld is geladen, zijn alleen Document (met het beginscherm) en Release notes te kiezen; de andere tabbladen staan er wel, maar zijn grijs. Daarna opent de pagina je starttabblad: Document, tenzij je bij Instellingen → Starttabblad een ander kiest. Tabbladen die je niet gebruikt, verberg je in Instellingen onder <i>Menu</i>, met een schakelaar per tabblad van Werkdruk, Projecten en Logboek; een groep zonder tabbladen verdwijnt dan met zijn naam. Totaaloverzicht en Bewerken staan standaard uit en hebben in Instellingen elk een eigen schakelaar (<i>Tabblad Totaaloverzicht</i>, <i>Tabblad Bewerken</i>). Een verborgen tabblad opent niet met zijn sneltoets, en is het je starttabblad, dan opent Document. Met <b>Inklappen</b> bovenaan maak je de zijbalk smal: dan zie je alleen de icoontjes, en wijs je een icoontje aan voor de naam; met <b>»</b> klap je hem weer uit. Die keuze wordt bewaard in instellingen.md. In de zijbalk kies je met <kbd>↑</kbd> en <kbd>↓</kbd> het vorige of volgende tabblad; <kbd>←</kbd> en <kbd>→</kbd> bladeren in Maand, Week en Dag, ook als je net op het tabblad hebt geklikt. Bij Jaar tot en met Taken staan boven de samenvatting de jaarkeuze (‹ 2026 ›) en de knop <i>Verlof plannen</i>; de samenvatting zelf staat alleen bij die tabbladen.</p>
+    <p>Onder Release notes staat de knop <b>Nieuwe versie?</b> (de ronde pijl; ingeklapt en op een telefoon alleen het pictogram, wijs het aan voor de naam). Klik je erop, dan vraagt de pagina één keer bij GitHub op wat de nieuwste versie van Werkdruk in beeld is; zie <i>Je gegevens</i>. Tijdens het controleren staat er <i>Controleren…</i> en kun je niet nog eens klikken. Is er een nieuwere versie, dan verschijnt rechtsonder een ballonnetje, boven de andere, bijvoorbeeld <i>Nieuwe versie: v352 staat op GitHub; je gebruikt v350.</i>, met <b>Naar GitHub</b> (opent de pagina op GitHub in een nieuw tabblad) en <b>Sluiten</b>. Download het bestand daar en zet het zelf in de plaats van je huidige: de pagina werkt zichzelf niet bij. Heb je de nieuwste (of staat jouw versie nog niet op GitHub), dan zie je kort <i>Je gebruikt de nieuwste versie (v350).</i> Lukt het niet, dan zegt een melding waarom: geen verbinding of op deze werkplek geblokkeerd, te vaak gevraagd (GitHub geeft zonder aanmelden hooguit 60 antwoorden per uur per netwerk; probeer het over een uur opnieuw), een antwoord dat niet te lezen is, of geen antwoord binnen 8 seconden. Er is dan niets aan de hand: de pagina werkt gewoon verder.</p>
     <p>Onderaan de zijbalk staat onder <b>Bron</b> waar je gegevens vandaan komen: de naam van het bestand (of <i>voorbeeld</i>), wanneer het voor het laatst is opgeslagen (of <i>Wordt niet opgeslagen</i>), en of wijzigingen van buitenaf vanzelf verschijnen (<i>Ververst automatisch</i>, met een gekleurde stip) of niet (<i>Niet automatisch ververst</i>, grijze stip). Het kaartje verschijnt zodra er iets is geladen. In de ingeklapte zijbalk en op een telefoon zie je alleen het pictogram met de stip; wijs het aan voor de volledige tekst. Heb je dezelfde map ook in een ander tabblad van dezelfde browser open, dan staat er <i>Ook open in een ander tabblad</i> en krijg je in beide tabbladen een melding. Werk dan bij voorkeur in één tabblad. De regel verdwijnt zodra je het andere tabblad sluit of daar een andere map kiest. De pagina ziet dit alleen binnen dezelfde browser: niet in een andere browser, een privévenster of op een andere computer. Twee mappen met dezelfde naam kan ze in een enkel geval voor dezelfde map aanzien.</p>
     <ul>
       <li><b>Jaar</b>: alle maanden als kalender, gekleurd naar drukte. Klik op een dag, een weeknummer of een maand voor details. Daaronder grafieken per maand en per week, <i>Ruimte en pieken</i> (de rustigste en drukste weken) en de tijd per categorie of per locatie.</li>
@@ -4989,7 +5007,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 
   <section id="h-privacy">
     <h3>Je gegevens</h3>
-    <p>De pagina werkt volledig op je eigen computer: ze maakt geen enkele netwerkverbinding en bewaart niets in de browser. Tabbladen van dezelfde browser laten elkaar alleen weten welke map ze open hebben, om te waarschuwen als dat dezelfde is. Alles staat in de map die je kiest:</p>
+    <p>De pagina werkt volledig op je eigen computer en bewaart niets in de browser. Ze maakt zelf geen netwerkverbinding, met één uitzondering waar je zelf om vraagt: controleren op een nieuwe versie (zie hieronder). Tabbladen van dezelfde browser laten elkaar alleen weten welke map ze open hebben, om te waarschuwen als dat dezelfde is. Alles staat in de map die je kiest:</p>
     <ul>
       <li><code>werkdruk.md</code>: je takenlijst en werkoverzicht. De pagina schrijft erin als je opslaat of in het document een taak afvinkt.</li>
       <li><code>instellingen.md</code>: je uren per werkdag, parttimedag, verlof, geboorteverlof, feestdagen, verlofplanning, thema, stijl, starttabblad, de zijbalk (in- of uitgeklapt), de weergave van herkende tijd in taken, het vastleggen van externe wijzigingen, en de codes voor notities met het volgnummer. De pagina schrijft erin zodra je iets wijzigt. Lukt dat niet, dan zie je een melding, probeert de pagina het om de paar seconden opnieuw en waarschuwt ze als je de pagina sluit voordat het gelukt is. Het is gewone tekst; pas je het met de hand aan, dan neemt de pagina dat meteen of binnen enkele seconden over. Pas je in Instellingen iets aan terwijl het bestand intussen buiten de pagina is gewijzigd, dan vraagt de pagina wat je wilt: <i>Mijn tekst opslaan</i> (je instellingen zoals ze in de pagina staan, met de eigen aantekeningen zoals de pagina ze het laatst las), <i>instellingen.md van schijf laden</i> (je aanpassing vervalt) of <i>Annuleren</i> (er wordt niets geschreven; je aanpassing blijft in de pagina, bovenaan het venster Instellingen staat dat ze nog niet in instellingen.md staat, de pagina waarschuwt als je haar sluit en vraagt het opnieuw bij je volgende aanpassing). Is het bestand buiten de pagina leeg gemaakt, dan schrijft de pagina je instellingen er zonder vraag weer in. Je kunt er ook eigen aantekeningen in zetten: een regel die de pagina niet gebruikt, blijft bij het opslaan onder dezelfde kop staan, en een eigen kop met tekst komt onderaan. Regels die de pagina wel gebruikt (zoals <code>- Uren per werkdag: 9</code>) schrijft ze zelf opnieuw, met de waarde uit Instellingen.</li>
@@ -4997,7 +5015,8 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>De map <code>notities</code> met per code <code>123456.md</code> (de notities) en <code>123456_versies.md</code> (alle opgeslagen versies), en <code>notities_historie.md</code> met de verschillen: zie Notities per code.</li>
       <li>De map <code>hoofdmap</code>: kopieën van bestanden die je naar het tabblad Document sleept, met een link in werkdruk.md: zie Document en mindmap. De pagina maakt de map pas als er een bestand in komt, schrijft er alleen nieuwe bestanden in (ze overschrijft nooit iets) en leest of controleert er verder niets in.</li>
     </ul>
-    <p>Kan een bestand in de map niet worden gelezen (bijvoorbeeld zonder toestemming, of omdat een ander programma het bezet houdt), dan opent de pagina de map niet en schrijft ze er niets in; ze maakt alleen een nieuw bestand als het echt ontbreekt. Alle bestanden zijn UTF-8. Zet een programma een BOM vooraan een bestand (een onzichtbaar teken dat sommige Windows-programma's toevoegen), dan leest de pagina het bestand gewoon en blijft de BOM staan. Is een bestand anders opgeslagen, bijvoorbeeld als ANSI door Kladblok of als UTF-16, dan leest en schrijft de pagina het niet: zo gaan letters als é en ë niet verloren. Je ziet dan een melding met de naam van het bestand. Open het in Kladblok, kies Opslaan als, zet Codering op UTF-8 en sla op; kies daarna de map opnieuw. Na het openen van de map kijkt de pagina ook stil of ze elk bestand heelhuids kan bewaren. Vindt ze een bestand dat halverwege lijkt afgebroken, of waaruit ze bij je eerste wijziging tekst zou laten vallen, dan krijg je één melding en zie je in het tabblad Tekstcontrole welk bestand het is en op welke regel. De pagina verandert zo'n bestand niet vanzelf: je herstelt het zelf in een teksteditor. Elk bestand houdt zijn eigen regeleinden en zijn BOM, ook als de pagina erin schrijft: Windows-regeleinden (CRLF), gewone regeleinden (LF) en die van een oude Mac (alleen CR) blijven zoals ze zijn. Een regel die de pagina toevoegt, krijgt het regeleinde dat in dat bestand het meest voorkomt; staan er twee soorten door elkaar, dan houdt elke regel die er al stond zijn eigen regeleinde. Een nieuw bestand krijgt gewone regeleinden en geen BOM; de kopie bij Naar een nieuw jaar, een notitie die je met Code omzetten een andere code geeft en een archief krijgen de regeleinden van het origineel. Bij Laden (daginvoer of historie) komt het gekozen bestand erin zoals het is. Zet een ander programma alleen de regeleinden of de BOM van een bestand om, dan telt dat niet als wijziging: de pagina meldt en vraagt niets, en schrijft daarna in de nieuwe vorm. Aan de tekst zelf verandert niets. De pagina bewaart niets in de browser: geen cookies, geen browseropslag, ook niet welke map je koos; daarom kies je de map elke keer opnieuw. Wel opent het kiesvenster van Chrome en Edge meestal in de map van de vorige keer: dat onthoudt de browser zelf, de pagina kan er niet bij. Er wordt niets verstuurd. Een ingebouwde beveiligingsregel verbiedt de pagina om iets op te halen of te versturen; alleen links die je zelf aanklikt, openen een website.</p>
+    <p>Kan een bestand in de map niet worden gelezen (bijvoorbeeld zonder toestemming, of omdat een ander programma het bezet houdt), dan opent de pagina de map niet en schrijft ze er niets in; ze maakt alleen een nieuw bestand als het echt ontbreekt. Alle bestanden zijn UTF-8. Zet een programma een BOM vooraan een bestand (een onzichtbaar teken dat sommige Windows-programma's toevoegen), dan leest de pagina het bestand gewoon en blijft de BOM staan. Is een bestand anders opgeslagen, bijvoorbeeld als ANSI door Kladblok of als UTF-16, dan leest en schrijft de pagina het niet: zo gaan letters als é en ë niet verloren. Je ziet dan een melding met de naam van het bestand. Open het in Kladblok, kies Opslaan als, zet Codering op UTF-8 en sla op; kies daarna de map opnieuw. Na het openen van de map kijkt de pagina ook stil of ze elk bestand heelhuids kan bewaren. Vindt ze een bestand dat halverwege lijkt afgebroken, of waaruit ze bij je eerste wijziging tekst zou laten vallen, dan krijg je één melding en zie je in het tabblad Tekstcontrole welk bestand het is en op welke regel. De pagina verandert zo'n bestand niet vanzelf: je herstelt het zelf in een teksteditor. Elk bestand houdt zijn eigen regeleinden en zijn BOM, ook als de pagina erin schrijft: Windows-regeleinden (CRLF), gewone regeleinden (LF) en die van een oude Mac (alleen CR) blijven zoals ze zijn. Een regel die de pagina toevoegt, krijgt het regeleinde dat in dat bestand het meest voorkomt; staan er twee soorten door elkaar, dan houdt elke regel die er al stond zijn eigen regeleinde. Een nieuw bestand krijgt gewone regeleinden en geen BOM; de kopie bij Naar een nieuw jaar, een notitie die je met Code omzetten een andere code geeft en een archief krijgen de regeleinden van het origineel. Bij Laden (daginvoer of historie) komt het gekozen bestand erin zoals het is. Zet een ander programma alleen de regeleinden of de BOM van een bestand om, dan telt dat niet als wijziging: de pagina meldt en vraagt niets, en schrijft daarna in de nieuwe vorm. Aan de tekst zelf verandert niets. De pagina bewaart niets in de browser: geen cookies, geen browseropslag, ook niet welke map je koos; daarom kies je de map elke keer opnieuw. Wel opent het kiesvenster van Chrome en Edge meestal in de map van de vorige keer: dat onthoudt de browser zelf, de pagina kan er niet bij. Van je bestanden wordt niets verstuurd. Een ingebouwde beveiligingsregel verbiedt de pagina om iets op te halen of te versturen, op één adres na: de vraag naar de nieuwste versie bij GitHub (hieronder). Links die je zelf aanklikt, openen een website.</p>
+    <p><b>Controleren op een nieuwe versie.</b> Alleen als je op <i>Nieuwe versie?</i> in de zijbalk klikt, of als je in Instellingen <i>Bij het openen controleren op een nieuwe versie</i> aanzet (standaard uit), vraagt de pagina bij GitHub op wat de laatste versie van werkdruk-in-beeld.html is: één verzoek naar één vast adres (api.github.com, de vastleggingen van petervanrijt/werkdrukinbeeld). Er gaan geen cookies, geen verwijzing naar de pagina en niets van je bestanden, instellingen of mapnaam mee; GitHub ziet alleen, zoals bij elke website, je IP-adres en je browser. De pagina leest uit het antwoord alleen het versienummer: ze downloadt niets, voert niets uit en werkt zichzelf nooit bij. De beveiligingsregel laat precies dat ene adres toe en blijft al het andere blokkeren. Met de instelling aan gebeurt het één keer per keer dat je de pagina opent, direct nadat je de map hebt gekozen (niet bij Opnieuw inladen of een andere map); je ziet dan alleen iets als er een nieuwere versie is, en op een afgesloten werkplek zonder internet mislukt het stil. In <code>instellingen.md</code> staat de keuze als <code>- Bij het openen controleren op een nieuwe versie: aan</code>; zolang je de schakelaar nooit omzet, komt die regel er niet in.</p>
     <p>Aanpassingen in het tabblad Taken zijn tijdelijk: handig om te laten zien wat er gebeurt als een taak minder tijd kost of vervalt. Ze verdwijnen zodra je een ander bestand inlaadt of de pagina sluit.</p>
     <h4>Per browser</h4>
     <ul>
@@ -15846,7 +15865,8 @@ WIB.kern.document = (function () {
   tcNagelopenKnop.addEventListener('click', naUpdateNagelopen);
   window.WIB.document = {
     toonTab: toonTab,
-    ballonHoek: ballonHoek,   // v349: voor het ballonnetje van de licenties
+    ballonHoek: ballonHoek,   // v349: voor het ballonnetje van de licenties (v350: en dat van een nieuwe versie)
+    paginaVersie: paginaVersie,   // v350: voor Nieuwe versie?
     // v230: de zoekterm van een tabblad zetten (Zoeken in alles); staat dat tabblad open, dan meteen zoeken
     zetZoekterm: function (tab, q) { zoektermen[tab] = q; if (tabActief === tab) zoekveldVoorTab(tab); },
     tab: function () { return tabActief; },
@@ -16078,6 +16098,9 @@ WIB.kern.werkdruk = (function () {
     // v349: tot en met welke versie de soort Na een update is nagelopen (een geheel getal); niets nagelopen: de sleutel ontbreekt,
     // zoals bij tcNaUpdate, zodat de standaardinstellingen precies blijven zoals ze waren
     if (!(Number.isInteger(s.nagelopen) && s.nagelopen > 0)) delete s.nagelopen;
+    // v350: Bij het openen controleren op een nieuwe versie staat standaard uit; alleen aan staat erin (versieControle: true),
+    // zodat de instellingen met de standaard precies blijven zoals ze waren
+    if (s.versieControle !== true) delete s.versieControle;
     s.notitiesWysiwyg = s.notitiesWysiwyg !== false;
     s.verborgen = (Array.isArray(s.verborgen) ? s.verborgen : []).filter(function (t, i, a) { return MENU_KEUZE.includes(t) && a.indexOf(t) === i; });   // v197   // v191: notities bewerk je standaard zoals in Document (WYSIWYG)
     if (!TAB_NAMEN[s.starttab]) s.starttab = 'document';
@@ -16106,6 +16129,8 @@ WIB.kern.werkdruk = (function () {
 
   // v348: de regel van de instelling Tekstcontrole na een update in instellingen.md (een opsommingspunt, met elke waarde)
   const RE_TC_NA_UPDATE = /^\s*[-*+]\s+tekstcontrole na een update\s*:/im;
+  // v350: de regel van de instelling Bij het openen controleren op een nieuwe versie (net zo)
+  const RE_VERSIE_CONTROLE = /^\s*[-*+]\s+bij het openen controleren op een nieuwe versie\s*:/im;
   // instellingen.md opbouwen uit de instellingen en de verlofplanning
   function serializeSettings(s, verlofPlan, basis) {
     const L = [];
@@ -16121,6 +16146,8 @@ WIB.kern.werkdruk = (function () {
     // instellingen.md niet
     if (s.tcNaUpdate === false || RE_TC_NA_UPDATE.test(String(basis || ''))) L.push('- Tekstcontrole na een update: ' + (s.tcNaUpdate !== false ? 'aan' : 'uit'));
     if (s.nagelopen) L.push('- Nagelopen tot en met: v' + s.nagelopen);   // v349: alleen na Nagelopen; Alles weer tonen haalt hem weg
+    // v350: alleen als hij aan staat, of als de regel al in het bestand stond (zoals Tekstcontrole na een update)
+    if (s.versieControle === true || RE_VERSIE_CONTROLE.test(String(basis || ''))) L.push('- Bij het openen controleren op een nieuwe versie: ' + (s.versieControle === true ? 'aan' : 'uit'));
     L.push('');
     const mm = s.mindmap || mindmapKeuzes(null), ids = function (a) { return a.length ? a.join(', ') : 'geen'; };
     L.push('## Mindmap', 'De knoppen boven de mindmap, en de takken die anders staan dan de standaardweergave.', '',
@@ -16278,7 +16305,7 @@ WIB.kern.werkdruk = (function () {
         continue;
       }
       const n = parseFloat(v.replace(',', '.'));
-      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd|^tekstcontrole na een update|^nagelopen tot en met/.test(k)) gebruikt.add(nr);
+      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd|^tekstcontrole na een update|^nagelopen tot en met|^bij het openen controleren op een nieuwe versie/.test(k)) gebruikt.add(nr);
       if (/uren per (werk)?dag/.test(k)) { if (isFinite(n)) raw.urenPerDag = n; }
       else if (/parttime/.test(k)) { const i = DAGEN.findIndex(d => vl.startsWith(d) || vl === d.slice(0, 2)); raw.parttime = i >= 1 && i <= 5 ? i : -1; }
       else if (/verlof per jaar/.test(k)) { if (isFinite(n)) raw.verlof = n; raw.verlofUnit = /\b(uur|uren)\b/.test(vl) ? 'uren' : 'dagen'; }
@@ -16294,6 +16321,7 @@ WIB.kern.werkdruk = (function () {
       else if (/^tabblad bewerken/.test(k)) raw.bewerkenTab = /^(ja|aan|yes|true)\b/.test(vl);
       else if (/^tabblad totaaloverzicht/.test(k)) raw.totaalTab = /^(ja|aan|yes|true)\b/.test(vl);
       else if (/^tekstcontrole na een update/.test(k)) raw.tcNaUpdate = !/^(nee|uit|no|false)\b/.test(vl);   // v348
+      else if (/^bij het openen controleren op een nieuwe versie/.test(k)) raw.versieControle = /^(ja|aan|yes|true)\b/.test(vl);   // v350: standaard uit
       else if (/^nagelopen tot en met/.test(k)) { const nv = /^v?\s*(\d{1,6})$/.exec(vl); if (nv && +nv[1] > 0) raw.nagelopen = +nv[1]; }   // v349: v348, 348, V348; anders niets nagelopen
       else if (/starttab/.test(k)) { const tb = Object.keys(TAB_NAMEN).find(x => vl.startsWith(x)); if (tb) raw.starttab = tb; }
       else if (/^codes?\b|notitiecode/.test(k)) raw.codes = v.split(/[,;]/).map(x => x.trim()).filter(Boolean);
@@ -16704,7 +16732,39 @@ WIB.kern.werkdruk = (function () {
     return kopRegel - aantal;
   }
 
-  return { conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
+  /* v350: Controleren op een nieuwe versie. De aanroep bij GitHub staat in het werkdrukdeel (de enige verbinding die de pagina
+     zelf maakt, alleen op verzoek); hier, zonder scherm, wat er met het antwoord gebeurt. GitHub geeft een lijst met de
+     laatste vastlegging van werkdruk-in-beeld.html; die heet altijd "Werkdruk in beeld vNNN" (met eventueel tekst erachter
+     of meer regels). Geen lijst, een lege lijst of een bericht zonder versie: null. */
+  function versieUitAntwoord(data) {
+    if (!Array.isArray(data) || !data.length || !data[0] || typeof data[0] !== 'object') return null;
+    const c = data[0].commit, m = c && typeof c.message === 'string' ? /^\s*Werkdruk in beeld v(\d{1,6})(?!\d)/i.exec(c.message) : null;
+    return m && +m[1] > 0 ? +m[1] : null;
+  }
+  /* v350: de uitkomst van één controle, met de tekst van de melding. a: { hier (de versie van deze pagina), fout ('geen-fetch':
+     de browser kan het niet; 'netwerk': geen verbinding of geblokkeerd; 'tijd': geen antwoord binnen de tijdslimiet), status
+     (de HTTP-status), tekst (het antwoord) }. soort: nieuwer (daar: het nummer op GitHub), gelijk, ouder (GitHub loopt achter
+     op deze pagina: geen fout, je hebt de nieuwste), of niet te bepalen: kan-niet, geen-verbinding, tijd, te-vaak (403 of
+     429: GitHub geeft zonder aanmelden hooguit 60 antwoorden per uur per netwerk), fout (een andere status), onleesbaar. */
+  function versieUitkomst(a) {
+    const hier = a.hier, uit = function (soort, tekst, daar) { return { soort: soort, tekst: tekst, hier: hier, daar: daar || null }; };
+    const rustig = ' Er is niets aan de hand; de pagina werkt gewoon verder.';
+    if (a.fout === 'geen-fetch') return uit('kan-niet', 'Controleren op een nieuwe versie kan in deze browser niet.' + rustig);
+    if (a.fout === 'tijd') return uit('tijd', 'GitHub gaf niet op tijd antwoord, dus de nieuwste versie is nu niet te bepalen. Probeer het later nog eens.' + rustig);
+    if (a.fout) return uit('geen-verbinding', 'Controleren op een nieuwe versie lukte niet: er is geen verbinding met GitHub, of die is op deze werkplek geblokkeerd.' + rustig);
+    let data;
+    try { data = JSON.parse(a.tekst); } catch (e) { data = undefined; }
+    const bericht = data && !Array.isArray(data) && typeof data.message === 'string' ? data.message : '';
+    if (a.status === 403 || a.status === 429 || /rate limit/i.test(bericht)) return uit('te-vaak', 'GitHub geeft nu geen antwoord: vanaf dit netwerk is er het afgelopen uur te vaak gevraagd. Probeer het over een uur opnieuw.' + rustig);
+    if (!(a.status >= 200 && a.status < 300)) return uit('fout', 'GitHub gaf een foutmelding (' + (a.status ? 'status ' + a.status : 'zonder status') + '), dus de nieuwste versie is nu niet te bepalen. Probeer het later nog eens.' + rustig);
+    const daar = versieUitAntwoord(data);
+    if (!daar || !(hier > 0)) return uit('onleesbaar', 'Het antwoord van GitHub was niet te lezen, dus de nieuwste versie is nu niet te bepalen. Probeer het later nog eens.' + rustig);
+    if (daar > hier) return uit('nieuwer', 'v' + daar + ' staat op GitHub; je gebruikt v' + hier + '.', daar);
+    if (daar === hier) return uit('gelijk', 'Je gebruikt de nieuwste versie (v' + hier + ').', daar);
+    return uit('ouder', 'Je gebruikt de nieuwste versie (v' + hier + '; op GitHub staat nog v' + daar + ').', daar);
+  }
+
+  return { versieUitAntwoord, versieUitkomst, conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
 })();
 </script>
 <script data-deel="werkdruk">
@@ -16718,7 +16778,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   'use strict';
   // de DOM-vrije logica (instellingen.md, codes en volgnummer) staat sinds v108 in WIB.kern.werkdruk
   const K = WIB.kern.werkdruk;
-  const { codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
+  const { versieUitkomst, codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
   // regels onder het blok bij de cursor zetten (v185): dezelfde functie als de knop Taak in Document
   const { regelsOnder } = WIB.kern.document;
 
@@ -17207,6 +17267,9 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     else last = serializeSettings('');   // nieuwe map zonder instellingen.md: geen aantekeningen uit een vorige map meenemen
     FOLDER = { name: m.name || '', inMap: !!m.inMap, schijf: typeof m.schijf === 'string' ? m.schijf : null, lastSettingsText: last, readonly: !!m.readonly };
     rebuildTasks(); recompute(); renderAll();
+    // v350: alleen de eerste keer na het laden van de pagina (niet bij Opnieuw inladen, een andere map of de bewaking); het
+    // openen wacht er niet op, en alleen een nieuwere versie komt in beeld
+    if (versieBijOpenen) { versieBijOpenen = false; if (S.settings.versieControle === true) controleerVersie({ stil: true }); }
   }
   // nieuw instellingen.md voor een map waarin het ontbreekt: zonder eigen aantekeningen uit een vorige map (v287; tot v286
   // kwamen die er bij het aanmaken wel in, en verdwenen ze bij de eerste aanpassing weer)
@@ -19385,6 +19448,9 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       '<span class="help-text">Aan: Tekstcontrole zoekt in werkdruk.md en je notities naar plekken die je na een nieuwe versie zelf moet nalopen (de handmatige acties uit de release notes), in de soort <i>Na een update</i>. Zet dit uit als je alles hebt nagelopen.</span>' +
       // v349: na Nagelopen (in het ballonnetje of in Tekstcontrole) tot en met welke versie; zonder regel in instellingen.md niets
       (s.nagelopen ? '<span class="help-text" id="setNagelopen">Nagelopen tot en met v' + s.nagelopen + ': bevindingen van die versie en eerder staan niet meer in Tekstcontrole. <button type="button" class="btn small" data-act="nagelopen-weg">Alles weer tonen</button></span>' : '') + '</div>' +
+      // v350: standaard uit; aan: één keer bij het openen (zie controleerVersie)
+      '<div class="field"><span class="lbl" id="lblVersieControle">Bij het openen controleren op een nieuwe versie</span><button type="button" class="schakelaar" data-set="versieControle" role="switch" aria-labelledby="lblVersieControle" aria-checked="' + (s.versieControle === true ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.versieControle === true ? 'Aan' : 'Uit') + '</span></button>' +
+      '<span class="help-text">Aan: elke keer dat je de pagina opent, vraagt ze, zodra je de map hebt gekozen, één keer bij GitHub op wat de nieuwste versie is. Alleen als er een nieuwere is, krijg je een melding. GitHub ziet daarbij je IP-adres, zoals bij elke website; er wordt niets van je bestanden of instellingen verstuurd, en de pagina downloadt of installeert niets. Op een afgesloten werkplek mislukt het stil. Uit (de standaard): de pagina maakt nooit uit zichzelf verbinding. Zelf controleren kan altijd met <i>Nieuwe versie?</i> in de zijbalk.</span></div>' +
       '<div class="field"><span class="lbl">Menu</span><span class="help-text">Welke tabbladen je in de zijbalk ziet. Een groep zonder tabbladen verdwijnt helemaal.</span>' +
       [['Werkdruk', ['jaar', 'maand', 'week', 'dag', 'taken']], ['Projecten', ['dossier', 'licenties', 'overgang']], ['Logboek', ['daginvoer', 'historie']]].map(([groep, tabs]) =>
         '<div class="menukeuze"><span class="menukeuze-groep">' + groep + '</span>' + tabs.map(t => {
@@ -19694,6 +19760,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   ACTIES['reload-src'] = (el, act) => { reloadSource(); };
   ACTIES['download-settings'] = (el, act) => { downloadSettings(); };
   ACTIES['nagelopen-weg'] = (el, act) => { zetNagelopen(null); };   // v349
+  ACTIES['versie-controle'] = (el, act) => { controleerVersie(); };   // v350: Nieuwe versie? in de zijbalk
   ACTIES['pv-filter'] = (el, act) => {
     const f = el.dataset.f;
     PV_FILTER = (f === PV_FILTER || f === 'alle') ? 'alle' : f;
@@ -20132,6 +20199,58 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     zetInstelling('nagelopen', n || undefined);
     if (window.WIB.document) WIB.document.weergaveUitInstellingen();   // Tekstcontrole volgt
   }
+  /* ---------- v350: Controleren op een nieuwe versie ----------
+     De enige verbinding die de pagina zelf maakt, en alleen op verzoek: de knop Nieuwe versie? in de zijbalk, of (Instellingen →
+     Bij het openen controleren op een nieuwe versie, standaard uit) één keer per keer dat de pagina is geladen, direct nadat
+     instellingen.md voor het eerst is ingelezen (zetMap). Eén vast adres; de Content-Security-Policy laat precies dit pad toe.
+     Zonder cookies, verwijzer of cache, zonder doorverwijzing, met een tijdslimiet, en nooit twee tegelijk. Er gaat niets van
+     je gegevens mee; de pagina leest alleen het versienummer uit het antwoord: ze downloadt niets en werkt zichzelf nooit bij.
+     Wat het antwoord betekent en welke melding erbij hoort, staat in de kern (versieUitkomst). */
+  const VERSIE_ADRES = 'https://api.github.com/repos/petervanrijt/werkdrukinbeeld/commits?path=werkdruk-in-beeld.html&per_page=1';
+  const VERSIE_PAGINA = 'https://github.com/petervanrijt/werkdrukinbeeld';   // alleen een link: daar klik je zelf op
+  const VERSIE_LIMIET = 8000;   // ms
+  let versieLoopt = null, versieBijOpenen = true;   // versieBijOpenen: instellingen.md is nog niet ingelezen sinds het laden
+  // het antwoord van GitHub ({ status, tekst }) of { fout }; wijst nooit af
+  function vraagVersieOp(limiet) {
+    if (typeof window.fetch !== 'function' || typeof AbortController !== 'function') return Promise.resolve({ fout: 'geen-fetch' });
+    const stop = new AbortController();
+    let klok = 0;
+    const opTijd = new Promise(function (r) { klok = setTimeout(function () { stop.abort(); r({ fout: 'tijd' }); }, limiet); });
+    let verzoek;
+    try {
+      verzoek = Promise.resolve(window.fetch(VERSIE_ADRES, { method: 'GET', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error', signal: stop.signal }))
+        .then(function (res) { return res.text().then(function (tekst) { return { status: res.status, tekst: tekst }; }); });
+    } catch (e) { verzoek = Promise.reject(e); }
+    verzoek = verzoek.catch(function (e) { return { fout: e && e.name === 'AbortError' ? 'tijd' : 'netwerk' }; });
+    return Promise.race([verzoek, opTijd]).then(function (a) { clearTimeout(klok); return a; });
+  }
+  // het ballonnetje bij een nieuwere versie, bovenaan in de hoek van de ballonnetjes (v349)
+  function toonNieuweVersie(u) {
+    const oud = document.getElementById('versie-melding'); if (oud) oud.remove();
+    const el = document.createElement('div'); el.id = 'versie-melding'; el.setAttribute('role', 'alert');
+    el.innerHTML = '<p><b>Nieuwe versie:</b> ' + esc(u.tekst) + ' Download het bestand daar en zet het zelf in de plaats van je huidige; de pagina werkt zichzelf niet bij.</p>' +
+      '<div class="knoppen"><a class="knop" id="versie-naar" href="' + VERSIE_PAGINA + '" target="_blank" rel="noopener noreferrer">Naar GitHub</a><button type="button" class="knop" id="versie-sluit">Sluiten</button></div>';
+    WIB.document.ballonHoek().prepend(el);
+    el.querySelector('#versie-sluit').addEventListener('click', function () { el.remove(); });
+  }
+  // opties.stil: bij het openen; dan komt er alleen iets in beeld bij een nieuwere versie. opties.limiet: voor de tests.
+  // Geeft de uitkomst (versieUitkomst); loopt er al een controle, dan die.
+  function controleerVersie(opties) {
+    if (versieLoopt) return versieLoopt;
+    opties = opties || {};
+    const knop = document.getElementById('versiecontrole'), label = knop && knop.querySelector('.tab-label');
+    if (knop) { knop.disabled = true; knop.setAttribute('aria-busy', 'true'); if (label) label.textContent = 'Controleren…'; }
+    const hier = window.WIB.document ? WIB.document.paginaVersie() : 0;
+    const klaar = function () { versieLoopt = null; if (knop) { knop.disabled = false; knop.removeAttribute('aria-busy'); if (label) label.textContent = 'Nieuwe versie?'; } };
+    versieLoopt = vraagVersieOp(opties.limiet || VERSIE_LIMIET).then(function (a) {
+      const u = versieUitkomst(Object.assign({ hier: hier }, a));
+      klaar();
+      if (u.soort === 'nieuwer') toonNieuweVersie(u);
+      else if (!opties.stil) toast(u.tekst);
+      return u;
+    }, function () { klaar(); return { soort: 'fout' }; });
+    return versieLoopt;
+  }
   $('#stijlkeuze').addEventListener('change', (e) => zetInstelling('stijl', e.target.value));
   // De stijlkeuze in de balk zo breed als de gekozen stijl plus ▾, net als Bron ▾ (v166). Een keuzelijst is anders zo breed
   // als de langste keuze, waardoor er een gat voor het pijltje komt.
@@ -20154,6 +20273,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     kiesMapAlleenLezen: kiesMapAlleenLezen, voorbeeld: () => SAMPLE_MD,
     zoekTaken, daginvoerGewijzigd, dagInfo, gaNaarDag, wisselThema, zetInstelling, takenOpRegels, nieuweTaakMet,
     instelling: (k) => S.settings[k], zetNagelopen,
+    controleerVersie,   // v350: Nieuwe versie? (ook voor de tests: de uitkomst, en een kortere tijdslimiet)
     // v244: een weergavekeuze (Alleen urgent, de mindmap) bewaren zonder alles opnieuw te tekenen
     bewaarWeergave: (k, v) => { S.settings[k] = v; S.settings = normalizeSettings(S.settings); save(); },
     tekenAlles: renderAll,
