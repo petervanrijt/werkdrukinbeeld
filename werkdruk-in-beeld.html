@@ -2528,6 +2528,30 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v346</span> Taak verplaatsen met een codeblok <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Verplaatste je met <i>Taak bewerken</i> (F2) → <i>Verplaatsen naar</i> een taak met in haar ingesprongen regels een codeblok (<code>```</code> of <code>~~~</code>) dat pas verderop in het bestand sloot, dan kwam de taak stil onder een andere kop dan je koos. Bovendien bleef het sluitende hek achter, waardoor de rest van je lijst anders werd gelezen. Nu verplaatst het venster zo'n taak niet: het blijft open met de melding <i>De taak is niet verplaatst: hij bevat een codeblok dat buiten de taak doorloopt</i>, en er verandert niets. Verplaats de taak dan met de hand, of sluit het codeblok binnen de taak. Een codeblok dat binnen de taak opent en sluit, gaat gewoon mee, en op de huidige plek bewerken werkt zoals het was.</li>
+      <li><span class="soort herstel">herstel</span>De gekozen kop wordt niet meer opnieuw gezocht nadat de taak is weggehaald; zijn regel schuift alleen op. Is de kop om welke reden ook niet te bepalen, dan krijg je een melding en wordt er niets geschreven; voorheen koos de pagina dan stil een andere kop. Stond er in de regels van de taak zelf een kopregel met dezelfde naam als de gekozen kop, dan bleef het venster zonder melding openstaan en gebeurde er niets; dat gaat nu goed. Kies je de kopregel in de taak zelf, dan krijg je een melding.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: de bekende fout F-kopcode1 is een gewone test geworden met de nieuwe uitkomst (geweigerd, tekst en bestand ongewijzigd), en er zijn vier tests bij (twee in Node, twee in de browser) voor vier backticks, <code>~~~</code>, een taalnaam, omhoog, een nieuwe kop, onderaan, een codeblok binnen de taak en een kopregel in de taak; ze falen op v345. Zestien varianten zijn in de browser nagespeeld, vóór en na. De golden masters zijn ongewijzigd. Hulp bijgewerkt: <i>Je takenlijst aanleveren</i>.</li>
+      <li>Nog bekend, niet gewijzigd: de keuzelijst <i>Onder kop</i>, de berekening en Document lezen een ingesprongen codehek niet hetzelfde, zodat een kop in de ene wel en in de andere niet als kop telt; en een regel die met <code>#</code> begint in een codeblok onder de gekozen kop, beëindigt de sectie te vroeg, zodat de taak vóór dat codeblok komt.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v345</span> Samengevoegde punten houden hun subpunten op hun plek <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Haalde je in <b>Document</b> of het <b>notitievenster</b> een selectie weg van een punt tot in een subpunt met eigen subpunten (met <kbd>Delete</kbd>, <kbd>Backspace</kbd>, knippen, plakken of typen), en stond er onder dat punt nog een subpunt achter, dan kwamen de subpunten van het weggehaalde punt achteraan, na dat subpunt: de volgorde van je punten veranderde. Ze blijven nu op hun plek, zoals in een tekstverwerker. Dat geldt ook voor genummerde lijsten, taken en diepere niveaus. Een genummerde lijst onder een opsomming (of andersom) komt als eigen lijst op die plek.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: drie nieuwe browsertests (Document met Delete, Backspace, knippen, plakken en typen, genummerd, taken, urgent, drie niveaus en subpunten met eigen subpunten, met opslaan; een lijst van een ander soort; het notitievenster met opslaan). De bekende fout F-samen1 is geen todo meer. Ze falen op v344. De golden masters en de momentopnames zijn ongewijzigd. Hulp niet geraakt: <i>Document</i> beschreef dit al zo.</li>
+      <li>Nog bekend, niet gewijzigd: loopt je selectie door een tussenpunt heen tot twee niveaus dieper, dan blijft dat tussenpunt als leeg punt met subpunten staan; in een genummerde lijst houdt een punt dat je niet wijzigde zijn nummer uit het bestand (na weghalen van het tweede punt staat er <code>1.</code> en <code>3.</code>; op het scherm zie je gewoon 1 en 2); en haal je een selectie weg van een ingeklapte kop tot in de lijst eronder, dan wist de browser alleen het zichtbare deel.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v344</span> Vet en schuin op liggende streepjes geven geen extra streepjes meer <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Zette je in Document of het notitievenster schuin op een rij liggende streepjes (<code>_____</code>, zoals in een invulregel) en vet op een paar ervan, dan kwamen er bij het opslaan meer streepjes in het bestand dan op het scherm stonden (elf in plaats van vijf). De pagina schrijft zulke streepjes nu zonder die opmaak, zodat er precies zoveel in het bestand komen als je ziet. Alleen de opmaak die het verschil maakt, valt weg; de rest van de alinea houdt zijn vet en schuin, en tekst die al goed terugkwam, blijft teken voor teken gelijk.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: twee nieuwe (één in Node, één in de browser: schuin en vet zetten op streepjes, opslaan en opnieuw openen) en de bekende fout F-streep1 is geen todo meer; ze falen op v343. De momentopnames en de golden masters zijn ongewijzigd. Een proef met 5.000 willekeurige alinea's gaf ten opzichte van v342 313 betere, geen slechtere en geen gewijzigde bij tekst die al klopte. Hulp niet geraakt.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v343</span> Losse backticks in je tekst blijven staan <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Typte je in Document of het notitievenster twee losse backticks (<code>`</code>) in een alinea, punt, kop, citaat of tabelcel, met tekst en opmaak ertussen, dan maakte de pagina bij het opslaan code van alles ertussen: de backticks en het vet of schuin ertussen waren na opnieuw openen weg. Zou dat gebeuren, dan schrijft de pagina elke losse backtick nu als een eigen stukje code (<code>`` ` ``</code>). De tekens blijven staan en het vet en schuin ertussen ook; alleen staan die backticks daarna in het codelettertype. Tekst die al goed terugkwam, ook met één losse backtick, met echte code of met een Windows-pad, blijft teken voor teken gelijk.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: twee nieuwe (één in Node, één in de browser: backticks typen, opslaan en opnieuw openen) en de bekende fout F-tik1 is geen todo meer; ze falen op v342. Eén momentopname is bewust opnieuw vastgelegd (het terugschrijven van opmaak over 600 gegenereerde alinea's): vijf gevallen veranderen, en in alle vijf kwam de tekst eerst niet terug en nu wel; in twee daarvan valt het schuin op een paar backticks weg. Een proef met 5.000 willekeurige alinea's gaf 202 betere, geen slechtere en geen gewijzigde bij tekst die al klopte. De golden masters zijn ongewijzigd. Hulp niet geraakt.</li>
+      <li>Nog bekend: een losse backtick direct tegen een stuk code aan (zonder spatie) smelt daar nog mee samen; dat was al zo.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v342</span> Opgeruimd: vijf stukken code die nooit iets deden <span class="datum">28 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Je ziet niets veranderen. Op jouw verzoek is code weggehaald die nooit meer werd uitgevoerd of nooit iets uitmaakte: het deel dat het kader <i>Urgent</i> onder de index opbouwde (vervallen sinds v75; de knop <i>Alleen urgent</i> nam die rol over) met de opmaak van dat kader, een waarde die bij het vergelijken van regels werd bijgehouden maar nergens gelezen, drie toewijzingen bij het invoegen van links die daarna niet meer werden gebruikt, een voorrang voor opsommingspunten bij de knop Urgent die nooit kon gelden, en een factor 2 voor tweewekelijkse taken in de weekverdeling die nooit werd bereikt. Samen 61 regels.</li>
       <li><span class="soort nieuw">nieuw</span>Tests: een nieuwe structuurtest bewaakt dat de vijf stukken wegblijven (hij faalt op v341 en op vijf kopieën waarin telkens één stuk is teruggezet). Voor de twee voorwaarden is met een proef nagegaan dat ze nooit iets deden: 200.000 aanroepen op 40.000 willekeurige documenten en 504 combinaties van frequentie en dagen. De vastgelegde uitkomsten van de werkdrukberekening, Document, de gegevensacties en Code omzetten zijn exact gelijk gebleven; de opmaak is in alle situaties gemeten en precies gelijk. Hulp niet geraakt.</li>
@@ -4532,7 +4556,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     </ul>
     <h4>Een taak toevoegen met het invulvenster</h4>
     <p>In het tabblad Bewerken opent <b>+ Nieuwe taak</b> een invulvenster met keuzelijsten. Alleen de taaknaam is verplicht. De pagina zet de regel in de juiste opzet in je lijst, onder de kop die je kiest. Sla daarna op met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i> in de balk.</p>
-    <p>Hetzelfde venster gebruik je om een bestaande taak aan te passen: zet je cursor op de taak en klik op <b>Taak bewerken</b>, druk op <b>F2</b>, of dubbelklik op de taak in de tabel. Wat je niet wijzigt, houdt zijn eigen schrijfwijze, opmaak en links. Alleen de opzet van de regel wordt gelijkgetrokken: verticale strepen worden streepjes, en een leeg wanneer wordt <code>onbekend</code>. Een link (of afbeelding) raakt het venster nooit kwijt: staat hij in wanneer, de uren of de frequentie, of staat de taak niet in de vaste opzet, dan toont het venster de tekst van die link niet in een veld en zet het de link achteraan de regel, vóór een verborgen code als <code>&lt;!-- urgent --&gt;</code>. Wijzig je een veld waarin een link stond, dan krijgt dat veld jouw tekst en komt de link achteraan. Taken die als kop of tabelrij zijn geschreven, pas je direct in de editor aan.</p>
+    <p>Hetzelfde venster gebruik je om een bestaande taak aan te passen: zet je cursor op de taak en klik op <b>Taak bewerken</b>, druk op <b>F2</b>, of dubbelklik op de taak in de tabel. Wat je niet wijzigt, houdt zijn eigen schrijfwijze, opmaak en links. Alleen de opzet van de regel wordt gelijkgetrokken: verticale strepen worden streepjes, en een leeg wanneer wordt <code>onbekend</code>. Een link (of afbeelding) raakt het venster nooit kwijt: staat hij in wanneer, de uren of de frequentie, of staat de taak niet in de vaste opzet, dan toont het venster de tekst van die link niet in een veld en zet het de link achteraan de regel, vóór een verborgen code als <code>&lt;!-- urgent --&gt;</code>. Wijzig je een veld waarin een link stond, dan krijgt dat veld jouw tekst en komt de link achteraan. Bij <i>Plaats</i> kies je of de taak blijft staan of met <i>Verplaatsen naar</i> onder een andere kop komt (of onder een nieuwe kop, of onderaan de lijst); de ingesprongen regels direct onder de taak gaan mee. Begint in die regels een codeblok (<code>```</code> of <code>~~~</code>) dat pas buiten de taak sluit, of sluit er een codeblok dat erboven begon, dan verplaatst het venster de taak niet en krijg je een melding; verplaats de taak dan met de hand, of sluit het codeblok binnen de taak. Taken die als kop of tabelrij zijn geschreven, pas je direct in de editor aan.</p>
     <p class="note">In het invulvenster vul je de taak in, kies je bij <i>Onder kop</i> waar hij komt (vanuit Document staat daar standaard <i>Bij de cursor</i>: onder het punt, de kop of de alinea waarin de cursor staat) en klik je op <i>Toevoegen aan lijst</i>. Staan er meer koppen met dezelfde naam, dan staat in de keuzelijst de kop erboven erbij (en zo nodig het regelnummer), zodat je de goede kiest. Weet je alleen hoeveel uur een taak per jaar kost? Klik in het invulvenster op <i>Ik weet alleen de uren per jaar</i>, of kies zelf frequentie <b>Jaarlijks</b>, vul het totaal aantal uren per jaar in bij uur per keer en laat Wanneer op <b>Onbekend, gelijkmatig verdeeld</b> staan, bijvoorbeeld <code>- Ad-hoc projectwerk - jaarlijks - 50 uur - onbekend</code>. De uren worden dan gelijkmatig over al je werkdagen verdeeld.</p>
     <p>Koppen (<code>## …</code>) bepalen de categorie van de taken eronder. Gewone tekstregels zonder opsommingsteken worden genegeerd, dus je kunt er aantekeningen tussen zetten. Er zijn twee uitzonderingen. Een regel die begint met een eigenschap en een dubbele punt hoort bij de taak of kop erboven en verandert die: <code>Uren:</code>, <code>Wanneer:</code> en de andere eigenschappen onder <i>Ook goed: oudere schrijfwijzen</i>, maar ook verwante woorden zoals <code>Tijd:</code>, <code>Duur:</code>, <code>Planning:</code>, <code>Moment:</code>, <code>Periode:</code>, <code>Plaats:</code>, <code>Rol:</code>, <code>Onderwerp:</code> en <code>Toelichting:</code>. Begin een aantekening dus niet met zo'n woord en een dubbele punt. En een regel waarin zowel een frequentie als uren staan, telt zelf als taak (zie <i>Wat niet meetelt</i>). Wil je ook lijsten en to-do's die niet meetellen, zet ze dan onder een kop met <code>&lt;!-- geen werkdruk --&gt;</code>.</p>
 
@@ -8521,13 +8545,31 @@ WIB.kern.document = (function () {
      schuin of vet direct naast hetzelfde teken), dan krijgt een schuin of vet deel het andere teken (* of _, ** of __), en
      lukt dat niet, dan wordt het zonder die opmaak geschreven: de tekst gaat voor, er komen geen losse tekens in het bestand.
      Een stap telt alleen als de eerste afwijking in de tekst, of anders die in de opmaak, verder naar achteren schuift; eerst
-     wordt bij elk deel het andere teken geprobeerd, pas daarna zonder opmaak. Wat al goed terugleest, blijft zoals het was. */
+     wordt bij elk deel het andere teken geprobeerd, pas daarna zonder opmaak. Wat al goed terugleest, blijft zoals het was.
+     v343: leest ook dat niet terug als dezelfde tekst en staan er backticks in de tekst (niet in code; in `a *b* ` maakt de
+     weergave er code van), dan wordt alles nog eens geprobeerd met elke rij backticks in de tekst als een eigen codestukje
+     (`` ` ``, zie codeSpan): de tekens en de opmaak ertussen blijven, alleen staan die backticks daarna in het codelettertype.
+     Een backslash ervoor kent de weergave niet (dat zou Windows-paden raken). Klopt de tekst zo ook niet, dan blijft de
+     uitvoer van zonder.
+     v344: klopt de tekst dan nog niet, dan haalt de laatste stap (zonder opmaak, zie inlineMdZoek) de opmaak ook verder van de
+     afwijking weg, van dichtbij naar ver (schuin op vijf streepjes met vet op de middelste twee: het vette deel zit twee tekens
+     verderop); eerst met de backticks als codestukje, dan zonder. Zo komen er geen tekens bij die niet op het scherm stonden. */
   function inlineMd(nodes, al) {
     if (al) return inlineMdDeel(nodes, al);
-    const stand = new Map();   // vet of schuin deel -> 'wissel' (het andere teken) of 'plat' (zonder opmaak)
-    const schrijf = function () { return inlineMdDeel(nodes, { stand: stand }); };
     const doel = opmaakDom(nodes);
     const score = function (md) { const terug = opmaakHtml(inline(md)); return [opmaakVerschil(doel, terug, true), opmaakVerschil(doel, terug)]; };
+    const zonder = inlineMdZoek(nodes, doel, score, false, false);
+    if (zonder.klopt) return zonder.md;
+    const tik = doel.some(function (x) { return x.c === '`'; });
+    const pogingen = (tik ? [[true, false], [true, true]] : []).concat([[false, true]]);
+    for (const p of pogingen) { const r = inlineMdZoek(nodes, doel, score, p[0], p[1]); if (r.klopt) return r.md; }
+    return zonder.md;
+  }
+  // de zoektocht van inlineMd; tik: backticks in de tekst als codestukje (v343); ver: in de laatste stap ook opmaak verder van
+  // de afwijking (v344). Geeft de markdown en of de tekst terugleest.
+  function inlineMdZoek(nodes, doel, score, tik, ver) {
+    const stand = new Map();   // vet of schuin deel -> 'wissel' (het andere teken) of 'plat' (zonder opmaak)
+    const schrijf = function () { return inlineMdDeel(nodes, { stand: stand, tik: tik }); };
     let md = schrijf(), sc = score(md);
     while (sc[1] < Infinity) {
       // eerst de delen om de afwijking heen (de binnenste eerst), dan die vlak ervoor en erna
@@ -8551,21 +8593,35 @@ WIB.kern.document = (function () {
       if (!beter) break;
     }
     // klopt de tekst nog niet (zoals bij twee schuine delen direct na elkaar, *x**y*), dan zonder de opmaak om de afwijking heen,
-    // ook als dat pas na meer stappen helpt; geeft ook dat niet de tekst, dan blijft de beste uitvoer van hierboven
+    // ook als dat pas na meer stappen helpt; geeft ook dat niet de tekst, dan blijft de beste uitvoer van hierboven.
+    // ver (v344): is er binnen één teken van de afwijking geen opmaak meer, dan de dichtstbijzijnde verderop. Elke ronde haalt
+    // minstens één deel zonder opmaak weg, dus het zoeken eindigt.
     let md3 = md, sc3 = sc;
+    const weg = [];   // [deel, stand ervoor], in de volgorde waarin ze hun opmaak verloren
     while (sc3[0] < Infinity) {
       const om = [];
-      for (let i = sc3[0] - 1; i <= sc3[0] + 1; i++) if (doel[i]) doel[i].els.forEach(function (e) { if (stand.get(e) !== 'plat' && om.indexOf(e) < 0) om.push(e); });
+      for (let r = 1; !om.length && r <= (ver ? doel.length : 1); r++) {
+        for (let i = sc3[0] - r; i <= sc3[0] + r; i++) if (doel[i]) doel[i].els.forEach(function (e) { if (stand.get(e) !== 'plat' && om.indexOf(e) < 0) om.push(e); });
+      }
       if (!om.length) break;
-      om.forEach(function (e) { stand.set(e, 'plat'); });
+      om.forEach(function (e) { weg.push([e, stand.get(e)]); stand.set(e, 'plat'); });
       md3 = schrijf(); sc3 = score(md3);
     }
-    return sc3[0] === Infinity ? md3 : md;
+    // ver (v344): klopt de tekst, dan krijgt elk deel dat in deze stap zijn opmaak verloor die terug als de tekst dan nog klopt
+    // en er meer tekens met de goede opmaak terugkomen (het laatst weggehaalde eerst): zo gaat er niet meer opmaak weg dan nodig
+    const goed = function (md) { const terug = opmaakHtml(inline(md)); return doel.filter(function (x, i) { return x.v === terug[i].v; }).length; };
+    if (ver && sc3[0] === Infinity) for (let k = weg.length - 1, nu = goed(md3); k >= 0; k--) {
+      const e = weg[k][0];
+      if (weg[k][1] === undefined) stand.delete(e); else stand.set(e, weg[k][1]);
+      const md4 = schrijf(), sc4 = score(md4), g = sc4[0] === Infinity ? goed(md4) : -1;
+      if (g > nu) { md3 = md4; sc3 = sc4; nu = g; } else stand.set(e, 'plat');
+    }
+    return sc3[0] === Infinity ? { md: md3, klopt: true } : { md: md, klopt: false };
   }
   function inlineMdDeel(nodes, al) {
     let s = '';
     nodes.forEach(function (n) {
-      if (n.nodeType === 3) { s += String(n.nodeValue).replace(/ /g, ' '); return; }
+      if (n.nodeType === 3) { const tx = String(n.nodeValue).replace(/ /g, ' '); s += al.tik ? tx.replace(/`+/g, function (r) { return codeSpan(r); }) : tx; return; }
       if (n.nodeType !== 1 || isExtra(n)) return;
       const t = tagVan(n);
       const soort = t === 'strong' || t === 'b' ? 'b' : t === 'em' || t === 'i' ? 'i' : t === 'del' || t === 's' || t === 'strike' ? 's' : '';
@@ -13623,19 +13679,30 @@ WIB.kern.document = (function () {
       const sel = window.getSelection(), hier = sel && sel.rangeCount ? blokBij(sel.anchorNode) : null;
       if (hier && (hier === li || li.contains(hier))) return;
       const doel = hier && hier.tagName === 'LI' && el.contains(hier) ? hier : null, ouder = li.parentNode;
+      /* v345: staat het lege punt zelf in een lijst van het punt met de cursor, dan komen de subpunten op de plek van het lege
+         punt, vóór de punten die erachter stonden (voorheen achteraan die lijst, zodat de volgorde veranderde). Een lijst van
+         een ander soort (genummerd in een opsomming of andersom) komt als eigen lijst op die plek: de lijst eromheen wordt
+         daar gesplitst. */
+      const opPlek = !doel || doel.contains(li), ouders = [ouder];
       const verplaatst = [];
       lijsten.forEach(function (l) {
         Array.prototype.forEach.call(l.children, function (k) { verplaatst.push(k); });
-        if (doel) {
+        const lijst = li.parentNode;
+        if (!opPlek) {
           const laatst = Array.prototype.filter.call(doel.children, function (k) { return /^(UL|OL)$/.test(k.tagName); }).pop();
           if (laatst && laatst.tagName === l.tagName) { while (l.firstChild) laatst.appendChild(l.firstChild); l.remove(); } else doel.appendChild(l);
-        } else while (l.firstChild) ouder.insertBefore(l.firstChild, li);
+        } else if (doel && l.tagName !== lijst.tagName) {
+          const na = lijst.cloneNode(false);
+          [lijst, na].forEach(function (x) { x.removeAttribute('data-van'); x.removeAttribute('data-tot'); });
+          for (let k = li; k; ) { const volgende = k.nextSibling; na.appendChild(k); k = volgende; }
+          lijst.after(l, na); ouders.push(na);
+        } else while (l.firstChild) lijst.insertBefore(l.firstChild, li);
       });
       // de insprong in het bestand kan anders worden: deze punten opnieuw opbouwen
       verplaatst.forEach(function (k) { if (k.nodeType === 1) zonderBereik(k); });
       lijsten.forEach(function (l) { if (l.isConnected) zonderBereik(l); });
       li.remove();
-      if (!ouder.children.length) ouder.remove();
+      ouders.forEach(function (o) { if (!o.children.length) o.remove(); });
       vuil.add(doel || (ouder.isConnected ? ouder : el));
     }
     // v250: tekst die in een urgent punt achter de urgent-omhulling is gekomen (samengevoegd), wordt in het bestand ook urgent;
@@ -16353,7 +16420,33 @@ WIB.kern.werkdruk = (function () {
     });
   }
 
-  return { conceptBruikbaar, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
+  /* v346: Taak bewerken, verplaatsen. De taak gaat mee met de ingesprongen regels eronder (regels van van tot van + aantal).
+     Loopt een codeblok over de grens van die regels heen (een hek dat erin opent en er niet in sluit, of er een sluit dat
+     erbuiten is geopend), dan zou verplaatsen het ene hek meenemen en het andere laten staan, en leest de pagina de rest van
+     het document anders. Een hek telt zoals in de berekening en de keuzelijst Onder kop: elke regel die (na spaties) met
+     ``` of ~~~ begint, wisselt tussen code en geen code. */
+  function codeLooptDoor(regels, van, aantal) {
+    const hek = (r) => /^\s*(```|~~~)/.test(r);
+    let code = false;
+    for (let i = 0; i < van; i++) if (hek(regels[i])) code = !code;
+    let binnen = false;   // een codeblok dat binnen de regels is geopend
+    for (let i = van; i < van + aantal && i < regels.length; i++) {
+      if (!hek(regels[i])) continue;
+      if (!code) { code = true; binnen = true; } else if (binnen) { code = false; binnen = false; } else return true;
+    }
+    return binnen;
+  }
+  /* v346: de regel van de gekozen kop nadat de taak (regels van van tot van + aantal) is weggehaald. De kop wordt niet opnieuw
+     gezocht: hij schuift alleen op met de weggehaalde regels erboven. null als de kop zelf bij de weggehaalde regels hoort of
+     geen geldig regelnummer is. */
+  function kopRegelNaWeghalen(kopRegel, van, aantal) {
+    if (!Number.isInteger(kopRegel) || kopRegel < 0) return null;
+    if (kopRegel < van) return kopRegel;
+    if (kopRegel < van + aantal) return null;
+    return kopRegel - aantal;
+  }
+
+  return { conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
 })();
 </script>
 <script data-deel="werkdruk">
@@ -16367,7 +16460,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   'use strict';
   // de DOM-vrije logica (instellingen.md, codes en volgnummer) staat sinds v108 in WIB.kern.werkdruk
   const K = WIB.kern.werkdruk;
-  const { MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
+  const { codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
   // regels onder het blok bij de cursor zetten (v185): dezelfde functie als de knop Taak in Document
   const { regelsOnder } = WIB.kern.document;
 
@@ -18744,7 +18837,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     const headSel = ntVal('ntHead');
     let lines = ta.value.replace(/\s+$/, '').split('\n');
     if (!ta.value.trim()) lines = [];
-    let at;
+    let at, verplaatst = null;
     let newLine = res.line;
     if (TF) {
       newLine = TF.prefix + res.line.slice(2) + (TF.codes && TF.codes.length ? ' ' + TF.codes.join(' ') : '');
@@ -18761,6 +18854,12 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       // Verplaatsen: de taakregel plus ingesprongen regels eronder (toelichting of eigenschappen)
       let n = 1;
       while (i0 + n < lines.length && /^\s+\S/.test(lines[i0 + n])) n++;
+      // v346: loopt een codeblok over de grens van de taak heen, dan niet verplaatsen (het venster blijft open, er verandert niets)
+      if (codeLooptDoor(lines, i0, n)) {
+        toast('De taak is niet verplaatst: hij bevat een codeblok dat buiten de taak doorloopt. Verplaats de taak met de hand, of sluit het codeblok binnen de taak.');
+        return;
+      }
+      verplaatst = { van: i0, aantal: n };
       const block = lines.splice(i0, n);
       block[0] = newLine.replace(/^\s+/, '');
       res.block = block;
@@ -18785,18 +18884,28 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       lastHead = null;
     } else {
       /* v308: de kop die je koos, ook als er meer koppen met dezelfde tekst en hetzelfde niveau zijn. Tot v307 won de eerste
-         met die tekst en dat niveau. Bij verplaatsen is de taak hierboven al weggehaald, dus de regelnummers kunnen zijn
-         verschoven: de kop wordt gezocht als de hoeveelste met die tekst en dat niveau. */
-      const headsNow = mdHeadings(lines.join('\n'));
-      const voor = mdHeadings(ta.value), want = voor[+headSel], keer = kopKeer(voor, +headSel);
-      const h = headsNow.find((x, i) => x.text === want.text && x.level === want.level && kopKeer(headsNow, i) === keer) || headsNow[+headSel];
+         met die tekst en dat niveau. v346: de kop wordt niet meer opnieuw gezocht nadat de taak is weggehaald (dat telde de
+         koppen anders als de taak een hek meenam, en viel dan stil terug op een andere kop): zijn regel wordt vóór het
+         weghalen bepaald en schuift alleen op met de weggehaalde regels erboven. */
+      const voor = mdHeadings(ta.value), want = voor[+headSel];
+      const regel = !want ? null : verplaatst ? kopRegelNaWeghalen(want.line, verplaatst.van, verplaatst.aantal) : want.line;
+      if (want && verplaatst && regel === null && want.line >= verplaatst.van) {
+        toast('De taak is niet verplaatst: de gekozen kop staat in de ingesprongen regels van de taak zelf. Kies een andere kop.');
+        return;
+      }
+      if (regel === null || regel >= lines.length || !/^\s{0,3}#{1,6}\s/.test(lines[regel])) {
+        toast((verplaatst ? 'De taak is niet verplaatst' : 'De taak is niet toegevoegd') + ': de gekozen kop is niet meer te vinden. Sluit dit venster en probeer het opnieuw.');
+        return;
+      }
       let end = lines.length;
-      for (let i = h.line + 1; i < lines.length; i++) if (/^\s{0,3}#{1,6}\s/.test(lines[i])) { end = i; break; }
+      for (let i = regel + 1; i < lines.length; i++) if (/^\s{0,3}#{1,6}\s/.test(lines[i])) { end = i; break; }
       let k = end - 1;
-      while (k > h.line && lines[k].trim() === '') k--;
+      while (k > regel && lines[k].trim() === '') k--;
       lines.splice(k + 1, 0, ...insertLines);
       at = k + 1;
-      lastHead = { text: h.text, level: h.level, keer: kopKeer(headsNow, headsNow.indexOf(h)) };
+      // de hoeveelste kop met die tekst en dat niveau, zoals het nu in de tekst staat (de taak staat ná de kop, dus regel klopt nog)
+      const na = mdHeadings(lines.join('\n')), j = na.findIndex(x => x.line === regel);
+      lastHead = { text: want.text, level: want.level, keer: j >= 0 ? kopKeer(na, j) : kopKeer(voor, +headSel) };
     }
     const wasEdit = !!TF;
     ta.value = lines.join('\n') + '\n';
