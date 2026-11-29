@@ -2504,7 +2504,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <p class="lic-uitleg">Loopt werkdruk.md, daginvoer.md en je notities na op syntaxfouten, taken die niet meetellen, opmaak, schrijfstijl en ongewenste patronen. De pagina wijzigt niets: je verbetert de regels zelf, in Document of in het notitievenster.</p>
       <div class="tc-balk">
         <label class="tc-veld">Bestand <select id="tc-bestand" class="knop"><option value="">Alle bestanden</option></select></label>
-        <label class="tc-veld">Soort <select id="tc-groep" class="knop"><option value="">Alle soorten</option><option>Syntax</option><option>Taken</option><option>Opmaak</option><option>Schrijfstijl</option><option>Patronen</option><option>Bestand</option></select></label>
+        <label class="tc-veld">Soort <select id="tc-groep" class="knop"><option value="">Alle soorten</option><option>Syntax</option><option>Taken</option><option>Opmaak</option><option>Schrijfstijl</option><option>Patronen</option><option>Bestand</option><option value="Na een update" id="tc-groep-na">Na een update</option></select></label>
         <div class="seg tc-ernst" id="tc-ernst" role="group" aria-label="Ernst">
           <button type="button" data-tc-ernst="alles" aria-pressed="true">Alles <b>0</b></button><button type="button" data-tc-ernst="fout" aria-pressed="false">Fouten <b>0</b></button><button type="button" data-tc-ernst="waarschuwing" aria-pressed="false">Waarschuwingen <b>0</b></button><button type="button" data-tc-ernst="tip" aria-pressed="false">Tips <b>0</b></button>
         </div>
@@ -2528,6 +2528,13 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v348</span> Tekstcontrole zoekt wat je na een update zelf moet nalopen <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>In Tekstcontrole staat een zevende soort, <i>Na een update</i>. Die zoekt in werkdruk.md en je notities naar plekken die horen bij een handmatige actie uit de release notes, en noemt bij elke bevinding de versie, de regel en wat je kunt doen: een punt met alleen een backslash (<code>- \</code>, v347), een <code>\</code> achter een taak zonder tekst eronder (v271), een eigenschapregel zonder inspringing na een subpunt (v341), een frequentie of uren die alleen in de tekst van een link staan (v323), een jaartal bij <i>wanneer</i> van een terugkerende taak (v220), <i>eenmalig 2027</i> in de naam van een taak die daardoor niet meetelt (v270), een tabelkop als <i>Frequent</i> of <i>Doorlooptijd</i> die niet meer als frequentie of uren wordt gelezen (v328, v304), een licentie met een afvinkvakje (v282) en de kop <i>Geldigheid licenties</i> boven de titel van een notitie (v281). Bij <b>Soort</b> staat hoeveel het er zijn. Er wordt niets gewijzigd en je krijgt geen melding: je kijkt het na wanneer je wilt.</li>
+      <li><span class="soort nieuw">nieuw</span>In Instellingen staat onder <i>Tabblad Totaaloverzicht</i> de schakelaar <i>Tekstcontrole na een update</i> (standaard aan). Heb je alles nagelopen, zet hem dan uit: de soort wordt dan niet meer gecontroleerd en staat niet meer bij Soort. Uit komt in instellingen.md als <code>- Tekstcontrole na een update: uit</code>; zolang je hem niet omzet, verandert je instellingen.md niet.</li>
+      <li>Niet alles is te vinden: handmatige acties waarbij tekst verloren is gegaan (zoals v317 en v279), die buiten je bestanden liggen (het kopiëren naar de productiemap) of waarbij het patroon ook bij gewone tekst zou afgaan (zoals v269, v275 en v280), staan er niet in. Wat de pagina al bij het openen van je map meldt (v143, v152, v203, v298), wordt niet dubbel gemeld. Enkele regels kunnen iets aanwijzen dat je bewust zo schreef: een jaartal bij <i>wanneer</i> (tip), een taak met een vakje onder de licenties (tip), een punt dat met opzet op <code>\</code> eindigt; laat die staan.</li>
+      <li>Tests: twaalf nieuwe in Node (elke regel met gevallen die wel en die bewust niet worden gemeld, zoals een Windows-pad, een harde regelafbreking, een codeblok en een ingesprongen eigenschapregel; de instelling heen en terug) en twee in een echte browser (de soort met elke regel, naar de regel springen, de schakelaar uit en aan); ze falen op v347. De golden masters en de momentopnames zijn ongewijzigd. Hulp bijgewerkt: <i>Tekstcontrole</i> en <i>De balk en de tabbladen</i>.</li>
+      <li>Handmatige actie: geen. Wil je de controle niet, zet dan in Instellingen <i>Tekstcontrole na een update</i> uit.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v347</span> Enter na typen in een nieuw punt geeft geen extra lege regel meer <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Drukte je in <b>Document</b> aan het eind van een punt op Enter, wachtte je tot het lege punt zijn label <i>werkdruk: frequentie ontbreekt</i> had, typte je tekst en drukte je weer op Enter, dan was het nieuwe punt twee regels hoog: het opsommingsteken met een lege regel eronder. Sprong je daarna in met Tab, dan stond de cursor onder het opsommingsteken in plaats van ernaast. Sloeg je zo op, dan kwam er een losse backslash (<code>- \</code>) in werkdruk.md. Het gebeurde in een opsomming en in een genummerde lijst; niet bij taken met een vinkje, alinea's en koppen, en niet als je doortypte voordat het label verscheen. Oorzaak: het label van een leeg punt staat vóór de onzichtbare regelafbreking die dat punt zijn hoogte geeft, en die bleef na het typen achter het label staan en kwam bij Enter mee naar het nieuwe punt. Die regelafbreking gaat nu weg zodra er tekst in het punt staat, een leeg nieuw punt houdt er hooguit één, en een leeg punt schrijft nooit meer een backslash in het bestand.</li>
       <li><span class="soort nieuw">nieuw</span>Tests: drie nieuwe (één in Node voor het bestand, twee in de browser: de handeling in een opsomming en in een genummerde lijst, met de hoogte van het nieuwe punt, inspringen met Tab en opslaan); ze falen op v346. Dezelfde handeling is op tien plekken nagespeeld, vóór en na: een punt, daarna Tab, een taak met een vinkje, een subpunt, een genummerde lijst, een alinea, een kop, een leeggemaakt punt, Shift+Enter aan het eind (de regelafbreking blijft) en Enter midden in een punt. De golden masters en de momentopnames zijn ongewijzigd. Hulp niet geraakt.</li>
@@ -4515,7 +4522,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
-      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): uren, parttimedag, verlof, feestdagen, geboorteverlof, weergave (waaronder <i>Herkende tijd in taken</i>: hoe Document laat zien wat de pagina als tijd leest), historie en codes voor notities. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Het venster heeft twee delen: <i>Algemeen</i> geldt voor elk jaar; <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Onderaan staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof. werkdruk.md, je notities en de historie blijven staan. Je klikt twee keer om te bevestigen.</li>
+      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): uren, parttimedag, verlof, feestdagen, geboorteverlof, weergave (waaronder <i>Herkende tijd in taken</i>: hoe Document laat zien wat de pagina als tijd leest, en <i>Tekstcontrole na een update</i>: of Tekstcontrole de soort <i>Na een update</i> naloopt), historie en codes voor notities. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Het venster heeft twee delen: <i>Algemeen</i> geldt voor elk jaar; <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Onderaan staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof. werkdruk.md, je notities en de historie blijven staan. Je klikt twee keer om te bevestigen.</li>
       <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd.</li>
       <li><b>Vergrootglas</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): zoeken in alles, zie <i>Zoeken in alles</i>.</li>
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
@@ -4836,12 +4843,13 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <p>Het tabblad <b>Tekstcontrole</b> (in de zijbalk onder <i>Overzicht</i>) loopt je markdownbestanden na en laat zien wat er niet klopt of beter kan. Het gaat vooral om <code>werkdruk.md</code>; <code>daginvoer.md</code> en je notities worden ook gecontroleerd. De pagina wijzigt niets: je verbetert de regels zelf. Daarnaast staan hier de bevindingen van de controle van alle bestanden in de map (zie het laatste punt).</p>
     <ul>
       <li>Elke bevinding heeft een ernst. Een <b>fout</b> is iets wat niet werkt zoals je het typte (een codeblok dat niet is afgesloten, een vinkje dat niet wordt herkend, een link die afbreekt, een datum die niet bestaat). Een <b>waarschuwing</b> is iets wat waarschijnlijk niet de bedoeling is (een taak die niet meetelt voor de werkdruk, een overgeslagen kopniveau, een dubbele kop of taak, een woord dat twee keer achter elkaar staat). Een <b>tip</b> gaat over netheid en schrijfstijl (spaties aan het eind van een regel, meerdere lege regels, een lange zin, hoofdletters, een aantekening als TODO).</li>
-      <li>De bevindingen zijn ingedeeld in zes soorten: <i>Syntax</i>, <i>Taken</i>, <i>Opmaak</i>, <i>Schrijfstijl</i>, <i>Patronen</i> en <i>Bestand</i>. Met de keuzelijsten <b>Bestand</b> en <b>Soort</b> en de knoppen <b>Alles</b>, <b>Fouten</b>, <b>Waarschuwingen</b> en <b>Tips</b> beperk je de lijst; het getal op elke knop is het aantal.</li>
+      <li>De bevindingen zijn ingedeeld in zeven soorten: <i>Syntax</i>, <i>Taken</i>, <i>Opmaak</i>, <i>Schrijfstijl</i>, <i>Patronen</i>, <i>Bestand</i> en <i>Na een update</i>. Met de keuzelijsten <b>Bestand</b> en <b>Soort</b> en de knoppen <b>Alles</b>, <b>Fouten</b>, <b>Waarschuwingen</b> en <b>Tips</b> beperk je de lijst; het getal op elke knop is het aantal. Bij <i>Na een update</i> staat in de keuzelijst Soort ook hoeveel bevindingen er zijn.</li>
       <li>Bij elke bevinding staat de regel uit het bestand en een advies hoe je het oplost. Gaat het om een bepaalde plek in de regel, dan is die gemarkeerd; bij een bevinding over de hele regel (een taak die niet meetelt, een dubbele kop of taak, lege regels, een lange zin) niet. Komt hetzelfde op veel regels voor (bijvoorbeeld spaties aan het eind), dan staat het één keer in de lijst, met de andere regels erbij.</li>
       <li>Klik op <b>regel …</b> om naar die regel te gaan. Bij werkdruk.md kom je in Document op die regel, die even oplicht. Bij een notitie opent het notitievenster van die code; bij de daginvoer ga je naar het tabblad Daginvoer. Bij een bestand dat de pagina niet op een regel kan openen (historie, versiebestanden, instellingen.md) staat alleen het regelnummer.</li>
       <li>werkdruk.md wordt gecontroleerd zoals hij nu in de pagina staat, dus met wijzigingen die je nog niet hebt opgeslagen. De controle draait opnieuw als je het tabblad opent, als werkdruk.md of een notitie verandert, en met <b>Opnieuw controleren</b>; die knop kijkt ook de bestanden in de map opnieuw na.</li>
       <li>Tekst in een codeblok (tussen <code>```</code>) en code tussen backticks wordt niet gecontroleerd. De soort <i>Taken</i> geldt alleen voor werkdruk.md, en volgt wat het tabblad Taken <i>Onvolledig</i> noemt.</li>
       <li>Niet elke bevinding is een fout van jou: een tip mag je laten staan. De controle kent geen spelling en geen grammatica.</li>
+      <li><b>Na een update.</b> Soms vraagt een nieuwe versie dat je zelf iets naloopt; dat staat in de release notes bij <i>Handmatige actie</i>. Wat de pagina daarvan in je bestanden kan zien, staat onder de soort <i>Na een update</i>, met bij elke bevinding de versie waar hij bij hoort: in werkdruk.md een punt met alleen een backslash (<code>- \</code> of <code>3. \</code>), een <code>\</code> aan het eind van een taak zonder tekst eronder, een eigenschapregel zonder inspringing na een subpunt (die hoort nu bij de taak erboven), een taak waarvan de frequentie of de uren alleen in de tekst van een link staan, een jaartal bij <i>wanneer</i> van een terugkerende taak (die telt dan alleen in dat jaar), <i>eenmalig 2027</i> in de naam van een taak zonder jaar bij de frequentie, en een tabelkop als <i>Frequent</i> of <i>Doorlooptijd</i> die niet als frequentie of uren wordt gelezen; in een notitie een licentie met een afvinkvakje (dat is een taak) en de kop <i>Geldigheid licenties</i> boven de titel. Een backslash midden in een punt met tekst eronder (een harde regelafbreking), een pad als <code>K:\Team\</code> en alles in een codeblok tellen niet. Er komt geen melding bij het openen van de map. Heb je alles nagelopen, zet dan in Instellingen <i>Tekstcontrole na een update</i> uit; de soort wordt dan niet meer gecontroleerd en staat niet meer bij Soort.</li>
       <li><b>Bestanden in de map.</b> Kies je een map (en bij <i>Opnieuw inladen</i>), dan kijkt de pagina stil elk bestand na: werkdruk.md, instellingen.md, daginvoer.md, de drie historiebestanden en alle notities met hun versiebestanden. Ze schrijft daarbij niets en je kunt meteen verder werken. Bevindingen staan hier onder de soort <i>Bestand</i>. Een <b>fout</b> is iets waarbij tekst verloren kan gaan: een bestand dat halverwege lijkt afgebroken (een blok aan het eind zonder afsluitende regel), een bestand waaruit de pagina bij je eerste wijziging tekst zou laten vallen of dat ze daarna anders zou lezen, of een versiebestand dat niet te lezen is. Daarvan krijg je bij het openen één melding, en zolang het zo is staat onder Bron in de zijbalk hoeveel bestanden het zijn en staat het ook bovenaan dit tabblad. Herstel zo'n bestand in een teksteditor, of haal de inhoud terug uit een versie, de historie of een back-up; klik daarna op <b>Opnieuw controleren</b>. Een <b>tip</b> is niet erg: twee soorten regeleinden door elkaar, geen regeleinde aan het eind, een BOM, een versiebestand zonder notitie, of een bestand dat bij je eerste wijziging de vorm van de pagina krijgt (bijvoorbeeld andere lege regels), zonder dat er iets verloren gaat. Dat instellingen.md bij een wijziging wordt aangevuld met alle instellingen, is geen bevinding. Een notitie die niet te lezen is en twee notitiebestanden die alleen in hoofdletters verschillen, meldt de pagina zoals altijd bij het openen. In een map die alleen gelezen kan worden (Firefox, Safari) gebeurt hetzelfde met de bestanden die je bij het kiezen van de map gaf; <i>Opnieuw inladen</i> kan daar niet: kies de map opnieuw om ze opnieuw te laten nakijken. Bij een los bestand kijkt de pagina alleen dat bestand na.</li>
     </ul>
   </section>
@@ -7414,11 +7422,14 @@ function alineaUrgent(lines, i) {
 
 // v276: spoor (optioneel, een leeg object) krijgt in spoor.regels per regelnummer wat daar als tijd gelezen is:
 // { tekst, stukken: [{ van, tot, soort }] }, zie tijdSpoor. De uitkomst zelf ({ tasks, lines }) is met en zonder spoor gelijk.
-function parseMarkdown(md, spoor) {
+// v348 (Tekstcontrole, soort Na een update): het spoor krijgt ook spoor.eigenschappen (eigenschapregels die sinds v341 bij een
+// ander punt horen) en spoor.tabellen (de kopregel van elke tabel met wat de berekening in elke kolom leest).
+// opties.linkTekstMee (v348): lees de tekst van links mee, zoals tot v322; alleen om te zien welke taken door v323 iets missen.
+function parseMarkdown(md, spoor, opties) {
   const vorige = linkTeksten;
   // v323; staat er in de tekst zelf al een teken uit het privégebied (bijvoorbeeld een pictogram uit een ander programma), dan
   // wordt er niet gemaskeerd: zo'n teken kan dan nooit voor een linktekst worden aangezien (links tellen dan mee zoals tot v322)
-  linkTeksten = RE_LINKMASKER.test(String(md)) ? null : [];
+  linkTeksten = RE_LINKMASKER.test(String(md)) || (opties && opties.linkTekstMee) ? null : [];
   try { return leesTakenlijst(md, spoor); } finally { linkTeksten = vorige; }
 }
 function leesTakenlijst(md, spoor) {
@@ -7429,6 +7440,7 @@ function leesTakenlijst(md, spoor) {
   const headingStack = []; // {level,node}
   let liStack = [];        // {indent,node}
   let skipLevel = 0;      // onder een kop met <!-- geen werkdruk --> telt niets mee
+  const verschoven = { eigenschappen: [], tabellen: [] };   // v348: alleen met een spoor (zie parseMarkdown)
 
   const mkNode = (kind, text, extra) => {
     const sp = spoor ? { regel: extra.line, f: null, h: null, w: [] } : undefined;
@@ -7478,6 +7490,7 @@ function leesTakenlijst(md, spoor) {
       if (/^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(next)) {
         const map = tabelKolommen(parseCells(trimmed));
         table = { map, valid: map.freq !== undefined || map.hours !== undefined };
+        if (spoor) verschoven.tabellen.push({ regel: li + 1, koppen: parseCells(trimmed).map(c => c.trim()), kolommen: Object.assign({}, map) });   // v348
         li++; // scheidingsregel overslaan
         continue;
       }
@@ -7511,6 +7524,9 @@ function leesTakenlijst(md, spoor) {
     if (pk && !(isList && parsePositional(cleanBody))) { // eigenschapregel
       const target = eigenschapDoel(isList, indent, liStack, lastHeading, lastNonProp);
       if (target && spoor) regelTekst[li + 1] = cleanInline(body);
+      // v348: hoort de regel sinds v341 bij een eerder punt op zijn eigen inspringing en niet meer bij het laatste (diepere) subpunt?
+      const laatste = liStack.length ? liStack[liStack.length - 1] : null;
+      if (spoor && isList && target && target.kind === 'li' && target.indent === indent && laatste && laatste.node !== target) verschoven.eigenschappen.push({ regel: li + 1, doel: target, subpunt: laatste.node });
       if (target) pasEigenschapToe(target, pk, pm[2], spoor && maskBody.gelijk && ((a, b) => ({ regel: li + 1, van: cleanBody.length - pm[2].length + a, tot: cleanBody.length - pm[2].length + b })));
       continue;
     }
@@ -7534,6 +7550,11 @@ function leesTakenlijst(md, spoor) {
   classificeer(nodes);
   if (spoor) spoor.regels = tijdSpoor(nodes, regelTekst);
   if (linkTeksten) nodes.forEach(linkTekstenTerug);   // v323: na het spoor (dat werkt met de gemaskeerde tekst), vóór de taken
+  if (spoor) {   // v348
+    const punt = (n) => ({ regel: n.line, naam: n.name || 'Naamloze taak' });
+    spoor.eigenschappen = verschoven.eigenschappen.map(e => ({ regel: e.regel, doel: punt(e.doel), subpunt: punt(e.subpunt) }));
+    spoor.tabellen = verschoven.tabellen;
+  }
   const tasks = [], seen = {};
   for (const n of nodes) if (n.isTask) tasks.push(taakUitNode(n, seen));
   return { tasks, lines: lines.length };
@@ -7930,7 +7951,8 @@ function urenPerSoort(items, soortVanId) {
    Kern van deel 2: de DOM-vrije logica van het documentdeel (sinds v108 los, zodat hij getest kan worden)
    Markdown naar HTML, regels van taken en koppen, het verschil per regel en de bestanden
    werkdruk_historie.md (en de andere historiebestanden) en daginvoer.md lezen en schrijven.
-   Gebruikt alleen WIB.hulp. Naar buiten: WIB.kern.document; het documentdeel haalt de namen hieruit.
+   Gebruikt WIB.hulp en, alleen in de tekstcontrole (lint, soort Na een update, v348), parseMarkdown, parseWhen en looptijdVan
+   uit de rekenkern en licNalopen uit de notities-kern. Naar buiten: WIB.kern.document; het documentdeel haalt de namen hieruit.
    ========================================================================== */
 WIB.kern.document = (function () {
   'use strict';
@@ -9791,7 +9813,11 @@ WIB.kern.document = (function () {
      hetzelfde, bij een gebundelde bevinding) }. Er wordt niets gewijzigd: de gebruiker verbetert zelf.
      opties.soort: 'werkdruk' (alles), 'notitie' (geen takenregels) of 'daginvoer' (geen takenregels en geen regels over
      koppen: die schrijft de pagina daar zelf). opties.taken: de taken uit de rekenkern (parseMarkdown(tekst).tasks), voor
-     de groep Taken. */
+     de groep Taken.
+     v348: opties.naUpdate (true): ook de groep Na een update, met de regels die horen bij een handmatige actie uit de
+     release notes (zie NA_UPDATE). Elke bevinding noemt de versie. Voor werkdruk.md leest deze groep de taken met de
+     berekening zelf (parseMarkdown met een spoor, parseWhen en looptijdVan uit de rekenkern), voor een notitie de
+     licenties met licNalopen uit de notities-kern; beide zijn geladen voordat lint wordt aangeroepen. */
   const LINT_CODES = ['urgent', 'geen werkdruk', 'ingeklapt', 'uitgeklapt'];
   const LINT_LETTER = 'A-Za-zÀ-ÖØ-öø-ÿ';
   function lintAfstand(a, b) {
@@ -9808,6 +9834,66 @@ WIB.kern.document = (function () {
     const wis = function (s) { return s.replace(/[^\n]/g, ' '); };
     return l.replace(/(`+)[^`]*?\1/g, wis).replace(/<!--[\s\S]*?-->/g, wis).replace(/\]\([^)\s]*(?:\s+"[^"]*")?\)/g, wis)
       .replace(/<(?:https?:|mailto:)[^>\s]*>/gi, wis).replace(/\b(?:https?:\/\/|www\.|file:\/\/|mailto:)[^\s)>\]]+/gi, wis).replace(/\b[a-z]:\\[^\s]+/gi, wis);
+  }
+  // v348: de groep Na een update. Per regel de versie en de tekst; de plek van elke regel staat bij lint (v347, v271),
+  // naUpdateTaken (v341, v323, v220, v270, v304, v328) en naUpdateNotitie (v282, v281).
+  const NA_UPDATE = 'Na een update';
+  // een regel die het punt erboven voortzet (geen lege regel, geen nieuw punt, kop, codeblok, citaat, lijn of tabel)
+  function lintVervolg(r) {
+    return r !== undefined && !!r.trim() && !reLijst.test(r) && !reHr.test(r) && !/^ {0,3}(?:#{1,6}(?:\s|$)|```|~~~|>)/.test(r) && r.trim().charAt(0) !== '|';
+  }
+  // werkdruk.md: wat de berekening sinds een versie anders leest (meld zoals in lint)
+  function naUpdateTaken(bron, lijnen, meld) {
+    const spoor = {}, nu = parseMarkdown(bron, spoor).tasks, mee = parseMarkdown(bron, null, { linkTekstMee: true }).tasks;
+    const opRegel = {}; nu.forEach(function (t) { opRegel[t.line] = t; });
+    // v341: een eigenschapregel zonder inspringing na een subpunt hoort bij het punt op zijn eigen inspringing
+    (spoor.eigenschappen || []).forEach(function (e) {
+      meld(e.regel, 'waarschuwing', NA_UPDATE, 'na-v341', 'Sinds v341 hoort deze eigenschapregel bij "' + e.doel.naam + '" (regel ' + e.doel.regel + '), niet meer bij het subpunt "' + e.subpunt.naam + '" (regel ' + e.subpunt.regel + ').',
+        'Kijk in Taken en het weektotaal of het klopt. Hoort de regel bij het subpunt, spring hem dan verder in dan het subpunt.');
+    });
+    // v323: frequentie of uren alleen in de tekst van een link (de lezing zoals tot v322 heeft ze wel, de lezing van nu niet)
+    mee.forEach(function (m) {
+      const t = opRegel[m.line];
+      if (m.klaar || (t && t.klaar) || m.freqInherited || !/\]\(|https?:\/\/|www\./i.test(lijnen[m.line - 1] || '')) return;
+      const mist = [];
+      if (m.freq && !(t && t.freq)) mist.push('de frequentie');
+      if (m.hoursSpec && !(t && t.hoursSpec)) mist.push('de uren');
+      if (!mist.length) return;
+      meld(m.line, 'waarschuwing', NA_UPDATE, 'na-v323', 'In "' + (t || m).name + '" ' + (mist.length > 1 ? 'staan ' : 'staat ') + mist.join(' en ') + ' alleen in de tekst van een link. Sinds v323 leest de werkdruk die niet mee: ' + (t ? 'de taak telt niet mee.' : 'de regel is geen taak meer.'),
+        'Zet de frequentie en de uren buiten de link, bijvoorbeeld - [Overleg](adres) - wekelijks - 2 uur.');
+    });
+    nu.forEach(function (t) {
+      if (t.klaar) return;
+      // v220: een jaartal bij wanneer van een terugkerende taak
+      if (t.freq && t.freq !== 'eenmalig' && t.when && looptijdVan(parseWhen(t.when)))
+        meld(t.line, 'tip', NA_UPDATE, 'na-v220', 'Bij wanneer van de terugkerende taak "' + t.name + '" staat een jaartal ("' + t.when + '"). Sinds v220 telt de taak dan alleen in die periode, niet elk jaar.',
+          'Bedoel je elk jaar, haal het jaartal dan weg. In Taken zie je onder wanneer hoe de pagina het leest.');
+      // v270: het jaar van "in …" bij Naar een nieuw jaar in de naam in plaats van bij de frequentie
+      const jn = t.freq === 'eenmalig' && !t.jaar ? /\beenmalig\s+(20\d{2})\b/i.exec(t.name) : null;
+      if (jn) meld(t.line, 'waarschuwing', NA_UPDATE, 'na-v270', 'In de naam van de eenmalige taak "' + t.name + '" staat "' + jn[0] + '", maar bij de frequentie staat geen jaar. Tot v270 kwam het jaar bij Naar een nieuw jaar soms in de naam terecht.',
+        'Haal ' + jn[1] + ' uit de naam en zet het bij de frequentie (eenmalig ' + jn[1] + '); dan telt de taak weer mee. De kopie werkdruk-<jaar>.md heeft de oude regel.');
+    });
+    // v328 en v304: een tabelkop die net niet als frequentie of uren wordt gelezen, in een tabel met taken
+    (spoor.tabellen || []).forEach(function (tb) {
+      const vrij = function (i) { return Object.keys(tb.kolommen).every(function (k) { return tb.kolommen[k] !== i; }); };
+      const kop = tb.koppen.map(function (h) { return h.toLowerCase(); });
+      const fi = tb.kolommen.freq === undefined ? kop.findIndex(function (h, i) { return vrij(i) && /^freq/.test(h); }) : -1;
+      const ui = tb.kolommen.hours === undefined ? kop.findIndex(function (h, i) { return vrij(i) && /^[a-zà-ÿ]{3,}(?:uren|tijd|duur)$/.test(h); }) : -1;
+      if (fi >= 0 && (tb.kolommen.hours !== undefined || ui >= 0))
+        meld(tb.regel, 'waarschuwing', NA_UPDATE, 'na-v328', 'De kolom "' + tb.koppen[fi] + '" wordt sinds v328 niet meer als frequentie gelezen.', 'Bedoel je de frequentie, geef de kolom dan de kop Frequentie; nu tellen de taken in deze tabel niet mee.');
+      if (ui >= 0 && (tb.kolommen.freq !== undefined || fi >= 0))
+        meld(tb.regel, 'waarschuwing', NA_UPDATE, 'na-v304', 'De kolom "' + tb.koppen[ui] + '" wordt sinds v304 niet meer als uren gelezen.', 'Bedoel je de uren per keer, geef de kolom dan de kop Uren; nu staan de taken in deze tabel in Taken als onvolledig.');
+    });
+  }
+  // een notitie: de licenties (notities-kern)
+  function naUpdateNotitie(bron, meld) {
+    const N = WIB.kern.notities;
+    if (!N) return;
+    const l = N.licNalopen(bron);
+    l.vink.forEach(function (r) {
+      meld(r, 'tip', NA_UPDATE, 'na-v282', 'Dit punt onder Geldigheid licenties heeft een afvinkvakje. Sinds v282 is het een taak en geen licentie.', 'Moet het een licentie zijn, haal dan [ ] weg (- CRM: 31-12-2026). Is het een taak, dan klopt het zo.');
+    });
+    if (l.kopBovenTitel) meld(l.kopBovenTitel, 'waarschuwing', NA_UPDATE, 'na-v281', 'De kop Geldigheid licenties staat boven de titel van de notitie (regel ' + l.titel + ').', 'Dat kon tot v281 gebeuren bij een notitie met een BOM. Zet de titel weer bovenaan en sla op.');
   }
   function lint(tekst, opties) {
     opties = opties || {};
@@ -9922,6 +10008,16 @@ WIB.kern.document = (function () {
         if (naam.trim().length > 120) meld(nr, 'tip', 'Schrijfstijl', 'langpunt', 'Lange omschrijving (' + naam.trim().length + ' tekens).', 'Houd de naam kort en zet de toelichting in een subpunt, in het veld opmerkingen of in de notities.');
       } else if (!kop) lijstStapel = /^\s/.test(l) ? lijstStapel : [];
 
+      // --- v348: na een update ---
+      if (opties.naUpdate && item && soort !== 'daginvoer') {
+        const zr = z.replace(/\s+$/, ''), stuk = zr.split(/\s/).pop(), schuin = /\\+$/.exec(zr);
+        if (/^\\\s*$/.test(item[3].replace(/^\[[ xX]\]\s+/, '')))
+          meld(nr, 'waarschuwing', NA_UPDATE, 'na-v347', 'Opsommingspunt met alleen een backslash (\\). Die kwam er tot v347 soms in als je in Document na Enter typte en weer op Enter drukte.', 'Haal de \\ weg en typ de tekst van het punt erachter, of haal de regel weg als het punt leeg is.', l.lastIndexOf('\\'), 1);
+        // v271: een \ achter het punt zonder regel eronder die hem voortzet; niet in een pad (C:\map\, \\server\map\) of code
+        else if (schuin && schuin[0].length % 2 === 1 && stuk.slice(0, -1).indexOf('\\') < 0 && stuk.indexOf(':') < 0 && !lintVervolg(lijnen[i + 1]))
+          meld(nr, 'waarschuwing', NA_UPDATE, 'na-v271', 'Een backslash (\\) aan het eind van het punt, zonder tekst eronder. Die kwam er tot v271 soms achter een taak met subpunten als je in Document op Enter drukte.', 'Haal de \\ aan het eind weg; nu staat hij als losse \\ in de tekst.', zr.length - 1, 1);
+      }
+
       // --- tabellen ---
       const cellen = function (r) { let t = r.trim(); if (t.charAt(0) === '|') t = t.slice(1); if (/\|$/.test(t) && !/\\\|$/.test(t)) t = t.slice(0, -1); return t.split(/(?<!\\)\|/).length; };
       const isScheiding = function (r) { return /^\s*\|?\s*:?-{1,}:?\s*(\|\s*:?-{1,}:?\s*)*\|?\s*$/.test(r || '') && (r || '').indexOf('-') >= 0; };
@@ -10009,6 +10105,8 @@ WIB.kern.document = (function () {
       tekens[t].forEach(function (r) { bundel(r, 'tip', 'Opmaak', 'opsomteken' + t, 'Opsommingspunt met ' + t + ', terwijl de meeste punten ' + gebruikt[0] + ' gebruiken.', 'Gebruik overal hetzelfde teken (' + gebruikt[0] + ').', 0, 0); });
     });
 
+    if (opties.naUpdate && soort === 'werkdruk') naUpdateTaken(bron, lijnen, meld);   // v348
+    if (opties.naUpdate && soort === 'notitie') naUpdateNotitie(bron, meld);
     // --- taken (alleen werkdruk.md): wat de werkdrukberekening niet kan gebruiken ---
     if (soort === 'werkdruk' && opties.taken) {
       const gezien = {};
@@ -12569,6 +12667,7 @@ WIB.kern.document = (function () {
       zetFilter(!filterUrgent);
       if (['taken', 'maand', 'week', 'dag'].indexOf(tabActief) >= 0) WIB.werkdruk.tekenAlles();
     }
+    if (tcNaUpdateAan !== null && (WIB.werkdruk.instelling('tcNaUpdate') !== false) !== tcNaUpdateAan) planTekstcontrole();   // v348
   }
   // mmPuntenDicht[id]: de tak toont wel zijn subkoppen, maar niet zijn opsommingspunten (tussenstand).
   let mmPuntenDicht = {}, mmBekend = {};   // mmBekend: de takken die al eens in de boom zaten
@@ -15519,10 +15618,12 @@ WIB.kern.document = (function () {
   const tcLijst = document.getElementById('tc-lijst'), tcBestand = document.getElementById('tc-bestand'), tcGroep = document.getElementById('tc-groep');
   const tcStatus = document.getElementById('tc-status'), tcErnstKnoppen = document.getElementById('tc-ernst');
   const TC_ERNST = { fout: ['Fout', 'Fouten'], waarschuwing: ['Waarschuwing', 'Waarschuwingen'], tip: ['Tip', 'Tips'] };
-  let tcBeurt = 0, tcPlan = 0, tcBestanden = [], tcErnst = 'alles';
+  // v348: de soort Na een update (Instellingen → Tekstcontrole na een update); tcNaUpdateAan: de stand bij de laatste controle
+  const tcNaOptie = document.getElementById('tc-groep-na');
+  let tcBeurt = 0, tcPlan = 0, tcBestanden = [], tcErnst = 'alles', tcNaUpdateAan = null;
   function tcControleer() {
     if (!bron || laatsteTekst === null || laatsteTekst === undefined) { tcBestanden = []; tcLijst.innerHTML = ''; tcStatus.textContent = ''; return Promise.resolve(); }
-    const beurt = ++tcBeurt, N = window.WIB.notities;
+    const beurt = ++tcBeurt, N = window.WIB.notities, naUpdate = !window.WIB.werkdruk || WIB.werkdruk.instelling('tcNaUpdate') !== false;
     const codes = N ? N.bekend().filter(function (c, i, a) { return a.indexOf(c) === i && N.heeft(c); }).sort() : [];
     tcStatus.textContent = 'Bezig met controleren…';
     return leesDetails(codes).then(function (lijst) {
@@ -15535,10 +15636,15 @@ WIB.kern.document = (function () {
       });
       bestanden.forEach(function (b) {
         b.lijnen = b.tekst.replace(/^﻿/, '').split(/\r\n|\n|\r/);
-        b.bevindingen = b.leesfout ? [] : lint(b.tekst, { soort: b.soort, taken: b.soort === 'werkdruk' ? parseMarkdown(b.tekst).tasks : null });
+        b.bevindingen = b.leesfout ? [] : lint(b.tekst, { soort: b.soort, taken: b.soort === 'werkdruk' ? parseMarkdown(b.tekst).tasks : null, naUpdate: naUpdate });
       });
       tcMetMapControle(bestanden);
       tcBestanden = bestanden;
+      // v348: staat de soort Na een update uit, dan staat hij ook niet bij Soort; aan: met het aantal bevindingen erachter
+      tcNaUpdateAan = naUpdate;
+      tcNaOptie.hidden = tcNaOptie.disabled = !naUpdate;
+      if (!naUpdate && tcGroep.value === tcNaOptie.value) tcGroep.value = '';
+      tcNaOptie.textContent = tcNaOptie.value + ' (' + bestanden.reduce(function (n, b) { return n + b.bevindingen.filter(function (x) { return x.groep === tcNaOptie.value; }).length; }, 0) + ')';
       // de keuzelijst met bestanden; de keuze blijft staan als het bestand er nog is
       const gekozen = tcBestand.value;
       tcBestand.innerHTML = '<option value="">Alle bestanden (' + bestanden.length + ')</option>' + bestanden.map(function (b) {
@@ -15852,6 +15958,9 @@ WIB.kern.werkdruk = (function () {
     s.mindmap = mindmapKeuzes(s.mindmap);
     s.bewerkenTab = s.bewerkenTab === true;   // v190: het tabblad Bewerken staat standaard uit
     s.totaalTab = s.totaalTab === true;   // v262: het tabblad Totaaloverzicht ook
+    // v348: Tekstcontrole na een update staat standaard aan; alleen uit staat erin (tcNaUpdate: false), zodat de instellingen
+    // met de standaard precies blijven zoals ze waren. Lees de stand als s.tcNaUpdate !== false.
+    if (s.tcNaUpdate !== false) delete s.tcNaUpdate;
     s.notitiesWysiwyg = s.notitiesWysiwyg !== false;
     s.verborgen = (Array.isArray(s.verborgen) ? s.verborgen : []).filter(function (t, i, a) { return MENU_KEUZE.includes(t) && a.indexOf(t) === i; });   // v197   // v191: notities bewerk je standaard zoals in Document (WYSIWYG)
     if (!TAB_NAMEN[s.starttab]) s.starttab = 'document';
@@ -15878,6 +15987,8 @@ WIB.kern.werkdruk = (function () {
 
   function fmtNum(v, dec) { const f = Math.pow(10, dec || 2); return String(Math.round(v * f) / f).replace('.', ','); }
 
+  // v348: de regel van de instelling Tekstcontrole na een update in instellingen.md (een opsommingspunt, met elke waarde)
+  const RE_TC_NA_UPDATE = /^\s*[-*+]\s+tekstcontrole na een update\s*:/im;
   // instellingen.md opbouwen uit de instellingen en de verlofplanning
   function serializeSettings(s, verlofPlan, basis) {
     const L = [];
@@ -15888,7 +15999,11 @@ WIB.kern.werkdruk = (function () {
     L.push('## Verlof', '- Verlof per jaar: ' + fmtNum(s.verlof) + ' ' + s.verlofUnit, '- Taken tijdens verlof: ' + s.verlofGedrag, '');
     L.push('## Weergave', '- Krap vanaf: ' + s.krap + '%', '- Thema: ' + ({ auto: 'automatisch', licht: 'licht', donker: 'donker' }[s.theme] || 'automatisch'),
       '- Stijl: ' + STIJL_LABEL[s.stijl], '- Starttabblad: ' + TAB_NAMEN[s.starttab], '- Zijbalk: ' + s.zijbalk, '- Tabblad Bewerken: ' + (s.bewerkenTab ? 'aan' : 'uit'), '- Tabblad Totaaloverzicht: ' + (s.totaalTab ? 'aan' : 'uit'), '- Alleen urgent: ' + (s.alleenUrgent ? 'aan' : 'uit'), '- Herkende tijd in taken: ' + TIJD_LABEL[s.tijdTonen].toLowerCase(),
-      '- Verborgen tabbladen: ' + (s.verborgen.length ? MENU_KEUZE.filter(t => s.verborgen.includes(t)).map(t => MENU_NAAM[t]).join(', ') : 'geen'), '');
+      '- Verborgen tabbladen: ' + (s.verborgen.length ? MENU_KEUZE.filter(t => s.verborgen.includes(t)).map(t => MENU_NAAM[t]).join(', ') : 'geen'));
+    // v348: alleen als hij uit staat, of als de regel al in het bestand stond: zo verandert de standaard een bestaand
+    // instellingen.md niet
+    if (s.tcNaUpdate === false || RE_TC_NA_UPDATE.test(String(basis || ''))) L.push('- Tekstcontrole na een update: ' + (s.tcNaUpdate !== false ? 'aan' : 'uit'));
+    L.push('');
     const mm = s.mindmap || mindmapKeuzes(null), ids = function (a) { return a.length ? a.join(', ') : 'geen'; };
     L.push('## Mindmap', 'De knoppen boven de mindmap, en de takken die anders staan dan de standaardweergave.', '',
       '- Opsommingen: ' + (mm.lijsten ? 'aan' : 'uit'), '- Taken: ' + (mm.taken ? 'aan' : 'uit'), '- Projectnummers: ' + (mm.nummers ? 'aan' : 'uit'), '- Dikte naar uren: ' + (mm.uren ? 'aan' : 'uit'),
@@ -16045,7 +16160,7 @@ WIB.kern.werkdruk = (function () {
         continue;
       }
       const n = parseFloat(v.replace(',', '.'));
-      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd/.test(k)) gebruikt.add(nr);
+      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd|^tekstcontrole na een update/.test(k)) gebruikt.add(nr);
       if (/uren per (werk)?dag/.test(k)) { if (isFinite(n)) raw.urenPerDag = n; }
       else if (/parttime/.test(k)) { const i = DAGEN.findIndex(d => vl.startsWith(d) || vl === d.slice(0, 2)); raw.parttime = i >= 1 && i <= 5 ? i : -1; }
       else if (/verlof per jaar/.test(k)) { if (isFinite(n)) raw.verlof = n; raw.verlofUnit = /\b(uur|uren)\b/.test(vl) ? 'uren' : 'dagen'; }
@@ -16060,6 +16175,7 @@ WIB.kern.werkdruk = (function () {
       else if (/^notities bewerken/.test(k)) raw.notitiesWysiwyg = !/markdown|platte|tekstvak/.test(vl);
       else if (/^tabblad bewerken/.test(k)) raw.bewerkenTab = /^(ja|aan|yes|true)\b/.test(vl);
       else if (/^tabblad totaaloverzicht/.test(k)) raw.totaalTab = /^(ja|aan|yes|true)\b/.test(vl);
+      else if (/^tekstcontrole na een update/.test(k)) raw.tcNaUpdate = !/^(nee|uit|no|false)\b/.test(vl);   // v348
       else if (/starttab/.test(k)) { const tb = Object.keys(TAB_NAMEN).find(x => vl.startsWith(x)); if (tb) raw.starttab = tb; }
       else if (/^codes?\b|notitiecode/.test(k)) raw.codes = v.split(/[,;]/).map(x => x.trim()).filter(Boolean);
       else if (/laatste volgnummer/.test(k)) raw.volgTeller = parseInt(vl, 10) || 0;
@@ -19146,6 +19262,8 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       '<span class="help-text">Je bewerkt je tekst in Document. Zet dit aan als je ook de platte markdown wilt zien en bewerken, met de takencontrole ernaast.</span></div>' +
       '<div class="field"><span class="lbl" id="lblTotaalTab">Tabblad Totaaloverzicht</span><button type="button" class="schakelaar" data-set="totaalTab" role="switch" aria-labelledby="lblTotaalTab" aria-checked="' + (s.totaalTab ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.totaalTab ? 'Aan' : 'Uit') + '</span></button>' +
       '<span class="help-text">Zet dit aan als je de hoofdzaken uit werkdruk.md met de notities eronder in één overzicht wilt zien.</span></div>' +
+      '<div class="field"><span class="lbl" id="lblTcNaUpdate">Tekstcontrole na een update</span><button type="button" class="schakelaar" data-set="tcNaUpdate" role="switch" aria-labelledby="lblTcNaUpdate" aria-checked="' + (s.tcNaUpdate !== false ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.tcNaUpdate !== false ? 'Aan' : 'Uit') + '</span></button>' +
+      '<span class="help-text">Aan: Tekstcontrole zoekt in werkdruk.md en je notities naar plekken die je na een nieuwe versie zelf moet nalopen (de handmatige acties uit de release notes), in de soort <i>Na een update</i>. Zet dit uit als je alles hebt nagelopen.</span></div>' +
       '<div class="field"><span class="lbl">Menu</span><span class="help-text">Welke tabbladen je in de zijbalk ziet. Een groep zonder tabbladen verdwijnt helemaal.</span>' +
       [['Werkdruk', ['jaar', 'maand', 'week', 'dag', 'taken']], ['Projecten', ['dossier', 'licenties', 'overgang']], ['Logboek', ['daginvoer', 'historie']]].map(([groep, tabs]) =>
         '<div class="menukeuze"><span class="menukeuze-groep">' + groep + '</span>' + tabs.map(t => {
@@ -19243,13 +19361,14 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
         }
         const sw = e.target.closest('.schakelaar[data-set]');
         if (sw) {   // v190/v191: schakelaars (Tabblad Bewerken, Notities bewerken)
-          const k = sw.dataset.set, aan = !S.settings[k];
+          const k = sw.dataset.set, aan = k === 'tcNaUpdate' ? S.settings[k] === false : !S.settings[k];   // v348: tcNaUpdate staat standaard aan
           S.settings[k] = aan;
           sw.setAttribute('aria-checked', aan ? 'true' : 'false');
           sw.querySelector('.schakel-tekst').textContent = aan ? (sw.dataset.aan || 'Aan') : (sw.dataset.uit || 'Uit');
           const st = root.querySelector('#setStart'); if (st) st.innerHTML = starttabOpties(S.settings);   // v199
           applyTheme(); save();
           if (k === 'soortTonen') renderAll();   // v216
+          if (k === 'tcNaUpdate' && window.WIB.document) WIB.document.weergaveUitInstellingen();   // v348: Tekstcontrole volgt
           return;
         }
         const b = e.target.closest('[data-set="theme"]');
@@ -20505,11 +20624,12 @@ WIB.kern.notities = (function () {
     let j = i + 1, eind = i + 1, gezien = false, geen = false, naLeeg = false, geenPlek = -1, inPunt = false;
     const overig = [], lijst = [], plekken = [];   // plekken (v278): op welke regel elke licentie staat
     const over = [];                               // v280: de regels van overgeslagen punten van de gebruiker
+    const taken = [];                              // v348: de punten met een afvinkvakje (v282), voor licNalopen
     while (j < r.length && !/^#{1,6}\s/.test(r[j])) {
       if (LIC_GEEN.test(r[j]) && !gezien) { geen = true; geenPlek = j; eind = j + 1; inPunt = false; j++; continue; }
       if (!r[j].trim()) { naLeeg = true; inPunt = false; j++; continue; }
       if (inPunt && /^\s/.test(r[j])) { over.push(j); j++; continue; }                                             // springt in onder een overgeslagen punt
-      if (LIC_TAAK.test(r[j])) { over.push(j); inPunt = true; j++; continue; }                                    // v282: een taak, waar ze ook staat
+      if (LIC_TAAK.test(r[j])) { over.push(j); taken.push(j); inPunt = true; j++; continue; }                     // v282: een taak, waar ze ook staat
       const m = licSplits(r[j]);
       if (naLeeg && LIC_PUNT.test(r[j]) && !(m && licZeker(m))) { over.push(j); inPunt = true; j++; continue; }   // een punt van de gebruiker: overslaan
       inPunt = false;
@@ -20519,7 +20639,18 @@ WIB.kern.notities = (function () {
     }
     while (eind < r.length && !r[eind].trim() && eind < j) eind++;   // de lege regels direct na het blok
     // tussen (v280): er staat een overgeslagen punt vóór de laatste licentie, dus midden in het blok
-    return { begin: i, eind: eind, overig: overig, lijst: lijst, plekken: plekken, geen: geen && !lijst.length, geenPlek: geenPlek, tussen: over.some(function (x) { return x < eind; }) };
+    return { begin: i, eind: eind, overig: overig, lijst: lijst, plekken: plekken, geen: geen && !lijst.length, geenPlek: geenPlek, tussen: over.some(function (x) { return x < eind; }), taken: taken };
+  }
+  /* v348 (Tekstcontrole, soort Na een update): in een notitie de plekken die horen bij een handmatige actie over licenties
+     (regelnummers vanaf 1). vink (v282): punten met een afvinkvakje in het blok die zonder vakje een licentie zouden zijn
+     (naam: datum, zoals licZeker); die waren tot v281 een licentie. kopBovenTitel (v281): de regel van ## Geldigheid
+     licenties als die boven de titel (# …) staat, met titel de regel van de titel; anders 0. */
+  function licNalopen(tekst) {
+    const r = String(tekst || '').replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n'), b = licBlok(r);
+    const vink = b ? b.taken.filter(function (j) { const m = licSplits(r[j].replace(/\[[ xX]\]\s+/, '')); return !!m && licZeker(m); }).map(function (j) { return j + 1; }) : [];
+    const eersteTitel = r.findIndex(function (l) { return /^#\s+\S/.test(l); });
+    const naKop = !!b && eersteTitel > b.begin;
+    return { vink: vink, kopBovenTitel: naKop ? b.begin + 1 : 0, titel: naKop ? eersteTitel + 1 : 0 };
   }
   /* v280: de licentieregels van een blok vervangen terwijl er punten van de gebruiker tussen staan (b.tussen). Die punten
      blijven staan waar ze staan, met hun lege regels: elke licentie houdt haar eigen regel, een nieuwe komt direct onder
@@ -21014,7 +21145,7 @@ WIB.kern.notities = (function () {
       volg: notitieVolg(versiePad, nieuw, o, function () { return oud; }), na: notitieNa(o), opslag: o.opslag
     });
   }
-  return { notitieOpslaan, notitieAfvinken, zoekAlles, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
+  return { licNalopen, notitieOpslaan, notitieAfvinken, zoekAlles, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
 })();
 </script>
 <script data-deel="notities">
