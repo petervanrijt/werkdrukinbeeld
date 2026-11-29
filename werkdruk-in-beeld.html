@@ -479,7 +479,8 @@ tr.jump:hover td { background: var(--accent-soft); }
 .layoutline code span { border-radius: 4px; padding: 1px 3px; transition: background-color .12s, color .12s; }
 .layoutline code span.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
 
-.setwhere { align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.setwhere { display: flex; grid-column: 1 / -1; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+.setwhere > span { flex: 1 1 24em; min-width: 0; }
 
 .releases { max-width: none; }
 
@@ -490,9 +491,33 @@ tr.jump:hover td { background: var(--accent-soft); }
 .modal.menu { width: min(1440px, 100%); height: calc(100dvh - 48px); }
 .modal.menu .modal-body { flex: 1 1 auto; }
 
-/* Instellingen in twee kolommen */
-.setgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 40px; align-items: start; }
+/* Instellingen: links het sprongmenu, ernaast de groepen in één leeskolom (v353) */
+.setgrid { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 0 36px; align-items: start; }
 .setcol { min-width: 0; }
+.setnav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
+.setnav button { font: inherit; font-size: var(--fs-l); text-align: left; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.setnav button:hover { background: var(--surface-2); border-color: var(--line); }
+.setnav button[aria-current="true"] { font-weight: 700; background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+.setgroep { margin-bottom: 30px; scroll-margin-top: 4px; }
+.setgroep .help-text { max-width: 60ch; }
+.schakelrij { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.schakelrij > .lbl { font-weight: 700; }
+.setgroep .meer { font-size: var(--fs-l); color: var(--muted); }
+.setgroep .meer > summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.setgroep .meer > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.setgroep .meer > .help-text { margin: 4px 0 0; }
+.setyear .meer { margin: -6px 0 12px; }
+.soortdetail { display: grid; gap: 6px; }
+.krapinvoer input[type="range"] { flex: 1 1 12em; min-width: 0; }
+.field .krapinvoer input[type="number"] { width: 5em; }
+.modal-head .setzoek { flex: 0 1 260px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-l); }
+.setzoekgeen { margin: 0 0 18px; color: var(--muted); font-size: var(--fs-l); }
+@media (min-width: 901px) {
+  .setgroep .hollist { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .setgroep .radios { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.setgroep .sethead h3:focus { outline: none; }
+.setgroep .sethead h3:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 /* Help: inhoudsopgave links */
 .helpmodal .help { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 0 36px; align-items: start; }
@@ -501,6 +526,8 @@ tr.jump:hover td { background: var(--accent-soft); }
 .helpmodal .helpnav button:hover { background: var(--surface-2); border-color: var(--line); }
 @media (max-width: 900px) {
   .setgrid { grid-template-columns: 1fr; }
+  .setnav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .setnav button { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--radius-pill); padding: 4px 12px; }
   .helpmodal .help { display: block; }
   .helpmodal .helpnav { position: static; flex-direction: row; flex-wrap: wrap; margin-bottom: 18px; }
   .helpmodal .helpnav button { border: 1px solid var(--line); background: var(--surface-2); border-radius: var(--radius-pill); padding: 4px 12px; }
@@ -539,6 +566,7 @@ tr.jump:hover td { background: var(--accent-soft); }
 .setyear { background: color-mix(in srgb, var(--accent-soft) 55%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line)); border-radius: 14px; padding: 14px 16px 4px; }
 .setyear .sethead { border-bottom-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .setyearintro { margin: -4px 0 12px; font-size: var(--fs-l); color: var(--muted); }
+.setwis .help-text { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-l); }
 .yearnav.small { padding: 1px; }
 .yearnav.small button { width: 28px; height: 28px; font-size: var(--fs-body); }
 .yearnav.small span { min-width: 2.8em; }
@@ -2542,6 +2570,39 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v356</span> De balk bovenaan Instellingen uitgelijnd <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>De grijze balk bovenaan Instellingen (waar je instellingen worden bewaard, met zo nodig <i>instellingen.md downloaden</i>) was zo breed als zijn tekst en hield daardoor op een willekeurige plek op, soms ook voorbij de instellingen eronder. Hij loopt nu van de linker- tot de rechterrand van de inhoud (de lijst met groepen en de instellingen ernaast), met de tekst links en de knop rechts, in het midden. Op een smal scherm staat de knop onder de tekst.</li>
+      <li>Tests: één nieuwe in de browser, op 1400 en 420 breed, in een map, bij een map die alleen gelezen kan worden en zonder map; op 1400 faalt hij op v355.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v355</span> Zoeken in Instellingen <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Bovenaan het venster Instellingen staat een zoekveld. Terwijl je typt, zie je alleen nog de instellingen waarvan de naam, de uitleg (ook wat achter <i>Meer uitleg</i> staat; dat klapt dan open) of de naam van de groep past. Groepen zonder treffer verdwijnen, ook uit de lijst links; vind je niets, dan staat dat er. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster.</li>
+      <li><span class="soort nieuw">nieuw</span><i>Ook wijzigingen van andere programma's vastleggen</i> (groep Historie) is nu een schakelaar, zoals de andere instellingen. Het is dezelfde instelling, met dezelfde regel in instellingen.md.</li>
+      <li><span class="soort nieuw">nieuw</span>Naast de schuif bij <i>Krap vanaf</i> staat het percentage nu als getal dat je kunt typen, van 76 tot en met 99. Schuif en getal lopen gelijk; een ongeldig getal wordt niet opgeslagen.</li>
+      <li>Tests: twee nieuwe zonder browser (zoeken en het getal) en vier in de browser (de schakelaar bij Historie, Krap vanaf, zoeken, en Esc in het zoekveld); ze falen op v354. Twee tests die het vakje bij Historie aanvinkten, klikken nu op de schakelaar.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v354</span> Instellingen compacter <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Een schakelaar staat nu op dezelfde regel als zijn naam, met de uitleg eronder.</li>
+      <li><span class="soort nieuw">nieuw</span>Bij elke instelling staat één korte zin uitleg; staat er meer over, dan klap je dat open met <i>Meer uitleg</i>. Er is geen uitleg weggelaten.</li>
+      <li><span class="soort nieuw">nieuw</span>Staat <i>Soort werk</i> uit, dan zie je het tekstvak met de soorten en de twee grenzen niet meer; zet je het aan, dan staan ze er weer, met wat je had ingevuld.</li>
+      <li><span class="soort nieuw">nieuw</span>Op een breed scherm staan de officiële feestdagen in twee kolommen en de twee keuzes bij <i>Taken die helemaal in je verlof vallen</i> naast elkaar. Het venster is daardoor ongeveer een scherm korter.</li>
+      <li>Tests: vijf nieuwe in de browser (schakelaar en naam op één regel op 1400 en 420 breed, Meer uitleg met muis en toetsenbord, de velden van Soort werk, en de hoogte van het venster); ze falen op v353.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v353</span> Instellingen in groepen, met een sprongmenu <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>De instellingen staan in groepen met een kop: <i>Werktijd en verlof</i>, <i>Uiterlijk</i>, <i>Tabbladen en menu</i>, <i>Notities en codes</i>, <i>Controles en updates</i>, <i>Historie</i>, <i>Soort werk</i>, <i>Feestdagen</i>, het blok <i>Alleen voor 2026</i> en <i>Wissen</i>.</li>
+      <li><span class="soort nieuw">nieuw</span>Links in het venster staat een lijst met de groepen die blijft staan terwijl je schuift. Klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Op een smal scherm staan de groepen als knoppen bovenaan, zodat je ook het jaarblok met één tik bereikt.</li>
+      <li><span class="soort nieuw">nieuw</span>De instellingen staan in één kolom van leesbare breedte naast die lijst; er staat geen halve vensterbreedte meer leeg. Wat een instelling doet en wat er in instellingen.md komt, is niet veranderd.</li>
+      <li>Tests: vijf nieuwe in de browser (de groepen en hun velden, een steekproef per groep, springen op 1400 en 420 breed, de kolom, de plek na een wijziging en de Tab-volgorde); ze falen op v352. De test van v348 voor de plek van <i>Tekstcontrole na een update</i> kijkt nu naar de groep <i>Controles en updates</i>.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v352</span> Wissen veiliger <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span><i>Instellingen en verlof wissen</i> staat niet meer onderaan naast <i>Klaar</i>, maar in een eigen blok <i>Wissen</i> aan het eind van het venster Instellingen, met een zin over wat er wordt gewist en wat blijft staan.</li>
+      <li><span class="soort nieuw">nieuw</span>Wissen vraag je nu in een eigen venster, net als elders op de pagina: de focus staat op <i>Annuleren</i> en Esc annuleert. Pas met <i>Wissen</i> worden je instellingen teruggezet en je verlofplanning, geboorteverlof en eigen feestdagen gewist. Een dubbelklik of twee snelle klikken wissen niets meer. Wat er gewist wordt, is niet veranderd; de teller van het volgnummer blijft staan.</li>
+      <li>Tests: twee nieuwe in de browser (de plek van de knop; de vraag, Annuleren, Esc, een dubbelklik en bevestigen, met dezelfde uitkomst als v351); ze falen op v351. De test van v199 voor wissen bevestigt nu in het vraagvenster.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v351</span> Bij het openen dezelfde melding als bij Nieuwe versie? <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>Staat in Instellingen <i>Bij het openen controleren op een nieuwe versie</i> aan, dan zie je bij het openen nu dezelfde uitkomst als na een klik op <i>Nieuwe versie?</i>: het ballonnetje bij een nieuwere versie, <i>Je gebruikt de nieuwste versie</i>, of de melding dat het controleren niet lukte. Tot v350 kwam er bij het openen alleen iets in beeld bij een nieuwere versie. De schakelaar staat nog altijd standaard uit; zonder die schakelaar en zonder klik maakt de pagina geen verbinding.</li>
       <li>Goed om te weten: blokkeert je werkplek GitHub, dan krijg je met de schakelaar aan bij elk openen de melding dat er geen verbinding is; zet de schakelaar dan uit. De melding bij het openen vervangt nooit een waarschuwing over je bestanden die op dat moment in beeld is.</li>
@@ -4557,7 +4618,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
-      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): uren, parttimedag, verlof, feestdagen, geboorteverlof, weergave (waaronder <i>Herkende tijd in taken</i>: hoe Document laat zien wat de pagina als tijd leest, en <i>Tekstcontrole na een update</i>: of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>, en <i>Bij het openen controleren op een nieuwe versie</i>: standaard uit, zie <i>Je gegevens</i>), historie en codes voor notities. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Het venster heeft twee delen: <i>Algemeen</i> geldt voor elk jaar; <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Onderaan staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof. werkdruk.md, je notities en de historie blijven staan. Je klikt twee keer om te bevestigen.</li>
+      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>?</b>): de instellingen staan in groepen. <i>Werktijd en verlof</i>: uren per werkdag, parttimedag, verlof per jaar, wat er gebeurt met taken in je verlof, en vanaf welk percentage het krap is (met de schuif, of typ het getal). <i>Uiterlijk</i>: weergave, stijl, starttabblad en <i>Herkende tijd in taken</i> (hoe Document laat zien wat de pagina als tijd leest). <i>Tabbladen en menu</i>: de tabbladen Bewerken en Totaaloverzicht, en welke tabbladen je in de zijbalk ziet. <i>Notities en codes</i>: notities bewerken zoals in Document, de codes voor notities en het volgnummer. <i>Controles en updates</i>: <i>Tekstcontrole na een update</i> (of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>) en <i>Bij het openen controleren op een nieuwe versie</i> (standaard uit, zie <i>Je gegevens</i>). Daarna <i>Historie</i>, <i>Soort werk</i> en <i>Feestdagen</i>; dit alles geldt voor elk jaar. Het blok <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Links staat een lijst met de groepen, die blijft staan terwijl je schuift (op een smal scherm een rij knoppen bovenaan): klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Een schakelaar staat naast zijn naam. Bij elke instelling staat één korte zin uitleg; de rest klap je open met <i>Meer uitleg</i>. Met het zoekveld bovenaan het venster vind je een instelling op haar naam, op een woord uit de uitleg (ook achter <i>Meer uitleg</i>, dat dan openklapt) of op de naam van een groep; groepen zonder treffer verdwijnen, ook uit de lijst links. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Helemaal onderaan, in het blok <i>Wissen</i>, staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof van alle jaren. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan. De pagina vraagt het eerst in een apart venster; de focus staat dan op <i>Annuleren</i>, en Esc annuleert ook.</li>
       <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd.</li>
       <li><b>Vergrootglas</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): zoeken in alles, zie <i>Zoeken in alles</i>.</li>
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
@@ -4721,7 +4782,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h4>Taken tijdens verlof</h4>
     <p>Valt het moment van een taak helemaal in je verlof, geboorteverlof of op een feestdag, dan kies je in Instellingen wat er gebeurt: <b>inhalen</b> (het werk schuift door naar de eerstvolgende werkdagen, zoals de drukte na een vakantie) of <b>vervalt</b> (de taak gebeurt die keer niet, zoals een overleg dat niet doorgaat).</p>
     <h4>Kleuren</h4>
-    <p>De kleur geeft aan welk deel van je beschikbare tijd gevuld is: groen is ruimte, geel is krap (vanaf de drempel bij Instellingen → <i>Krap vanaf</i>, standaard 90%), oranje is vol (van 100% tot 115%) en rood is overvol (vanaf 115%).</p>
+    <p>De kleur geeft aan welk deel van je beschikbare tijd gevuld is: groen is ruimte, geel is krap (vanaf de drempel bij Instellingen → <i>Krap vanaf</i>, standaard 90%; met de schuif of als getal), oranje is vol (van 100% tot 115%) en rood is overvol (vanaf 115%).</p>
   </section>
 
   <section id="h-soort">
@@ -4735,7 +4796,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     </ol>
     <p>Past niets, dan staat de taak bij <i>geen soort</i>. De soorten en hun woorden pas je aan in Instellingen, één soort per regel: <code>diep: schrijven, analyse, rapport</code>. Ze staan in <code>instellingen.md</code> onder <code>## Soort werk</code>. Maak je het veld leeg, dan komen de standaardsoorten terug: diep, overleg en routine.</p>
     <h4>Waarschuwingen</h4>
-    <p>Onder de soorten in Instellingen geef je twee grenzen op; de waarschuwingen zie je alleen als Soort werk aan staat. <i>Waarschuwen als een dag meer heeft dan</i> <code>overleg 60%</code>: Dag meldt het als meer dan dat deel van je beschikbare tijd overleg is, en Week telt op hoeveel dagen dat gebeurt. <i>Of een week minder dan</i> <code>diep 4 uur</code>: Week meldt het als er minder diep werk gepland staat. Met <i>geen</i> zet je een waarschuwing uit. In <code>instellingen.md</code> staan ze als <code>- Hoogstens per dag: overleg 60%</code> en <code>- Minstens per week: diep 4 uur</code>.</p>
+    <p>Onder de soorten in Instellingen geef je twee grenzen op. De soorten en de grenzen staan daar alleen als Soort werk aan staat (zet je het uit, dan blijft wat je hebt ingevuld bewaard), en ook de waarschuwingen zie je alleen dan. <i>Waarschuwen als een dag meer heeft dan</i> <code>overleg 60%</code>: Dag meldt het als meer dan dat deel van je beschikbare tijd overleg is, en Week telt op hoeveel dagen dat gebeurt. <i>Of een week minder dan</i> <code>diep 4 uur</code>: Week meldt het als er minder diep werk gepland staat. Met <i>geen</i> zet je een waarschuwing uit. In <code>instellingen.md</code> staan ze als <code>- Hoogstens per dag: overleg 60%</code> en <code>- Minstens per week: diep 4 uur</code>.</p>
     <h4>Focusblokken</h4>
     <p>Wil je tijd vrijhouden voor geconcentreerd werk, zet dan een taak met het label <code>#focus</code> in je lijst, bijvoorbeeld <code>- Focusblok schrijven - wekelijks - 4 uur - dinsdag - - #focus</code>. Het blok telt als gewone taak mee in je uren. Met Soort werk aan toont Dag het met het label <i>focusblok</i> en meldt Dag het als de andere taken van die dag niet meer naast het blok passen.</p>
     <h4>In Taken</h4>
@@ -5003,7 +5064,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
         <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Typend in Document: ongedaan maken / opnieuw</td></tr>
         <tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd>, <kbd>Esc</kbd></td><td>Typend in Document: een opsommingspunt in- of uitspringen; stoppen met typen</td></tr>
         <tr><td><kbd>Enter</kbd> / <kbd>Backspace</kbd></td><td>Typend in Document: <kbd>Enter</kbd> in een leeg punt springt een niveau terug of verlaat de lijst; <kbd>Backspace</kbd> vooraan een taak haalt het vinkje weg; in een taak zonder tekst haalt <kbd>Backspace</kbd> de hele regel weg</td></tr>
-        <tr><td><kbd>d</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd></td><td>Licht of donker; dit hulpvenster; venster sluiten of zoekopdracht wissen (het notitievenster vraagt eerst of je niet-opgeslagen notities wilt weggooien). Staan er twee vensters open, dan sluit Esc het bovenste.</td></tr>
+        <tr><td><kbd>d</kbd>, <kbd>?</kbd>, <kbd>Esc</kbd></td><td>Licht of donker; dit hulpvenster; venster sluiten of zoekopdracht wissen (het notitievenster vraagt eerst of je niet-opgeslagen notities wilt weggooien; in het zoekveld van Instellingen maakt Esc eerst het veld leeg). Staan er twee vensters open, dan sluit Esc het bovenste.</td></tr>
         <tr><td><kbd>Tab</kbd></td><td>In een venster: naar het volgende veld; de focus blijft binnen het venster</td></tr>
         <tr><td><kbd>Enter</kbd></td><td>Bij Code omzetten, in het veld Nieuwe code: Controleren</td></tr>
         <tr><td><kbd>+</kbd> / <kbd>-</kbd>, <kbd>0</kbd>, <kbd>o</kbd>, <kbd>p</kbd></td><td>In de mindmap: zoomen en passend maken; <kbd>o</kbd> (naar het document) en <kbd>p</kbd> (verborgen punten tonen) gelden voor de tak die je hebt gekozen, met <kbd>Tab</kbd> of een klik op de tak</td></tr>
@@ -16770,7 +16831,21 @@ WIB.kern.werkdruk = (function () {
     return uit('ouder', 'Je gebruikt de nieuwste versie (v' + hier + '; op GitHub staat nog v' + daar + ').', daar);
   }
 
-  return { versieUitAntwoord, versieUitkomst, conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
+  // v355: zoeken in Instellingen: staat elk woord van de zoekterm in de tekst? Hoofdletters en accenten tellen niet mee.
+  function zoekGewoon(t) { return String(t == null ? '' : t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+  function zoekPast(tekst, term) {
+    const woorden = zoekGewoon(term).split(/\s+/).filter(Boolean);
+    const t = zoekGewoon(tekst);
+    return woorden.every(function (w) { return t.indexOf(w) >= 0; });
+  }
+  // v355: Krap vanaf als getal: een heel getal van 76 tot en met 99, net als de schuif; anders null (niet opslaan)
+  function krapUitTekst(t) {
+    const x = String(t == null ? '' : t).trim().replace(',', '.');
+    if (!/^\d+(\.0+)?$/.test(x)) return null;
+    const v = +x;
+    return v >= 76 && v <= 99 ? v : null;
+  }
+  return { zoekPast, krapUitTekst, versieUitAntwoord, versieUitkomst, conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
 })();
 </script>
 <script data-deel="werkdruk">
@@ -16784,7 +16859,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   'use strict';
   // de DOM-vrije logica (instellingen.md, codes en volgnummer) staat sinds v108 in WIB.kern.werkdruk
   const K = WIB.kern.werkdruk;
-  const { versieUitkomst, codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
+  const { zoekPast, krapUitTekst, versieUitkomst, codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
   // regels onder het blok bij de cursor zetten (v185): dezelfde functie als de knop Taak in Document
   const { regelsOnder } = WIB.kern.document;
 
@@ -18488,7 +18563,8 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
      Vensters
      ====================================================================== */
   let modalCleanup = null, modalFocusVoor = null;
-  function openModal(title, bodyHtml, footHtml, onMount, cls, headExtra) {
+  // toetsen (v355): fn(e) voor eigen toetsen van het venster; true = afgehandeld (zie WIB.venster)
+  function openModal(title, bodyHtml, footHtml, onMount, cls, headExtra, toetsen) {
     const herbouw = !!$('#modalRoot').innerHTML;   // opnieuw opbouwen (bijvoorbeeld Instellingen na een wijziging): focus van vóór het venster bewaren
     if (!herbouw) modalFocusVoor = document.activeElement;
     closeModal(true);
@@ -18498,7 +18574,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       '<div class="modal-head"><h2 id="modalTitle">' + title + '</h2>' + (headExtra || '') + '<button type="button" class="btn icon quiet" data-act="close-modal" aria-label="Sluiten">✕</button></div>' +
       '<div class="modal-body">' + bodyHtml + '</div>' + (footHtml ? '<div class="modal-foot">' + footHtml + '</div>' : '') + '</div></div>';
     modalCleanup = onMount ? onMount(root) : null;
-    WIB.venster.open(root.firstElementChild, { sluit: () => closeModal(), achtergrond: true, vorigeFocus: modalFocusVoor,
+    WIB.venster.open(root.firstElementChild, { sluit: () => closeModal(), achtergrond: true, vorigeFocus: modalFocusVoor, toetsen: toetsen,
       focus: root.querySelector('[data-autofocus]') || root.querySelector('.modal-head button') });
   }
   function closeModal(silent) {
@@ -19379,13 +19455,18 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       s2.verlofUnit = nieuw;
     }
     else if (k === 'verlofGedrag') s2.verlofGedrag = el.value === 'vervalt' ? 'vervalt' : 'inhalen';
-    else if (k === 'krap') { s2.krap = +el.value; const o = root.querySelector('#krapOut'); if (o) o.textContent = s2.krap + '%'; }
+    else if (k === 'krap' || k === 'krapGetal') {
+      // v355: de schuif of het getal; een ongeldig getal wordt niet opgeslagen en bij verlaten komt de vorige waarde terug
+      const v = krapUitTekst(el.value);
+      if (v === null) { if (!isInput) el.value = String(s2.krap); return false; }
+      s2.krap = v;
+      const ander = root.querySelector(k === 'krap' ? '#setKrapGetal' : '#setKrap'); if (ander) ander.value = String(v);
+    }
     else if (k === 'holiday') {
       s2.holidays = Object.assign({}, s2.holidays, { [el.value]: el.checked });
     } else if (k === 'stijl') { s2.stijl = STIJLEN.includes(el.value) ? el.value : 'papier'; applyTheme(); }
     else if (k === 'starttab') { if (TAB_NAMEN[el.value]) s2.starttab = el.value; }
     else if (k === 'tijdTonen') { s2.tijdTonen = TIJD_KEUZE.includes(el.value) ? el.value : 'streep'; applyTheme(); }   // v276
-    else if (k === 'histExtern') { s2.histExtern = !!el.checked; applyTheme(); }
     else if (k === 'soorten') {   // v216: pas bij het verlaten van het veld
       if (isInput) return false;
       const nieuw = soortenUitTekst(el.value);
@@ -19421,82 +19502,100 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
         ? '<div class="privacy setwhere"><span>Je instellingen staan alleen in het geheugen van dit tabblad, omdat deze browser niet in de map «' + esc(FOLDER.name) + '» kan schrijven. Download ' + SET_NAME + ' om ze in de map te zetten.</span><button type="button" class="btn small" data-act="download-settings">' + SET_NAME + ' downloaden</button></div>'
         : '<div class="privacy setwhere"><span>Er is nog geen map gekozen: je instellingen staan alleen in het geheugen van dit tabblad. Kies een map om ze in ' + SET_NAME + ' op te slaan, of download ze.</span><button type="button" class="btn small" data-act="download-settings">' + SET_NAME + ' downloaden</button></div>';
   }
+  // v354: de rest van de uitleg bij een instelling, standaard dicht; naam: waarbij (voor de schermlezer)
+  function meerUitleg(naam, html) {
+    return '<details class="meer"><summary>Meer uitleg<span class="sr-only"> bij ' + naam + '</span></summary><p class="help-text">' + html + '</p></details>';
+  }
   // v199: alleen tabbladen die je in de zijbalk ziet; staat het huidige starttabblad uit, dan met de uitleg erbij
   function starttabOpties(s) {
     const verborgen = (t) => tabUit(s, t);
     return Object.keys(TAB_NAMEN).filter(t => !verborgen(t) || t === s.starttab)
       .map(t => '<option value="' + t + '"' + (s.starttab === t ? ' selected' : '') + '>' + TAB_NAMEN[t] + (verborgen(t) ? ' (verborgen: opent Document)' : '') + '</option>').join('');
   }
-  // Instellingen: de linkerkolom, wat voor elk jaar geldt
+  // Instellingen: wat voor elk jaar geldt, in groepen (v353; eerst de linkerkolom). Geeft een lijst { id, naam, html, scope }.
   function settingsAlgemeenHtml(s, hols) {
-    return '<div class="sethead"><h3>Algemeen</h3><span class="scope">geldt voor elk jaar</span></div>' +
-      '<div class="field"><label for="setHpd">Uren per werkdag</label><div class="inline"><input type="number" id="setHpd" min="0" max="24" step="0.25" value="' + s.urenPerDag + '" data-set="urenPerDag" data-autofocus>' +
-      '<span class="muted" id="hpdInfo"></span></div></div>' +
-      '<div class="field"><label for="setPt">Vaste parttimedag</label><div class="inline"><select id="setPt" data-set="parttime">' +
+    const uren = '<div class="field"><label for="setHpd">Uren per werkdag</label><div class="inline"><input type="number" id="setHpd" min="0" max="24" step="0.25" value="' + s.urenPerDag + '" data-set="urenPerDag" data-autofocus>' +
+      '<span class="muted" id="hpdInfo"></span></div></div>';
+    const parttime = '<div class="field"><label for="setPt">Vaste parttimedag</label><div class="inline"><select id="setPt" data-set="parttime">' +
       '<option value="-1"' + (s.parttime === -1 ? ' selected' : '') + '>Geen, ik werk maandag t/m vrijdag</option>' +
       [1, 2, 3, 4, 5].map(d => '<option value="' + d + '"' + (s.parttime === d ? ' selected' : '') + '>' + DAGEN[d] + '</option>').join('') + '</select></div>' +
-      '<span class="help-text">Op deze dag werk je niet. Er worden dan geen taken ingepland en hij telt niet mee voor je beschikbare uren.</span></div>' +
-      '<div class="field"><label for="setVerlof">Verlof per jaar</label><div class="inline"><input type="number" id="setVerlof" min="0" step="0.5" value="' + s.verlof + '" data-set="verlof">' +
+      '<span class="help-text">Op deze dag werk je niet: er worden geen taken ingepland en hij telt niet mee voor je beschikbare uren.</span></div>';
+    const verlof = '<div class="field"><label for="setVerlof">Verlof per jaar</label><div class="inline"><input type="number" id="setVerlof" min="0" step="0.5" value="' + s.verlof + '" data-set="verlof">' +
       '<select data-set="verlofUnit" aria-label="Eenheid"><option value="dagen"' + (s.verlofUnit === 'dagen' ? ' selected' : '') + '>dagen</option><option value="uren"' + (s.verlofUnit === 'uren' ? ' selected' : '') + '>uren</option></select>' +
-      '<span class="muted" id="verlofInfo"></span></div><span class="help-text">Inclusief bovenwettelijk verlof en eventuele extra uren (zoals leeftijds- of seniorendagen). Feestdagen hoeven hier niet bij.</span></div>' +
-      '<div class="field"><span class="lbl">Taken die helemaal in je verlof vallen</span><div class="radios">' +
+      '<span class="muted" id="verlofInfo"></span></div><span class="help-text">Inclusief bovenwettelijk verlof en eventuele extra uren (zoals leeftijds- of seniorendagen); feestdagen hoeven hier niet bij.</span></div>';
+    const verlofGedrag = '<div class="field"><span class="lbl">Taken die helemaal in je verlof vallen</span><div class="radios">' +
       '<label><input type="radio" name="gedrag" value="inhalen" data-set="verlofGedrag"' + (s.verlofGedrag !== 'vervalt' ? ' checked' : '') + '><span class="t">Inhalen na je verlof</span><span class="d">Het werk moet toch gebeuren en schuift door naar de eerstvolgende werkdagen.</span></label>' +
-      '<label><input type="radio" name="gedrag" value="vervalt" data-set="verlofGedrag"' + (s.verlofGedrag === 'vervalt' ? ' checked' : '') + '><span class="t">Vervalt</span><span class="d">De taak gebeurt die keer niet, zoals een overleg dat je mist.</span></label></div></div>' +
-      '<div class="field"><label for="setKrap">Krap vanaf <span id="krapOut">' + s.krap + '%</span></label><input type="range" id="setKrap" min="76" max="99" step="1" value="' + s.krap + '" data-set="krap">' +
-      '<span class="help-text">Vanaf dit percentage kleurt een dag, week of maand geel.</span></div>' +
-      '<div class="field"><span class="lbl">Weergave</span><div class="seg" role="group" aria-label="Thema">' +
-      [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker']].map(([v, l]) => '<button type="button" data-set="theme" data-v="' + v + '" aria-pressed="' + (s.theme === v) + '">' + l + '</button>').join('') + '</div></div>' +
-      '<div class="field"><label for="setStijl">Stijl</label><div class="inline"><select id="setStijl" data-set="stijl">' + STIJLEN.map(v => '<option value="' + v + '"' + (s.stijl === v ? ' selected' : '') + '>' + STIJL_LABEL[v] + '</option>').join('') + '</select></div><span class="help-text">Ook te kiezen in de balk bovenaan. Elke stijl heeft een lichte en een donkere variant.</span></div>' +
-      '<div class="field"><label for="setStart">Starttabblad</label><div class="inline"><select id="setStart" data-set="starttab">' + starttabOpties(s) + '</select></div><span class="help-text">Het tabblad dat je ziet nadat je een map of bestand hebt gekozen.</span></div>' +
-      '<div class="field"><label for="setTijd">Herkende tijd in taken</label><div class="inline"><select id="setTijd" data-set="tijdTonen">' + TIJD_KEUZE.map(v => '<option value="' + v + '"' + (s.tijdTonen === v ? ' selected' : '') + '>' + TIJD_LABEL[v] + '</option>').join('') + '</select></div><span class="help-text">In Document zie je in elke taak welke woorden de pagina als tijd leest: de frequentie, de uren en wat bij wanneer is herkend. Een wanneer waar niets in herkend is, krijgt een golflijn.</span></div>' +
-      '<div class="field"><span class="lbl" id="lblBewerkenTab">Tabblad Bewerken</span><button type="button" class="schakelaar" data-set="bewerkenTab" role="switch" aria-labelledby="lblBewerkenTab" aria-checked="' + (s.bewerkenTab ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.bewerkenTab ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Je bewerkt je tekst in Document. Zet dit aan als je ook de platte markdown wilt zien en bewerken, met de takencontrole ernaast.</span></div>' +
-      '<div class="field"><span class="lbl" id="lblTotaalTab">Tabblad Totaaloverzicht</span><button type="button" class="schakelaar" data-set="totaalTab" role="switch" aria-labelledby="lblTotaalTab" aria-checked="' + (s.totaalTab ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.totaalTab ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Zet dit aan als je de hoofdzaken uit werkdruk.md met de notities eronder in één overzicht wilt zien.</span></div>' +
-      '<div class="field"><span class="lbl" id="lblTcNaUpdate">Tekstcontrole na een update</span><button type="button" class="schakelaar" data-set="tcNaUpdate" role="switch" aria-labelledby="lblTcNaUpdate" aria-checked="' + (s.tcNaUpdate !== false ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.tcNaUpdate !== false ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Aan: Tekstcontrole zoekt in werkdruk.md en je notities naar plekken die je na een nieuwe versie zelf moet nalopen (de handmatige acties uit de release notes), in de soort <i>Na een update</i>. Zet dit uit als je alles hebt nagelopen.</span>' +
+      '<label><input type="radio" name="gedrag" value="vervalt" data-set="verlofGedrag"' + (s.verlofGedrag === 'vervalt' ? ' checked' : '') + '><span class="t">Vervalt</span><span class="d">De taak gebeurt die keer niet, zoals een overleg dat je mist.</span></label></div></div>';
+    // v355: naast de schuif een getal dat je kunt typen; beide lopen gelijk
+    const krap = '<div class="field"><label for="setKrap">Krap vanaf</label><div class="inline krapinvoer"><input type="range" id="setKrap" min="76" max="99" step="1" value="' + s.krap + '" data-set="krap">' +
+      '<input type="number" id="setKrapGetal" min="76" max="99" step="1" value="' + s.krap + '" data-set="krapGetal" aria-label="Krap vanaf, in procent"><span aria-hidden="true">%</span></div>' +
+      '<span class="help-text">Vanaf dit percentage kleurt een dag, week of maand geel.</span></div>';
+    const weergave = '<div class="field"><span class="lbl">Weergave</span><div class="seg" role="group" aria-label="Thema">' +
+      [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker']].map(([v, l]) => '<button type="button" data-set="theme" data-v="' + v + '" aria-pressed="' + (s.theme === v) + '">' + l + '</button>').join('') + '</div></div>';
+    const stijl = '<div class="field"><label for="setStijl">Stijl</label><div class="inline"><select id="setStijl" data-set="stijl">' + STIJLEN.map(v => '<option value="' + v + '"' + (s.stijl === v ? ' selected' : '') + '>' + STIJL_LABEL[v] + '</option>').join('') + '</select></div><span class="help-text">Ook te kiezen in de balk bovenaan; elke stijl heeft een lichte en een donkere variant.</span></div>';
+    const starttab = '<div class="field"><label for="setStart">Starttabblad</label><div class="inline"><select id="setStart" data-set="starttab">' + starttabOpties(s) + '</select></div><span class="help-text">Het tabblad dat je ziet nadat je een map of bestand hebt gekozen.</span></div>';
+    const tijd = '<div class="field"><label for="setTijd">Herkende tijd in taken</label><div class="inline"><select id="setTijd" data-set="tijdTonen">' + TIJD_KEUZE.map(v => '<option value="' + v + '"' + (s.tijdTonen === v ? ' selected' : '') + '>' + TIJD_LABEL[v] + '</option>').join('') + '</select></div><span class="help-text">In Document zie je in elke taak welke woorden de pagina als tijd leest.</span>' + meerUitleg('Herkende tijd in taken', 'Dat zijn de frequentie, de uren en wat bij wanneer is herkend. Een wanneer waar niets in herkend is, krijgt een golflijn.') + '</div>';
+    const bewerken = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblBewerkenTab">Tabblad Bewerken</span><button type="button" class="schakelaar" data-set="bewerkenTab" role="switch" aria-labelledby="lblBewerkenTab" aria-checked="' + (s.bewerkenTab ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.bewerkenTab ? 'Aan' : 'Uit') + '</span></button></div>' +
+      '<span class="help-text">Je bewerkt je tekst in Document; zet dit aan als je ook de platte markdown wilt zien en bewerken, met de takencontrole ernaast.</span></div>';
+    const totaal = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblTotaalTab">Tabblad Totaaloverzicht</span><button type="button" class="schakelaar" data-set="totaalTab" role="switch" aria-labelledby="lblTotaalTab" aria-checked="' + (s.totaalTab ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.totaalTab ? 'Aan' : 'Uit') + '</span></button></div>' +
+      '<span class="help-text">Zet dit aan als je de hoofdzaken uit werkdruk.md met de notities eronder in één overzicht wilt zien.</span></div>';
+    const tekstcontrole = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblTcNaUpdate">Tekstcontrole na een update</span><button type="button" class="schakelaar" data-set="tcNaUpdate" role="switch" aria-labelledby="lblTcNaUpdate" aria-checked="' + (s.tcNaUpdate !== false ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.tcNaUpdate !== false ? 'Aan' : 'Uit') + '</span></button></div>' +
+      '<span class="help-text">Aan: Tekstcontrole zoekt naar plekken die je na een nieuwe versie zelf moet nalopen.</span>' + meerUitleg('Tekstcontrole na een update', 'Aan: Tekstcontrole zoekt in werkdruk.md en je notities naar plekken die je na een nieuwe versie zelf moet nalopen (de handmatige acties uit de release notes), in de soort <i>Na een update</i>. Zet dit uit als je alles hebt nagelopen.') + '' +
       // v349: na Nagelopen (in het ballonnetje of in Tekstcontrole) tot en met welke versie; zonder regel in instellingen.md niets
-      (s.nagelopen ? '<span class="help-text" id="setNagelopen">Nagelopen tot en met v' + s.nagelopen + ': bevindingen van die versie en eerder staan niet meer in Tekstcontrole. <button type="button" class="btn small" data-act="nagelopen-weg">Alles weer tonen</button></span>' : '') + '</div>' +
-      // v350: standaard uit; aan: één keer bij het openen (zie controleerVersie)
-      '<div class="field"><span class="lbl" id="lblVersieControle">Bij het openen controleren op een nieuwe versie</span><button type="button" class="schakelaar" data-set="versieControle" role="switch" aria-labelledby="lblVersieControle" aria-checked="' + (s.versieControle === true ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.versieControle === true ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Aan: elke keer dat je de pagina opent, vraagt ze, zodra je de map hebt gekozen, één keer bij GitHub op wat de nieuwste versie is. Je ziet daarna dezelfde melding als na een klik op <i>Nieuwe versie?</i>: dat er een nieuwere is, dat je de nieuwste hebt, of dat het controleren niet lukte. GitHub ziet daarbij je IP-adres, zoals bij elke website; er wordt niets van je bestanden of instellingen verstuurd, en de pagina downloadt of installeert niets. Blokkeert je werkplek GitHub, dan krijg je bij elk openen de melding dat er geen verbinding is; zet de schakelaar dan uit. Uit (de standaard): de pagina maakt nooit uit zichzelf verbinding. Zelf controleren kan altijd met <i>Nieuwe versie?</i> in de zijbalk.</span></div>' +
-      '<div class="field"><span class="lbl">Menu</span><span class="help-text">Welke tabbladen je in de zijbalk ziet. Een groep zonder tabbladen verdwijnt helemaal.</span>' +
+      (s.nagelopen ? '<span class="help-text" id="setNagelopen">Nagelopen tot en met v' + s.nagelopen + ': bevindingen van die versie en eerder staan niet meer in Tekstcontrole. <button type="button" class="btn small" data-act="nagelopen-weg">Alles weer tonen</button></span>' : '') + '</div>';
+    // v350: standaard uit; aan: één keer bij het openen (zie controleerVersie)
+    const versie = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblVersieControle">Bij het openen controleren op een nieuwe versie</span><button type="button" class="schakelaar" data-set="versieControle" role="switch" aria-labelledby="lblVersieControle" aria-checked="' + (s.versieControle === true ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.versieControle === true ? 'Aan' : 'Uit') + '</span></button></div>' +
+      '<span class="help-text">Aan: bij elk openen maakt de pagina één keer verbinding met GitHub om de nieuwste versie op te vragen; uit is de standaard.</span>' + meerUitleg('Bij het openen controleren op een nieuwe versie', 'Aan: elke keer dat je de pagina opent, vraagt ze, zodra je de map hebt gekozen, één keer bij GitHub op wat de nieuwste versie is. Je ziet daarna dezelfde melding als na een klik op <i>Nieuwe versie?</i>: dat er een nieuwere is, dat je de nieuwste hebt, of dat het controleren niet lukte. GitHub ziet daarbij je IP-adres, zoals bij elke website; er wordt niets van je bestanden of instellingen verstuurd, en de pagina downloadt of installeert niets. Blokkeert je werkplek GitHub, dan krijg je bij elk openen de melding dat er geen verbinding is; zet de schakelaar dan uit. Uit (de standaard): de pagina maakt nooit uit zichzelf verbinding. Zelf controleren kan altijd met <i>Nieuwe versie?</i> in de zijbalk.') + '</div>';
+    const menu = '<div class="field"><span class="lbl">Menu</span><span class="help-text">Welke tabbladen je in de zijbalk ziet; een groep zonder tabbladen verdwijnt helemaal.</span>' +
       [['Werkdruk', ['jaar', 'maand', 'week', 'dag', 'taken']], ['Projecten', ['dossier', 'licenties', 'overgang']], ['Logboek', ['daginvoer', 'historie']]].map(([groep, tabs]) =>
         '<div class="menukeuze"><span class="menukeuze-groep">' + groep + '</span>' + tabs.map(t => {
           const aan = !s.verborgen.includes(t);
           return '<button type="button" class="schakelaar" data-set="menuTab" data-tab="' + t + '" role="switch" aria-checked="' + aan + '" aria-label="' + MENU_NAAM[t] + ' tonen in het menu"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + MENU_NAAM[t] + '</span></button>';
-        }).join('') + '</div>').join('') + '</div>' +
-      '<div class="field"><span class="lbl" id="lblNotitiesWysiwyg">Notities bewerken zoals in Document</span><button type="button" class="schakelaar" data-set="notitiesWysiwyg" data-aan="Aan (WYSIWYG)" data-uit="Uit (markdown)" role="switch" aria-labelledby="lblNotitiesWysiwyg" aria-checked="' + (s.notitiesWysiwyg ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.notitiesWysiwyg ? 'Aan (WYSIWYG)' : 'Uit (markdown)') + '</span></button>' +
-      '<span class="help-text">Aan: in het notitievenster bewerk je de opgemaakte tekst, net als in Document. Uit: je typt de markdown in een tekstvak, met de opmaak ernaast.</span></div>' +
-      '<div class="field"><span class="lbl">Historie</span><label class="inline"><input type="checkbox" data-set="histExtern"' + (s.histExtern ? ' checked' : '') + '> Ook wijzigingen van andere programma\'s vastleggen</label><span class="help-text">Wijzigingen die bijvoorbeeld Kladblok in werkdruk.md of instellingen.md maakt, komen dan ook in de historie.</span></div>' +
-      '<div class="field"><span class="lbl" id="lblSoortTonen">Soort werk</span><button type="button" class="schakelaar" data-set="soortTonen" role="switch" aria-labelledby="lblSoortTonen" aria-checked="' + (s.soortTonen ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.soortTonen ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Aan: Dag en Week tonen hoeveel van je uren diep werk, overleg of routine is. Per regel een soort met de woorden in de taaknaam die erbij horen. Een label <code>#naam</code> bij de taak of een kop met <code>&lt;!-- soort: naam --&gt;</code> gaat voor.</span>' +
+        }).join('') + '</div>').join('') + '</div>';
+    const notities = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblNotitiesWysiwyg">Notities bewerken zoals in Document</span><button type="button" class="schakelaar" data-set="notitiesWysiwyg" data-aan="Aan (WYSIWYG)" data-uit="Uit (markdown)" role="switch" aria-labelledby="lblNotitiesWysiwyg" aria-checked="' + (s.notitiesWysiwyg ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.notitiesWysiwyg ? 'Aan (WYSIWYG)' : 'Uit (markdown)') + '</span></button></div>' +
+      '<span class="help-text">Aan: in het notitievenster bewerk je de opgemaakte tekst, net als in Document; uit: je typt de markdown in een tekstvak, met de opmaak ernaast.</span></div>';
+    // v355: een schakelaar zoals de rest (was een aanvinkvakje); dezelfde instelling
+    const historie = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblHistExtern">Ook wijzigingen van andere programma\'s vastleggen</span><button type="button" class="schakelaar" data-set="histExtern" role="switch" aria-labelledby="lblHistExtern" aria-checked="' + (s.histExtern ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.histExtern ? 'Aan' : 'Uit') + '</span></button></div><span class="help-text">Wijzigingen die bijvoorbeeld Kladblok in werkdruk.md of instellingen.md maakt, komen dan ook in de historie.</span></div>';
+    const soort = '<div class="field"><div class="schakelrij"><span class="lbl" id="lblSoortTonen">Soort werk</span><button type="button" class="schakelaar" data-set="soortTonen" role="switch" aria-labelledby="lblSoortTonen" aria-checked="' + (s.soortTonen ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.soortTonen ? 'Aan' : 'Uit') + '</span></button></div>' +
+      '<span class="help-text">Aan: Dag en Week tonen hoeveel van je uren diep werk, overleg of routine is.</span>' +
+      // v354: de soorten en de grenzen doen alleen iets als Soort werk aan staat; uit: verborgen (de inhoud blijft staan)
+      '<div class="soortdetail" id="soortDetail"' + (s.soortTonen ? '' : ' hidden') + '>' + meerUitleg('Soort werk', 'Per regel een soort met de woorden in de taaknaam die erbij horen. Een label <code>#naam</code> bij de taak of een kop met <code>&lt;!-- soort: naam --&gt;</code> gaat voor.') +
       '<textarea id="setSoorten" class="soortenvak" data-set="soorten" rows="4" spellcheck="false" aria-labelledby="lblSoortTonen">' + esc(soortenAlsTekst(s.soorten)) + '</textarea>' +
       '<div class="soortgrens"><label for="setSoortMax">Waarschuwen als een dag meer heeft dan</label><input type="text" id="setSoortMax" class="txt" data-set="soortMax" value="' + esc(grensAlsTekst(s.soortMax)) + '" spellcheck="false" placeholder="overleg 60%">' +
       '<label for="setSoortMin">of een week minder dan</label><input type="text" id="setSoortMin" class="txt" data-set="soortMin" value="' + esc(grensAlsTekst(s.soortMin)) + '" spellcheck="false" placeholder="diep 4 uur"></div>' +
-      '<span class="help-text">Een soort met een percentage van de dag of met uren per week; <i>geen</i> zet de waarschuwing uit. Een taak met <code>#focus</code> is een focusblok: Dag meldt het als de rest van de dag daar niet meer naast past.</span></div>' +
-      '<div class="field"><label for="setCodes">Codes voor notities</label><input type="text" id="setCodes" class="txt" data-set="codes" value="' + esc(s.codes.join(', ')) + '" spellcheck="false"><span class="help-text">Patronen, gescheiden door komma\'s: <code>9</code> is een cijfer, <code>?</code> een letter, <code>*</code> de rest van het woord; andere tekens staan er letterlijk. Een opsommingspunt dat met zo\'n code begint, krijgt een label voor notities.</span></div>' +
-      '<div class="field"><label for="setVolg">Volgnummer</label><input type="text" id="setVolg" class="txt" data-set="volgnummer" value="' + esc(s.volgnummer) + '" spellcheck="false"><span class="help-text">Eén patroon voor de knop <b>+ Volgnummer</b> in Document, met één reeks negens voor het nummer: ONB-999 geeft ONB-001, ONB-002, enzovoort. Leeg: geen knop.</span>' +
-        '<span class="help-text volg-fout" id="volgFout" role="status"' + (volgnummerMeer ? '' : ' hidden') + '>' + (volgnummerMeer ? 'In instellingen.md stonden meerdere volgnummers (' + esc(volgnummerMeer) + '); alleen ' + esc(s.volgnummer) + ' wordt gebruikt. Er kan er maar één zijn.' : '') + '</span></div>' +
-      '<div class="field"><span class="lbl">Officiële feestdagen</span><span class="help-text">Vink aan op welke dagen je vrij bent. Je keuze geldt voor elk jaar; de datums hieronder zijn die van ' + S.year + '.</span><div class="hollist">' +
+      '<span class="help-text">Een soort met een percentage van de dag of met uren per week; <i>geen</i> zet de waarschuwing uit.</span>' + meerUitleg('de grenzen van Soort werk', 'Een taak met <code>#focus</code> is een focusblok: Dag meldt het als de rest van de dag daar niet meer naast past.') + '</div></div>';
+    const codes = '<div class="field"><label for="setCodes">Codes voor notities</label><input type="text" id="setCodes" class="txt" data-set="codes" value="' + esc(s.codes.join(', ')) + '" spellcheck="false"><span class="help-text">Een opsommingspunt dat met zo\'n code begint, krijgt een label voor notities.</span>' + meerUitleg('Codes voor notities', 'Patronen, gescheiden door komma\'s: <code>9</code> is een cijfer, <code>?</code> een letter, <code>*</code> de rest van het woord; andere tekens staan er letterlijk.') + '</div>';
+    const volgnummer = '<div class="field"><label for="setVolg">Volgnummer</label><input type="text" id="setVolg" class="txt" data-set="volgnummer" value="' + esc(s.volgnummer) + '" spellcheck="false"><span class="help-text">Eén patroon voor de knop <b>+ Volgnummer</b> in Document; leeg: geen knop.</span>' + meerUitleg('Volgnummer', 'Met één reeks negens voor het nummer: ONB-999 geeft ONB-001, ONB-002, enzovoort.') + '' +
+        '<span class="help-text volg-fout" id="volgFout" role="status"' + (volgnummerMeer ? '' : ' hidden') + '>' + (volgnummerMeer ? 'In instellingen.md stonden meerdere volgnummers (' + esc(volgnummerMeer) + '); alleen ' + esc(s.volgnummer) + ' wordt gebruikt. Er kan er maar één zijn.' : '') + '</span></div>';
+    const feestdagen = '<div class="field"><span class="lbl">Officiële feestdagen</span><span class="help-text">Vink aan op welke dagen je vrij bent; je keuze geldt voor elk jaar, de datums hieronder zijn die van ' + S.year + '.</span><div class="hollist">' +
       hols.map(h => '<label><input type="checkbox" data-set="holiday" value="' + h.id + '"' + (holidayEnabled(h, s) ? ' checked' : '') + '>' + esc(h.name) +
         '<span class="hd" data-dow="' + h.date.getDay() + '" data-base="' + DAGEN[h.date.getDay()] + ' ' + h.date.getDate() + ' ' + MAANDEN[h.date.getMonth()] + '">' + DAGEN[h.date.getDay()] + ' ' + h.date.getDate() + ' ' + MAANDEN[h.date.getMonth()] + (s.workdays.includes(h.date.getDay()) ? '' : ', geen werkdag') + '</span></label>').join('') +
       '</div></div>';
+    return [
+      { id: 'werk', naam: 'Werktijd en verlof', html: uren + parttime + verlof + verlofGedrag + krap },
+      { id: 'uiterlijk', naam: 'Uiterlijk', html: weergave + stijl + starttab + tijd },
+      { id: 'tabbladen', naam: 'Tabbladen en menu', html: bewerken + totaal + menu },
+      { id: 'notities', naam: 'Notities en codes', html: notities + codes + volgnummer },
+      { id: 'controles', naam: 'Controles en updates', html: tekstcontrole + versie },
+      { id: 'historie', naam: 'Historie', html: historie },
+      { id: 'soort', naam: 'Soort werk', html: soort },
+      { id: 'feestdagen', naam: 'Feestdagen', scope: 'geldt voor elk jaar', html: feestdagen }
+    ];
   }
-  // Instellingen: de rechterkolom, wat alleen voor het gekozen jaar geldt
+  // Instellingen: het jaarblok, wat alleen voor het gekozen jaar geldt (v353: een groep met een eigen kop)
   function settingsJaarHtml(s) {
-    return '<div class="sethead"><h3>Alleen voor ' + S.year + '</h3>' +
+    return '<div class="sethead"><h3 id="setgk-jaar" tabindex="-1">Alleen voor ' + S.year + '</h3>' +
       '<span class="yearnav small" aria-label="Jaar kiezen"><button type="button" data-act="set-year" data-dir="-1" aria-label="Vorig jaar">‹</button><span>' + S.year + '</span><button type="button" data-act="set-year" data-dir="1" aria-label="Volgend jaar">›</button></span></div>' +
-      '<p class="help-text setyearintro">Wat je hier opgeeft, geldt alleen voor ' + S.year + '. Wissel met de pijltjes van jaar om andere jaren te bekijken of in te vullen. Ook je verlofplanning in de kalender is per jaar.</p>' +
+      '<p class="help-text setyearintro">Wat je hier opgeeft, geldt alleen voor ' + S.year + '.</p>' + meerUitleg('Alleen voor ' + S.year, 'Wissel met de pijltjes van jaar om andere jaren te bekijken of in te vullen. Ook je verlofplanning in de kalender is per jaar.') +
       otherYearsNote() +
       '<div class="field"><span class="lbl">Geboorteverlof in hele weken</span>' +
-      '<span class="help-text">Hele weken waarin je niet werkt. Dit gaat niet af van je gewone verlof per jaar.</span>' +
+      '<span class="help-text">Hele weken waarin je niet werkt; dit gaat niet af van je gewone verlof per jaar.</span>' +
       '<div id="gbvList"></div>' +
       '<div class="inline"><input type="text" id="gbvInput" class="txt" placeholder="Weeknummers, bv. 12-16 of 20, 22" aria-label="Weeknummers geboorteverlof">' +
       '<button type="button" class="btn" data-act="gbv-add">Toevoegen</button></div>' +
-      '<span class="help-text">Je kunt weken ook aanklikken: zet <b>Verlof plannen</b> aan, kies Geboorteverlof en klik op een weeknummer.</span></div>' +
+      meerUitleg('Geboorteverlof in hele weken', 'Je kunt weken ook aanklikken: zet <b>Verlof plannen</b> aan, kies Geboorteverlof en klik op een weeknummer.') + '</div>' +
       '<div class="field"><span class="lbl">Geboorteverlof in uren per week</span>' +
-      '<span class="help-text">Een vast aantal uur per week dat je niet werkt, flexibel over je werkdagen van die week verdeeld. Het gaat af van je <span id="gbuWeekH">' + fh(workSchedule(s).perWeek) + '</span> uur per week, niet van je gewone verlof.</span>' +
+      '<span class="help-text">Een vast aantal uur per week dat je niet werkt, flexibel over je werkdagen van die week verdeeld.</span>' + meerUitleg('Geboorteverlof in uren per week', 'Het gaat af van je <span id="gbuWeekH">' + fh(workSchedule(s).perWeek) + '</span> uur per week, niet van je gewone verlof.') + '' +
       '<div id="gbuList"></div>' +
       '<div class="inline gbuform"><input type="number" id="gbuUren" class="txt" min="0.5" step="0.5" placeholder="uren" aria-label="Uren per week">' +
       '<span>uur per week,</span><select id="gbuMode" class="txt" aria-label="Periode">' +
@@ -19505,21 +19604,79 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       '<span id="gbuTotBox" class="inline"><span>t/m week</span><input type="number" id="gbuTot" class="txt" min="1" max="53" step="1" placeholder="week" aria-label="Tot en met week"></span>' +
       '<button type="button" class="btn" data-act="gbu-add">Toevoegen</button></div></div>' +
       '<div class="field"><span class="lbl">Eigen feestdagen</span>' +
-      '<span class="help-text">Dagen waarop niemand werkt, zoals een brugdag of een collectieve sluiting. Ze gaan niet af van je verlof.</span>' +
+      '<span class="help-text">Dagen waarop niemand werkt, zoals een brugdag of een collectieve sluiting; ze gaan niet af van je verlof.</span>' +
       '<div id="fdList"></div>' +
       '<div class="inline"><input type="date" id="fdDate" class="txt" min="' + S.year + '-01-01" max="' + S.year + '-12-31" aria-label="Datum">' +
       '<input type="text" id="fdName" class="txt" placeholder="Naam, bv. Brugdag" aria-label="Naam">' +
       '<button type="button" class="btn" data-act="fd-add">Toevoegen</button></div></div>';
   }
+  // v352: wissen staat in een eigen blok aan het eind van de inhoud, niet meer in de voet naast Klaar (v353: de laatste groep)
+  function settingsWisHtml() {
+    return '<p class="help-text">Zet al je instellingen terug naar de standaard en wist je verlofplanning, geboorteverlof en eigen feestdagen van alle jaren; werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan.</p>' +
+      '<button type="button" class="btn danger" data-act="clear-all">Instellingen en verlof wissen</button>';
+  }
+  // v353: alle groepen van het venster op volgorde: wat voor elk jaar geldt, het jaarblok en Wissen
+  function settingsGroepen(s, hols) {
+    return settingsAlgemeenHtml(s, hols).concat([
+      { id: 'jaar', naam: 'Alleen voor ' + S.year, eigenKop: true, cls: 'setyear', html: settingsJaarHtml(s) },
+      { id: 'wis', naam: 'Wissen', cls: 'setwis', html: settingsWisHtml() }
+    ]);
+  }
+  function setGroepHtml(g) {
+    return '<section class="setgroep' + (g.cls ? ' ' + g.cls : '') + '" id="setg-' + g.id + '" aria-labelledby="setgk-' + g.id + '">' +
+      (g.eigenKop ? '' : '<div class="sethead"><h3 id="setgk-' + g.id + '" tabindex="-1">' + g.naam + '</h3>' + (g.scope ? '<span class="scope">' + g.scope + '</span>' : '') + '</div>') +
+      g.html + '</section>';
+  }
   // (v148: opgesplitst in de drie functies hierboven en pasInstellingToe hieronder; zelfde werking)
+  // v355: de zoekterm blijft staan als het venster opnieuw wordt opgebouwd (ander jaar, wijziging van buitenaf), niet bij opnieuw openen
+  let setZoekTerm = '';
+  // Toont alleen de instellingen die bij de zoekterm passen: op de naam, de uitleg (ook de ingeklapte) en de naam van de groep.
+  // Een groep zonder treffer verdwijnt, ook uit het sprongmenu; Meer uitleg met een treffer klapt open (en bij leegmaken weer dicht).
+  function filterInstellingen(root) {
+    const term = setZoekTerm.trim();
+    let n = 0;
+    root.querySelectorAll('.setgroep').forEach(g => {
+      const naam = g.querySelector('h3').textContent, groepPast = !!term && zoekPast(naam, term);
+      const delen = g.querySelectorAll(':scope > .field');
+      let treffers = 0;
+      delen.forEach(f => {
+        const past = !term || groepPast || zoekPast(f.textContent, term);
+        f.hidden = !past;
+        if (past) treffers++;
+        f.querySelectorAll('details.meer').forEach(d => {
+          const open = !!term && !groepPast && past && zoekPast(d.textContent, term) && !zoekPast(f.textContent.replace(d.textContent, ''), term);
+          if (open && !d.open) { d.open = true; d.dataset.zoekopen = '1'; }
+          else if (!open && d.dataset.zoekopen) { d.open = false; delete d.dataset.zoekopen; }
+        });
+      });
+      // een groep zonder velden (Wissen) telt op al zijn tekst
+      const zicht = !term || groepPast || treffers > 0 || (!delen.length && zoekPast(g.textContent, term));
+      g.hidden = !zicht;
+      const k = root.querySelector('.setnav button[data-g="' + g.id.slice(5) + '"]'); if (k) k.hidden = !zicht;
+      if (zicht) n++;
+    });
+    const geen = root.querySelector('#setZoekGeen');
+    if (geen) { geen.hidden = !term || n > 0; geen.textContent = term && !n ? 'Geen instelling gevonden met «' + term + '».' : ''; }
+  }
   function openSettings() {
     const s = S.settings;
+    if (!$('#modalRoot .setmodal')) setZoekTerm = '';
     const hols = holidayList(S.year);
-    const body = settingsWaarHtml() + '<div class="setgrid"><div class="setcol">' + settingsAlgemeenHtml(s, hols) +
-      '</div><div class="setcol setyear">' +
-      settingsJaarHtml(s) +
-      '</div></div>';
-    openModal('Instellingen', body, '<button type="button" class="btn danger spacer" data-act="clear-all">Instellingen en verlof wissen</button><button type="button" class="btn primary" data-act="close-modal">Klaar</button>', (root) => {
+    const groepen = settingsGroepen(s, hols);
+    // v353: links het sprongmenu (op een smal scherm een rij bovenaan), ernaast de groepen in één leeskolom
+    // v356: de regel over waar je instellingen staan, binnen het raster over de volle breedte (menu en kolom samen)
+    const body = '<div class="setgrid">' + settingsWaarHtml() + '<nav class="setnav" aria-label="Groepen in Instellingen">' +
+      groepen.map(g => '<button type="button" data-act="set-groep" data-g="' + g.id + '">' + g.naam + '</button>').join('') +
+      '</nav><div class="setcol"><p class="setzoekgeen" id="setZoekGeen" role="status" hidden></p>' + groepen.map(setGroepHtml).join('') + '</div></div>';
+    // v355: het zoekveld in de kop, zodat het blijft staan tijdens het schuiven; het krijgt bij het openen niet vanzelf de focus
+    const zoek = '<input type="search" id="setZoek" class="txt setzoek" value="' + esc(setZoekTerm) + '" placeholder="Zoek een instelling" aria-label="Zoek een instelling" aria-controls="setZoekGeen" spellcheck="false" autocomplete="off">';
+    // Esc in een gevuld zoekveld maakt het leeg; is het leeg, dan sluit Esc het venster zoals altijd
+    const toetsen = (e) => {
+      if (e.key !== 'Escape' || !e.target || e.target.id !== 'setZoek' || !e.target.value) return false;
+      e.preventDefault(); e.target.value = ''; setZoekTerm = ''; filterInstellingen($('#modalRoot'));
+      return true;
+    };
+    openModal('Instellingen', body, '<button type="button" class="btn primary" data-act="close-modal">Klaar</button>', (root) => {
       const upd = () => {
         const hi = root.querySelector('#hpdInfo'), vi = root.querySelector('#verlofInfo');
         const ws = workSchedule(S.settings);
@@ -19563,7 +19720,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
           sw.querySelector('.schakel-tekst').textContent = aan ? (sw.dataset.aan || 'Aan') : (sw.dataset.uit || 'Uit');
           const st = root.querySelector('#setStart'); if (st) st.innerHTML = starttabOpties(S.settings);   // v199
           applyTheme(); save();
-          if (k === 'soortTonen') renderAll();   // v216
+          if (k === 'soortTonen') { renderAll(); const d = root.querySelector('#soortDetail'); if (d) d.hidden = !aan; }   // v216; v354: de velden alleen als het aan staat
           if (k === 'tcNaUpdate' && window.WIB.document) WIB.document.weergaveUitInstellingen();   // v348: Tekstcontrole volgt
           return;
         }
@@ -19574,6 +19731,24 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
         applyTheme(); renderAll(); save();
       };
       const body = root.querySelector('.modal-body');
+      // v353: in het sprongmenu staat de groep waarin je bent (bovenaan in beeld; helemaal onderaan de laatste) als huidig
+      const navKnoppen = [...root.querySelectorAll('.setnav button')], alleGroepen = [...root.querySelectorAll('.setgroep')];
+      let navKlok = 0;
+      const toonHuidig = () => {
+        navKlok = 0;
+        const top = body.getBoundingClientRect().top + 24, groepEls = alleGroepen.filter(x => !x.hidden);   // v355: alleen wat je ziet
+        let g = groepEls[0];
+        for (const x of groepEls) if (x.getBoundingClientRect().top <= top) g = x;
+        if (body.scrollTop > 0 && body.scrollTop + body.clientHeight >= body.scrollHeight - 2) g = groepEls[groepEls.length - 1];
+        navKnoppen.forEach(b => { if (g && b.dataset.g === g.id.slice(5)) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      };
+      const onScroll = () => { if (!navKlok) navKlok = requestAnimationFrame(toonHuidig); };
+      body.addEventListener('scroll', onScroll);
+      const zoekVeld = root.querySelector('#setZoek');
+      const onZoek = () => { setZoekTerm = zoekVeld.value; filterInstellingen(root); toonHuidig(); };
+      zoekVeld.addEventListener('input', onZoek);
+      if (setZoekTerm) filterInstellingen(root);
+      toonHuidig();
       renderSettingsLists();
       const onKey = (e) => {
         if (e.key !== 'Enter') return;
@@ -19586,8 +19761,8 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       body.addEventListener('change', onChange);
       body.addEventListener('click', onClick);
       upd();
-      return () => { if (reken) { const a = rekenAlleenModel; rekenAlleenModel = true; rekenNu(a); } body.removeEventListener('keydown', onKey); body.removeEventListener('input', onChange); body.removeEventListener('change', onChange); body.removeEventListener('click', onClick); };
-    }, 'menu setmodal');
+      return () => { if (reken) { const a = rekenAlleenModel; rekenAlleenModel = true; rekenNu(a); } body.removeEventListener('keydown', onKey); body.removeEventListener('input', onChange); body.removeEventListener('change', onChange); body.removeEventListener('click', onClick); body.removeEventListener('scroll', onScroll); cancelAnimationFrame(navKlok); zoekVeld.removeEventListener('input', onZoek); };
+    }, 'menu setmodal', zoek, toetsen);
   }
 
   // In welke andere jaren staan jaarspecifieke gegevens? (geboorteverlof, eigen feestdagen, verlofplanning)
@@ -19752,7 +19927,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   /* ======================================================================
      Gebeurtenissen
      ====================================================================== */
-  let clearArmed = false, clearVerlofArmed = false;
+  let clearVerlofArmed = false, wisVraagOpen = false;
   // Wat een klik op een element met data-act doet: één functie per actie (v148, was een switch met 59 gevallen).
   // Acties die hetzelfde doen, delen hun functie. Elke functie krijgt het element en de naam van de actie.
   const ACTIES = {};
@@ -19794,14 +19969,22 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   };
   ACTIES['reset-all-temp'] = (el, act) => { S.overrides = {}; S.extra = []; rebuildTasks(); recompute(); renderAll(); toast('Tijdelijke aanpassingen teruggezet'); };
   ACTIES['clear-all'] = (el, act) => {
-    if (!clearArmed) { clearArmed = true; el.textContent = 'Zeker weten? Klik nogmaals'; return; }
-    clearArmed = false;
+    // v352: bevestigen in het vraagvenster (de focus op Annuleren, Esc annuleert); een tweede klik terwijl de vraag openstaat,
+    // doet niets, zodat een dubbelklik nooit wist
+    if (wisVraagOpen) return;
+    wisVraagOpen = true;
+    WIB.vraag({ titel: 'Instellingen en verlof wissen?', tekst: 'Al je instellingen gaan terug naar de standaard, en je verlofplanning, geboorteverlof en eigen feestdagen van alle jaren worden gewist. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan.', ja: 'Wissen', gevaarlijk: true }).then((ok) => {
+      wisVraagOpen = false;
+      if (ok) wisInstellingenEnVerlof();
+    });
+  };
+  function wisInstellingenEnVerlof() {
     // v199: de teller van het volgnummer blijft, zodat een eerder uitgegeven nummer nooit opnieuw wordt uitgegeven
     S.verlof = {}; S.settings = deriveSettings(Object.assign({}, DEFAULT_SETTINGS, { holidays: {}, customHolidays: [], geboorte: [], gbvUren: [], verborgen: [], volgTeller: S.settings.volgTeller || 0 }));
     clearTimeout(saveTimer); saveTimer = null;
     save();
     applyTheme(); rebuildTasks(); recompute(); closeModal(); renderAll(); toast('Instellingen en verlofplanning zijn gewist');
-  };
+  }
   ACTIES['verlofmode'] = (el, act) => {
     S.ui.verlofMode = !S.ui.verlofMode;
     hideTip();
@@ -19822,6 +20005,13 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     toast('Je bekijkt nu ' + S.year + '.');
   };
   ACTIES['set-year-to'] = ACTIES['set-year'];
+  // v353: het sprongmenu in Instellingen: de groep bovenaan in beeld, de focus op zijn kop (toetsenbord en schermlezer)
+  ACTIES['set-groep'] = (el, act) => {
+    const g = document.getElementById('setg-' + el.dataset.g), k = document.getElementById('setgk-' + el.dataset.g);
+    if (!g) return;
+    g.scrollIntoView({ block: 'start' });
+    if (k) k.focus({ preventScroll: true });
+  };
   ACTIES['gbv-add'] = (el, act) => { addGeboorteFromInput(); };
   ACTIES['gbu-add'] = (el, act) => { addGbvUren(); };
   ACTIES['gbu-remove'] = (el, act) => { S.settings.gbvUren = (S.settings.gbvUren || []).filter((_, i) => i !== +el.dataset.i); afterAbsenceChange(); };
@@ -19888,7 +20078,6 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     const el = e.target.closest('[data-act]');
     if (!el) return;
     const act = el.dataset.act;
-    if (act !== 'clear-all') clearArmed = false;
     if (act !== 'clear-verlof') clearVerlofArmed = false;
     if (Object.prototype.hasOwnProperty.call(ACTIES, act)) ACTIES[act](el, act);
   });
