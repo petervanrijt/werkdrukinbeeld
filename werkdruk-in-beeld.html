@@ -2542,6 +2542,12 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v351</span> Bij het openen dezelfde melding als bij Nieuwe versie? <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Staat in Instellingen <i>Bij het openen controleren op een nieuwe versie</i> aan, dan zie je bij het openen nu dezelfde uitkomst als na een klik op <i>Nieuwe versie?</i>: het ballonnetje bij een nieuwere versie, <i>Je gebruikt de nieuwste versie</i>, of de melding dat het controleren niet lukte. Tot v350 kwam er bij het openen alleen iets in beeld bij een nieuwere versie. De schakelaar staat nog altijd standaard uit; zonder die schakelaar en zonder klik maakt de pagina geen verbinding.</li>
+      <li>Goed om te weten: blokkeert je werkplek GitHub, dan krijg je met de schakelaar aan bij elk openen de melding dat er geen verbinding is; zet de schakelaar dan uit. De melding bij het openen vervangt nooit een waarschuwing over je bestanden die op dat moment in beeld is.</li>
+      <li>Tests: één nieuwe in de browser (bij het openen de melding bij dezelfde versie en bij een mislukte controle, en dat een waarschuwing in beeld blijft staan) en de test van v350 voor de schakelaar is aangepast aan de nieuwe werking; ze falen op v350. De verbinding wordt in de tests nagebootst. Hulp bijgewerkt: <i>Je gegevens</i>.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v350</span> Controleren op een nieuwe versie <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>In de zijbalk staat onder Release notes de knop <i>Nieuwe versie?</i>. Klik je erop, dan vraagt de pagina één keer bij GitHub op wat de nieuwste versie van Werkdruk in beeld is. Is er een nieuwere, dan verschijnt rechtsonder, boven de andere ballonnetjes, bijvoorbeeld <i>Nieuwe versie: v352 staat op GitHub; je gebruikt v350.</i>, met <i>Naar GitHub</i> en <i>Sluiten</i>. Download het bestand daar en zet het zelf in de plaats van je huidige: de pagina werkt zichzelf niet bij. Heb je de nieuwste, dan zie je <i>Je gebruikt de nieuwste versie (v350).</i> Lukt het niet (geen verbinding of geblokkeerd op je werkplek, te vaak gevraagd, een onleesbaar antwoord of geen antwoord binnen 8 seconden), dan zegt een melding waarom; er is dan niets aan de hand.</li>
       <li><span class="soort nieuw">nieuw</span>In Instellingen staat de schakelaar <i>Bij het openen controleren op een nieuwe versie</i>, standaard uit. Zet je hem aan, dan controleert de pagina elke keer dat je haar opent, zodra je de map hebt gekozen, één keer; alleen een nieuwere versie komt dan in beeld, en op een afgesloten werkplek mislukt het stil. Niet opnieuw bij Opnieuw inladen of een andere map, en aanzetten doet pas iets bij het volgende openen van de pagina. In instellingen.md komt dan <code>- Bij het openen controleren op een nieuwe versie: aan</code>; zolang je de schakelaar niet omzet, verandert je instellingen.md niet.</li>
@@ -5016,7 +5022,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>De map <code>hoofdmap</code>: kopieën van bestanden die je naar het tabblad Document sleept, met een link in werkdruk.md: zie Document en mindmap. De pagina maakt de map pas als er een bestand in komt, schrijft er alleen nieuwe bestanden in (ze overschrijft nooit iets) en leest of controleert er verder niets in.</li>
     </ul>
     <p>Kan een bestand in de map niet worden gelezen (bijvoorbeeld zonder toestemming, of omdat een ander programma het bezet houdt), dan opent de pagina de map niet en schrijft ze er niets in; ze maakt alleen een nieuw bestand als het echt ontbreekt. Alle bestanden zijn UTF-8. Zet een programma een BOM vooraan een bestand (een onzichtbaar teken dat sommige Windows-programma's toevoegen), dan leest de pagina het bestand gewoon en blijft de BOM staan. Is een bestand anders opgeslagen, bijvoorbeeld als ANSI door Kladblok of als UTF-16, dan leest en schrijft de pagina het niet: zo gaan letters als é en ë niet verloren. Je ziet dan een melding met de naam van het bestand. Open het in Kladblok, kies Opslaan als, zet Codering op UTF-8 en sla op; kies daarna de map opnieuw. Na het openen van de map kijkt de pagina ook stil of ze elk bestand heelhuids kan bewaren. Vindt ze een bestand dat halverwege lijkt afgebroken, of waaruit ze bij je eerste wijziging tekst zou laten vallen, dan krijg je één melding en zie je in het tabblad Tekstcontrole welk bestand het is en op welke regel. De pagina verandert zo'n bestand niet vanzelf: je herstelt het zelf in een teksteditor. Elk bestand houdt zijn eigen regeleinden en zijn BOM, ook als de pagina erin schrijft: Windows-regeleinden (CRLF), gewone regeleinden (LF) en die van een oude Mac (alleen CR) blijven zoals ze zijn. Een regel die de pagina toevoegt, krijgt het regeleinde dat in dat bestand het meest voorkomt; staan er twee soorten door elkaar, dan houdt elke regel die er al stond zijn eigen regeleinde. Een nieuw bestand krijgt gewone regeleinden en geen BOM; de kopie bij Naar een nieuw jaar, een notitie die je met Code omzetten een andere code geeft en een archief krijgen de regeleinden van het origineel. Bij Laden (daginvoer of historie) komt het gekozen bestand erin zoals het is. Zet een ander programma alleen de regeleinden of de BOM van een bestand om, dan telt dat niet als wijziging: de pagina meldt en vraagt niets, en schrijft daarna in de nieuwe vorm. Aan de tekst zelf verandert niets. De pagina bewaart niets in de browser: geen cookies, geen browseropslag, ook niet welke map je koos; daarom kies je de map elke keer opnieuw. Wel opent het kiesvenster van Chrome en Edge meestal in de map van de vorige keer: dat onthoudt de browser zelf, de pagina kan er niet bij. Van je bestanden wordt niets verstuurd. Een ingebouwde beveiligingsregel verbiedt de pagina om iets op te halen of te versturen, op één adres na: de vraag naar de nieuwste versie bij GitHub (hieronder). Links die je zelf aanklikt, openen een website.</p>
-    <p><b>Controleren op een nieuwe versie.</b> Alleen als je op <i>Nieuwe versie?</i> in de zijbalk klikt, of als je in Instellingen <i>Bij het openen controleren op een nieuwe versie</i> aanzet (standaard uit), vraagt de pagina bij GitHub op wat de laatste versie van werkdruk-in-beeld.html is: één verzoek naar één vast adres (api.github.com, de vastleggingen van petervanrijt/werkdrukinbeeld). Er gaan geen cookies, geen verwijzing naar de pagina en niets van je bestanden, instellingen of mapnaam mee; GitHub ziet alleen, zoals bij elke website, je IP-adres en je browser. De pagina leest uit het antwoord alleen het versienummer: ze downloadt niets, voert niets uit en werkt zichzelf nooit bij. De beveiligingsregel laat precies dat ene adres toe en blijft al het andere blokkeren. Met de instelling aan gebeurt het één keer per keer dat je de pagina opent, direct nadat je de map hebt gekozen (niet bij Opnieuw inladen of een andere map); je ziet dan alleen iets als er een nieuwere versie is, en op een afgesloten werkplek zonder internet mislukt het stil. In <code>instellingen.md</code> staat de keuze als <code>- Bij het openen controleren op een nieuwe versie: aan</code>; zolang je de schakelaar nooit omzet, komt die regel er niet in.</p>
+    <p><b>Controleren op een nieuwe versie.</b> Alleen als je op <i>Nieuwe versie?</i> in de zijbalk klikt, of als je in Instellingen <i>Bij het openen controleren op een nieuwe versie</i> aanzet (standaard uit), vraagt de pagina bij GitHub op wat de laatste versie van werkdruk-in-beeld.html is: één verzoek naar één vast adres (api.github.com, de vastleggingen van petervanrijt/werkdrukinbeeld). Er gaan geen cookies, geen verwijzing naar de pagina en niets van je bestanden, instellingen of mapnaam mee; GitHub ziet alleen, zoals bij elke website, je IP-adres en je browser. De pagina leest uit het antwoord alleen het versienummer: ze downloadt niets, voert niets uit en werkt zichzelf nooit bij. De beveiligingsregel laat precies dat ene adres toe en blijft al het andere blokkeren. Met de instelling aan gebeurt het één keer per keer dat je de pagina opent, direct nadat je de map hebt gekozen (niet bij Opnieuw inladen of een andere map); je ziet dan dezelfde melding als na een klik op de knop: een nieuwere versie, dat je de nieuwste hebt, of dat het controleren niet lukte. Blokkeert je werkplek GitHub, dan komt die laatste melding bij elk openen; zet de schakelaar dan uit. De melding bij het openen vervangt nooit een waarschuwing over je bestanden die op dat moment in beeld is. In <code>instellingen.md</code> staat de keuze als <code>- Bij het openen controleren op een nieuwe versie: aan</code>; zolang je de schakelaar nooit omzet, komt die regel er niet in.</p>
     <p>Aanpassingen in het tabblad Taken zijn tijdelijk: handig om te laten zien wat er gebeurt als een taak minder tijd kost of vervalt. Ze verdwijnen zodra je een ander bestand inlaadt of de pagina sluit.</p>
     <h4>Per browser</h4>
     <ul>
@@ -17269,7 +17275,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     rebuildTasks(); recompute(); renderAll();
     // v350: alleen de eerste keer na het laden van de pagina (niet bij Opnieuw inladen, een andere map of de bewaking); het
     // openen wacht er niet op, en alleen een nieuwere versie komt in beeld
-    if (versieBijOpenen) { versieBijOpenen = false; if (S.settings.versieControle === true) controleerVersie({ stil: true }); }
+    if (versieBijOpenen) { versieBijOpenen = false; if (S.settings.versieControle === true) controleerVersie({ bijOpenen: true }); }
   }
   // nieuw instellingen.md voor een map waarin het ontbreekt: zonder eigen aantekeningen uit een vorige map (v287; tot v286
   // kwamen die er bij het aanmaken wel in, en verdwenen ze bij de eerste aanpassing weer)
@@ -17389,11 +17395,14 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   let toastTimer = null;
   // gewoon: een gewone mededeling ("Map ingeladen."). Die vervangt geen waarschuwing die nog in beeld is (v203): bij het
   // openen van de map kwam "Map ingeladen." soms net ná een melding over een bestand, en dan zag je die melding niet.
-  let toastGewoon = true;
+  // v351: drie niveaus. 0: gewoon ("Map ingeladen."); 1 (gewoon === 'openen'): de uitkomst van de versiecontrole bij het
+  // openen, die geen waarschuwing vervangt maar zelf blijft staan als "Map ingeladen." er net na komt; 2: een waarschuwing
+  // (zonder gewoon). Een melding vervangt nooit een melding van een hoger niveau die nog in beeld is.
+  let toastNiveau = 0;
   function toast(msg, gewoon) {
-    const el = $('#toast');
-    if (gewoon && !toastGewoon && el.classList.contains('show')) return;
-    toastGewoon = !!gewoon;
+    const el = $('#toast'), niveau = gewoon === 'openen' ? 1 : gewoon ? 0 : 2;
+    if (niveau < toastNiveau && el.classList.contains('show')) return;
+    toastNiveau = niveau;
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
@@ -17403,7 +17412,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   function toastWeg(msg) {
     const el = $('#toast');
     if (!el.classList.contains('show') || el.textContent !== msg) return;
-    clearTimeout(toastTimer); el.classList.remove('show'); toastGewoon = true;
+    clearTimeout(toastTimer); el.classList.remove('show'); toastNiveau = 0;
   }
 
   function applyTheme() {
@@ -19450,7 +19459,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       (s.nagelopen ? '<span class="help-text" id="setNagelopen">Nagelopen tot en met v' + s.nagelopen + ': bevindingen van die versie en eerder staan niet meer in Tekstcontrole. <button type="button" class="btn small" data-act="nagelopen-weg">Alles weer tonen</button></span>' : '') + '</div>' +
       // v350: standaard uit; aan: één keer bij het openen (zie controleerVersie)
       '<div class="field"><span class="lbl" id="lblVersieControle">Bij het openen controleren op een nieuwe versie</span><button type="button" class="schakelaar" data-set="versieControle" role="switch" aria-labelledby="lblVersieControle" aria-checked="' + (s.versieControle === true ? 'true' : 'false') + '"><span class="baan" aria-hidden="true"></span><span class="schakel-tekst">' + (s.versieControle === true ? 'Aan' : 'Uit') + '</span></button>' +
-      '<span class="help-text">Aan: elke keer dat je de pagina opent, vraagt ze, zodra je de map hebt gekozen, één keer bij GitHub op wat de nieuwste versie is. Alleen als er een nieuwere is, krijg je een melding. GitHub ziet daarbij je IP-adres, zoals bij elke website; er wordt niets van je bestanden of instellingen verstuurd, en de pagina downloadt of installeert niets. Op een afgesloten werkplek mislukt het stil. Uit (de standaard): de pagina maakt nooit uit zichzelf verbinding. Zelf controleren kan altijd met <i>Nieuwe versie?</i> in de zijbalk.</span></div>' +
+      '<span class="help-text">Aan: elke keer dat je de pagina opent, vraagt ze, zodra je de map hebt gekozen, één keer bij GitHub op wat de nieuwste versie is. Je ziet daarna dezelfde melding als na een klik op <i>Nieuwe versie?</i>: dat er een nieuwere is, dat je de nieuwste hebt, of dat het controleren niet lukte. GitHub ziet daarbij je IP-adres, zoals bij elke website; er wordt niets van je bestanden of instellingen verstuurd, en de pagina downloadt of installeert niets. Blokkeert je werkplek GitHub, dan krijg je bij elk openen de melding dat er geen verbinding is; zet de schakelaar dan uit. Uit (de standaard): de pagina maakt nooit uit zichzelf verbinding. Zelf controleren kan altijd met <i>Nieuwe versie?</i> in de zijbalk.</span></div>' +
       '<div class="field"><span class="lbl">Menu</span><span class="help-text">Welke tabbladen je in de zijbalk ziet. Een groep zonder tabbladen verdwijnt helemaal.</span>' +
       [['Werkdruk', ['jaar', 'maand', 'week', 'dag', 'taken']], ['Projecten', ['dossier', 'licenties', 'overgang']], ['Logboek', ['daginvoer', 'historie']]].map(([groep, tabs]) =>
         '<div class="menukeuze"><span class="menukeuze-groep">' + groep + '</span>' + tabs.map(t => {
@@ -20233,7 +20242,9 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     WIB.document.ballonHoek().prepend(el);
     el.querySelector('#versie-sluit').addEventListener('click', function () { el.remove(); });
   }
-  // opties.stil: bij het openen; dan komt er alleen iets in beeld bij een nieuwere versie. opties.limiet: voor de tests.
+  // opties.bijOpenen (v351): de controle bij het openen toont dezelfde uitkomst als de knop (tot v350 alleen een nieuwere
+  // versie), maar als mededeling van niveau 1: ze vervangt geen waarschuwing die dan in beeld is en wijkt niet voor
+  // "Map ingeladen." (zie toast). opties.limiet: voor de tests.
   // Geeft de uitkomst (versieUitkomst); loopt er al een controle, dan die.
   function controleerVersie(opties) {
     if (versieLoopt) return versieLoopt;
@@ -20246,7 +20257,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       const u = versieUitkomst(Object.assign({ hier: hier }, a));
       klaar();
       if (u.soort === 'nieuwer') toonNieuweVersie(u);
-      else if (!opties.stil) toast(u.tekst);
+      else toast(u.tekst, opties.bijOpenen ? 'openen' : false);
       return u;
     }, function () { klaar(); return { soort: 'fout' }; });
     return versieLoopt;
