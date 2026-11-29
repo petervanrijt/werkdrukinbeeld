@@ -2528,6 +2528,11 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v347</span> Enter na typen in een nieuw punt geeft geen extra lege regel meer <span class="datum">29 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Drukte je in <b>Document</b> aan het eind van een punt op Enter, wachtte je tot het lege punt zijn label <i>werkdruk: frequentie ontbreekt</i> had, typte je tekst en drukte je weer op Enter, dan was het nieuwe punt twee regels hoog: het opsommingsteken met een lege regel eronder. Sprong je daarna in met Tab, dan stond de cursor onder het opsommingsteken in plaats van ernaast. Sloeg je zo op, dan kwam er een losse backslash (<code>- \</code>) in werkdruk.md. Het gebeurde in een opsomming en in een genummerde lijst; niet bij taken met een vinkje, alinea's en koppen, en niet als je doortypte voordat het label verscheen. Oorzaak: het label van een leeg punt staat vóór de onzichtbare regelafbreking die dat punt zijn hoogte geeft, en die bleef na het typen achter het label staan en kwam bij Enter mee naar het nieuwe punt. Die regelafbreking gaat nu weg zodra er tekst in het punt staat, een leeg nieuw punt houdt er hooguit één, en een leeg punt schrijft nooit meer een backslash in het bestand.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: drie nieuwe (één in Node voor het bestand, twee in de browser: de handeling in een opsomming en in een genummerde lijst, met de hoogte van het nieuwe punt, inspringen met Tab en opslaan); ze falen op v346. Dezelfde handeling is op tien plekken nagespeeld, vóór en na: een punt, daarna Tab, een taak met een vinkje, een subpunt, een genummerde lijst, een alinea, een kop, een leeggemaakt punt, Shift+Enter aan het eind (de regelafbreking blijft) en Enter midden in een punt. De golden masters en de momentopnames zijn ongewijzigd. Hulp niet geraakt.</li>
+      <li>Handmatige actie: heb je dit meegemaakt en daarna opgeslagen, zoek dan in werkdruk.md naar een regel met alleen een opsommingsteken en een backslash (<code>- \</code> of <code>3. \</code>) en haal die regel weg of vul hem aan.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v346</span> Taak verplaatsen met een codeblok <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Verplaatste je met <i>Taak bewerken</i> (F2) → <i>Verplaatsen naar</i> een taak met in haar ingesprongen regels een codeblok (<code>```</code> of <code>~~~</code>) dat pas verderop in het bestand sloot, dan kwam de taak stil onder een andere kop dan je koos. Bovendien bleef het sluitende hek achter, waardoor de rest van je lijst anders werd gelezen. Nu verplaatst het venster zo'n taak niet: het blijft open met de melding <i>De taak is niet verplaatst: hij bevat een codeblok dat buiten de taak doorloopt</i>, en er verandert niets. Verplaats de taak dan met de hand, of sluit het codeblok binnen de taak. Een codeblok dat binnen de taak opent en sluit, gaat gewoon mee, en op de huidige plek bewerken werkt zoals het was.</li>
       <li><span class="soort herstel">herstel</span>De gekozen kop wordt niet meer opnieuw gezocht nadat de taak is weggehaald; zijn regel schuift alleen op. Is de kop om welke reden ook niet te bepalen, dan krijg je een melding en wordt er niets geschreven; voorheen koos de pagina dan stil een andere kop. Stond er in de regels van de taak zelf een kopregel met dezelfde naam als de gekozen kop, dan bleef het venster zonder melding openstaan en gebeurde er niets; dat gaat nu goed. Kies je de kopregel in de taak zelf, dan krijg je een melding.</li>
@@ -8675,7 +8680,8 @@ WIB.kern.document = (function () {
   // van een taak gaf anders een "\" achter de tekst in het bestand)
   function inlineRegels(nodes) {
     const t = inlineMd(nodes).replace(/\\\n\n/g, '\\\n').replace(/\\\n\s*$/, '').replace(/\\$/, '').replace(/^\s+|\s+$/g, '');
-    if (!t) return [];
+    // v347: alleen regelafbrekingen en geen tekst (een leeg punt met twee <br>): niets, anders kwam er "- \" in het bestand
+    if (!t || /^(?:\\\s*)+$/.test(t)) return [];
     return t.split('\n').map(function (r) { return r.replace(/^\s+/, '').replace(/\s+$/, function (w) { return / {2,}$/.test(w) ? w : ''; }); })
       .filter(function (r) { return r.trim() !== ''; });
   }
@@ -14148,6 +14154,9 @@ WIB.kern.document = (function () {
     // Na Enter: een nieuw, leeg blok neemt geen urgent, kopcodes of kop over (Enter aan het eind van een kop geeft een alinea)
     function schoon(blok) {
       if (!blok || !el.contains(blok) || heeftTekst(blok)) return blok;
+      // v347: een leeg blok heeft hooguit één <br> als plaatshouder; een tweede (meegekomen uit het blok erboven) maakte het
+      // nieuwe punt twee regels hoog en kwam als "\" in het bestand
+      Array.prototype.slice.call(blok.querySelectorAll(':scope > br'), 1).forEach(function (x) { x.remove(); });
       blok.classList.remove('urgent', 'heeft-urgent', 'kop-inklap');
       ['data-staart', 'data-inklap', 'data-geenwerkdruk', 'id', 'role', 'tabindex', 'aria-expanded', 'data-titel'].forEach(function (a) { blok.removeAttribute(a); });
       blok.querySelectorAll('.urgent').forEach(function (u) { if (!heeftTekst(u)) u.replaceWith.apply(u, Array.prototype.slice.call(u.childNodes)); });
@@ -14168,8 +14177,22 @@ WIB.kern.document = (function () {
       }
       return blok;
     }
+    /* v347: het werkdruklabel van een leeg punt staat vóór de <br> die dat punt zijn hoogte geeft (v250). Typ je daarna tekst,
+       dan haalt de browser die <br> niet weg (het punt was door het label niet leeg): hij bleef achter het label staan, en bij
+       Enter kwam hij mee naar het nieuwe punt, dat daardoor twee regels hoog werd. Staat er tekst in het blok, dan gaat een
+       <br> direct achter een toevoegsel (werkdruklabel, naar index, wijzigpunt, trefferaantal) weg. */
+    function plaatshouderWeg(blok) {
+      if (!blok || !el.contains(blok) || !heeftTekst(blok)) return;
+      Array.prototype.forEach.call(blok.children, function (k) {
+        if (!k.matches(TOEVOEGSEL)) return;
+        let na = k.nextSibling;
+        while (na && na.nodeType === 3 && !na.nodeValue.replace(/\u200b/g, '').trim()) na = na.nextSibling;
+        if (na && na.nodeName === 'BR') na.remove();
+      });
+    }
     el.addEventListener('input', function (e) {
       const sel = window.getSelection();
+      plaatshouderWeg(sel && sel.rangeCount ? blokBij(sel.anchorNode) : null);
       if (samenEind) { const x = samenEind; samenEind = null; naSamenvoegen(x); urgentSamen(liBij()); }
       if (lijstNaad) { const x = lijstNaad; lijstNaad = null; sluitNaad(x); }
       // v277: wat je bij een taak vóór het codelabel typt, zet de browser vóór de spatie achter het vakje. Eindigt het op een
