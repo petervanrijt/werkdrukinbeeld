@@ -2603,6 +2603,13 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v368</span> Na Ongedaan maken staat de cursor zichtbaar in het lege punt <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Stond de cursor aan het eind van een taak of punt en drukte je op Enter (een nieuw, leeg punt), nog eens op Enter (het lege punt wordt een lege regel) en daarna op <kbd>Ctrl</kbd>+<kbd>Z</kbd>, dan kwam het lege punt terug, maar zag je de cursor niet meer: hij stond vlak achter het vinkje of het opsommingsteken, op een plek waar de browser hem niet toont. De cursor staat nu zichtbaar in het lege punt, net als bij een nieuw punt, en wat je typt komt daar terecht.</li>
+      <li>Dit gold bij elke keer dat Document of het notitievenster de tekst opnieuw tekende terwijl de cursor in een punt zonder tekst hoorde te komen: na Ongedaan maken en Opnieuw, bij taken en bij gewone punten. Het is op één plek hersteld, voor al die gevallen.</li>
+      <li>Nog niet anders: na Ongedaan maken komt de cursor op dezelfde regel als waar hij vóór het ongedaan maken stond, niet op de plek van vóór de wijziging. Meestal is dat dezelfde regel; na twee keer <kbd>Ctrl</kbd>+<kbd>Z</kbd> in dit voorbeeld staat hij aan het begin van de volgende taak.</li>
+      <li>Tests: één nieuwe in de browser, voor taken en voor punten: Enter, Enter, Ctrl+Z, daarna staat de cursor in het lege punt op een plek met een regel, en de getypte tekst komt in dat punt; hij faalt op v367. Hulp niet geraakt.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v367</span> De melding op een klein scherm: de instructievideo's als standaardknop, gelijke afstanden <span class="datum">30 nov 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>In de melding op een telefoon of een klein scherm is <b>Bekijk de instructievideo's</b> nu de standaardknop: de opgevulde knop, met de focus. <i>Toch doorgaan</i> is de gewone knop eronder.</li>
       <li><span class="soort herstel">herstel</span>De ruimte tussen de tekst en de eerste knop en die tussen de twee knoppen is nu gelijk. Het was 15 px onder de tekst (de lucht onder de letters meegeteld) tegen 10 px tussen de knoppen.</li>
@@ -13502,14 +13509,31 @@ WIB.kern.document = (function () {
       }
       return { index: Array.prototype.indexOf.call(el.querySelectorAll(CURSORBLOK), blok), teken: n };
     }
+    // De cursor in een leeg punt (zoals een nieuwe taak): een <br> geeft hem een plek op die regel (bij terugzetten naar markdown
+    // valt hij weg). Zonder die <br> staat de cursor vlak achter het vinkje of het opsommingsteken en toont de browser hem niet.
+    function cursorInLeegPunt(blok, r) {
+      let br = blok.querySelector(':scope > br');
+      if (!br) {
+        // wat er net is bewerkt (het vinkje dat Backspace weghaalde) eerst laten verwerken: stil() gooit weg wat de waarnemer nog
+        // niet heeft doorgegeven, en dan zou die bewerking nooit in de tekst komen
+        if (waarnemer && waarnemer.takeRecords) { const l = waarnemer.takeRecords(); if (l.length) waarneem(l); }
+        br = blok.insertBefore(document.createElement('br'), blok.querySelector(':scope > ul, :scope > ol'));
+        stil();
+      }
+      r.setStartBefore(br);
+    }
     function herstel(c) {
       if (!c) return;
       const alle = el.querySelectorAll(CURSORBLOK), blok = alle[Math.min(c.index, alle.length - 1)];
       if (!blok) return;
       if (o.toonBlok) o.toonBlok(blok);
-      const r = document.createRange();
+      const r = document.createRange(), tekst = tekstIn(blok);
       let rest = c.teken, gezet = false;
-      for (const t of tekstIn(blok)) { if (rest <= t.nodeValue.length) { r.setStart(t, rest); gezet = true; break; } rest -= t.nodeValue.length; }
+      // v368: na Ongedaan maken (of elke andere keer opnieuw tekenen) komt de cursor soms in een punt zonder tekst, bijvoorbeeld
+      // de lege taak van vóór een tweede Enter. Tot v367 kwam hij daar vóór de spatie achter het vinkje te staan, zonder <br>:
+      // onzichtbaar, tussen de regels in. Nu op dezelfde manier als bij een nieuwe taak (naarRegel_).
+      if (blok.tagName === 'LI' && !tekst.some(function (t) { return t.nodeValue.trim(); })) { cursorInLeegPunt(blok, r); gezet = true; }
+      else for (const t of tekst) { if (rest <= t.nodeValue.length) { r.setStart(t, rest); gezet = true; break; } rest -= t.nodeValue.length; }
       if (!gezet) { r.selectNodeContents(blok); r.collapse(false); } else r.collapse(true);
       const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
       el.focus({ preventScroll: true });
@@ -13522,9 +13546,7 @@ WIB.kern.document = (function () {
       const blok = doel.matches(CURSORBLOK) ? doel : doel.closest(CURSORBLOK) || doel;
       const r = document.createRange(), tekst = tekstIn(blok);
       if (!tekst.some(function (t) { return t.nodeValue.trim(); })) {
-        // leeg punt (zoals een nieuwe taak): een <br> geeft de cursor een plek op die regel (bij terugzetten valt hij weg)
-        const br = document.createElement('br');
-        blok.insertBefore(br, blok.querySelector(':scope > ul, :scope > ol')); r.setStartBefore(br); stil();
+        cursorInLeegPunt(blok, r);   // leeg punt (zoals een nieuwe taak)
       } else { const t = tekst[tekst.length - 1]; r.setStart(t, t.nodeValue.length); }
       r.collapse(true);
       const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
