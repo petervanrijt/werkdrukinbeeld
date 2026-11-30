@@ -10,11 +10,11 @@ Het is één bestand: `index.html`. Het werkt volledig op je eigen computer. Er 
 2. Klik op **Map kiezen** en kies een map, of maak een nieuwe, lege map aan. De pagina vraagt of ze daar `werkdruk.md` en `instellingen.md` mag aanmaken.
 3. Open **Instellingen** (rechtsboven) en controleer je uren per werkdag, je vaste parttimedag en je verlof per jaar.
 
-Wil je eerst rondkijken? Kies **Voorbeeld bekijken**. Het vraagteken rechtsboven opent de hulp, met uitleg van alle onderdelen.
+Wil je eerst rondkijken? Kies **Voorbeeld bekijken**. **Ondersteuning** in de zijbalk opent de hulp, met de instructievideo's en uitleg van alle onderdelen.
 
 ## Instructievideo's
 
-Zeven korte video's in de map [`instructievideo`](instructievideo), samen ruim twintig minuten. Download een video om hem af te spelen. Bij elke video hoort een ondertitelbestand met dezelfde naam (`.srt`).
+Zeven korte video's in de map [`instructievideo`](instructievideo), samen ruim twintig minuten. In de pagina zelf vind je ze onder **Ondersteuning → Videoinstructie**; een klik speelt de video af in een nieuw tabblad. Hier op GitHub download je een video om hem af te spelen. Bij elke video hoort een ondertitelbestand met dezelfde naam (`.srt`).
 
 | Deel | Video | Onderwerp | Duur |
 |---|---|---|---|
@@ -26,7 +26,7 @@ Zeven korte video's in de map [`instructievideo`](instructievideo), samen ruim t
 | 6 | [Van jou, en terug te vinden](instructievideo/6-van-jou.mp4) | Zoeken, daginvoer en historie, je bestanden, een nieuwe versie en wat je daarna naloopt, stijl en sneltoetsen | 4:06 |
 | 7 | [Samengevat](instructievideo/7-samengevat.mp4) | De kern nog eens, en de drie stappen om te beginnen | 0:28 |
 
-De video's zijn opgenomen bij versie v356, met verzonnen gegevens; video 2 en 7 zijn opnieuw opgenomen bij v359, met de bestandsnaam `index.html`. De stem is gemaakt met ElevenLabs. In video 6 heeft het onderdeel over een nieuwe versie nog geen stem; de tekst staat wel in de ondertitels, en de spraak volgt later.
+De video's zijn opgenomen bij versie v356, met verzonnen gegevens; video 2 is opnieuw opgenomen bij v359 en video 7 bij v362, met de bestandsnaam `index.html`. Sinds v360 open je de hulp met *Ondersteuning* in de zijbalk; video 2 en 6 noemen nog het vraagteken rechtsboven. De stem is gemaakt met ElevenLabs. In video 6 heeft het onderdeel over een nieuwe versie nog geen stem; de tekst staat wel in de ondertitels, en de spraak volgt later.
 
 ## Licentie
 
