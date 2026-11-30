@@ -1906,8 +1906,10 @@ body {
 .klein-inhoud svg { width: 56px; height: 56px; color: var(--accent); margin-bottom: 12px; }
 .klein-inhoud h2 { font-size: var(--fs-kop-2); line-height: 1.2; margin: 0 0 14px; font-family: var(--font-display); }
 .klein-inhoud p { margin: 0 0 12px; font-size: var(--fs-body); line-height: 1.5; color: var(--muted); }
-/* v365: twee knoppen (de instructievideo's en Toch doorgaan), naast elkaar of op een smal scherm onder elkaar */
-.klein-knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+/* v365: twee knoppen (de instructievideo's en Toch doorgaan), naast elkaar of op een smal scherm onder elkaar.
+   v367: de ruimte tussen de knoppen is voor het oog gelijk aan die tussen de tekst en de eerste knop: 12 px marge onder de
+   alinea plus de 3 px lucht die de regelhoogte (1,5) onder de letters laat. Tot v366 was het 10 px tussen de knoppen. */
+.klein-knoppen { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
 .klein-inhoud .btn { padding: 10px 22px; }
 /* v349: de ballonnetjes rechtsonder boven elkaar (Na een update boven dat van de licenties), zonder overlap; tot v348 stond
    #lic-melding hier zelf vast */
@@ -2301,13 +2303,17 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
   .balk > .opslagvak { order: 3; margin-right: auto; flex: none; }
   :root, html[data-zijbalk="ingeklapt"] { --zijbalk: 52px; }
   .zijbalk { top: 0; padding: 8px 6px; scrollbar-width: thin; }
-  .zijbalk .zijbalk-wissel { display: none; }
-  .zijbalk .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .zijbalk .gebiedsnaam { font-size: 0; padding: 0; height: 1px; margin: 2px 4px 4px; background: var(--line); }
-  .zijbalk button[role="tab"], .zijbalk .zb-actie { justify-content: center; padding-left: 0; padding-right: 0; }
-  .zijbalk .zb-kaart { justify-content: center; padding: 6px 0; background: transparent; border-color: transparent; }
-  .zijbalk .zb-stip { display: block; }
-  .zijbalk .zb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* v366: ook op een smal scherm is de zijbalk uit te klappen, met de knop bovenaan. Ingeklapt (de standaard) is hij de smalle
+     strook met icoontjes; uitgeklapt (html[data-zijbalk-smal="open"]) ligt hij met de namen erbij over de pagina heen, die
+     zelf niet verschuift (--zijbalk blijft 52px) en gedimd is. Tot v365 was de knop hier verborgen. */
+  html:not([data-zijbalk-smal="open"]) .zijbalk .tab-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html:not([data-zijbalk-smal="open"]) .zijbalk .gebiedsnaam { font-size: 0; padding: 0; height: 1px; margin: 2px 4px 4px; background: var(--line); }
+  html:not([data-zijbalk-smal="open"]) .zijbalk button[role="tab"], html:not([data-zijbalk-smal="open"]) .zijbalk .zb-actie, html:not([data-zijbalk-smal="open"]) .zijbalk .zijbalk-wissel { justify-content: center; padding-left: 0; padding-right: 0; }
+  html:not([data-zijbalk-smal="open"]) .zijbalk .zijbalk-wissel svg { transform: scaleX(-1); }
+  html:not([data-zijbalk-smal="open"]) .zijbalk .zb-kaart { justify-content: center; padding: 6px 0; background: transparent; border-color: transparent; }
+  html:not([data-zijbalk-smal="open"]) .zijbalk .zb-stip { display: block; }
+  html:not([data-zijbalk-smal="open"]) .zijbalk .zb-tekst { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html[data-zijbalk-smal="open"] .zijbalk { width: min(240px, calc(100vw - 56px)); z-index: 30; padding: 8px 10px 12px; box-shadow: 0 0 0 100vmax rgba(8, 14, 20, .45), 6px 0 22px rgba(0, 0, 0, .22); }
 }
 
 /* ---------- Vraagvenster (in plaats van confirm() en alert()) ---------- */
@@ -2597,6 +2603,21 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v367</span> De melding op een klein scherm: de instructievideo's als standaardknop, gelijke afstanden <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>In de melding op een telefoon of een klein scherm is <b>Bekijk de instructievideo's</b> nu de standaardknop: de opgevulde knop, met de focus. <i>Toch doorgaan</i> is de gewone knop eronder.</li>
+      <li><span class="soort herstel">herstel</span>De ruimte tussen de tekst en de eerste knop en die tussen de twee knoppen is nu gelijk. Het was 15 px onder de tekst (de lucht onder de letters meegeteld) tegen 10 px tussen de knoppen.</li>
+      <li>Hulp bijgewerkt: <i>Snel beginnen</i> (op een telefoon of een klein scherm).</li>
+      <li>Tests: één nieuwe in de browser, op 320, 360 en 412 px: welke knop de standaard is en de focus heeft, en dat de zichtbare ruimte onder de tekst gelijk is aan die tussen de knoppen; hij faalt op v366. Twee bestaande tests zijn aangepast aan de nieuwe standaardknop.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v366</span> De zijbalk is ook op een klein scherm uit te klappen <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Op een telefoon of een smal venster (tot 720 px breed) staat bovenaan de smalle strook nu de knop <b>»</b>. Daarmee klap je de zijbalk uit, met de namen van de tabbladen en de groepen erbij. De zijbalk ligt dan over de pagina heen; de pagina zelf verschuift niet en is gedimd.</li>
+      <li>Hij klapt weer in zodra je een tabblad kiest, naast de zijbalk klikt, op <kbd>Esc</kbd> drukt of op <i>Inklappen</i> klikt. Een klik ernaast klapt alleen in en doet verder niets.</li>
+      <li>Deze stand wordt niet bewaard en verandert je keuze voor een breed scherm (<i>Zijbalk</i> in instellingen.md) niet: op een smal scherm begint de zijbalk altijd als strook.</li>
+      <li>Hulp bijgewerkt: <i>De balk en de tabbladen</i>.</li>
+      <li>Tests: twee nieuwe in de browser, op 360 en 720 px: de knop bovenaan de strook, uitklappen over de pagina heen zonder dat die verschuift, instellingen.md ongewijzigd, inklappen na een tabblad, een klik ernaast en Esc, en dat de stand vervalt op een breed venster. Ze falen op v365. Drie bestaande tests zijn aangepast: op een telefoon staat er nu wel een knop.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v365</span> Instructievideo's in de melding op een klein scherm <span class="datum">30 nov 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>De melding op een telefoon of een klein scherm heeft een tweede knop: <b>Bekijk de instructievideo's</b>. Hij opent <i>Ondersteuning</i> bij <i>Videoinstructie</i>, waar je in zeven korte video's ziet hoe de pagina werkt, zonder zelf iets in te voeren.</li>
       <li>Sluit je <i>Ondersteuning</i>, dan staat de melding er nog, met <i>Toch doorgaan</i>.</li>
@@ -4597,8 +4618,8 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <p>Wil je eerst zien hoe het werkt, zonder zelf iets in te voeren? Bekijk dan de instructievideo's.</p>
     </div>
     <div class="klein-knoppen">
-      <button type="button" class="btn" id="klein-video">Bekijk de instructievideo's</button>
-      <button type="button" class="btn primary" id="klein-door">Toch doorgaan</button>
+      <button type="button" class="btn primary" id="klein-video">Bekijk de instructievideo's</button>
+      <button type="button" class="btn" id="klein-door">Toch doorgaan</button>
     </div>
   </div>
 </div>
@@ -4732,7 +4753,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>Voeg taken toe in het tabblad <b>Document</b>: klik in de tekst en typ, of gebruik <b>+ Nieuwe taak</b>. Sla daarna op met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i> in de balk. Zet je in Instellingen het tabblad <b>Bewerken</b> aan, dan kan het ook daar, in de platte markdown.</li>
       <li>De pagina onthoudt niets in de browser. Open je haar later opnieuw, kies dan weer dezelfde map.</li>
     </ol>
-    <p><b>Op een telefoon of een klein scherm.</b> Open je de pagina in een venster tot 720 px breed, dan zie je eerst een schermvullende melding: de pagina werkt het best op een groot scherm. Op een telefoon kun je in het menu van je browser een vinkje bij <i>Desktopsite</i> zetten (in Brave en Chrome onder ⋮); je ziet dan de volledige indeling, verkleind, en de melding blijft weg. Met <b>Toch doorgaan</b> of <kbd>Esc</kbd> ga je verder in de indeling voor een smal scherm. Met <b>Bekijk de instructievideo's</b> open je dit venster bij <i>Videoinstructie</i>, om te zien hoe de pagina werkt zonder zelf iets in te voeren; na <i>Sluiten</i> staat de melding er nog. De melding komt bij elke keer openen terug, omdat de pagina niets in de browser bewaart.</p>
+    <p><b>Op een telefoon of een klein scherm.</b> Open je de pagina in een venster tot 720 px breed, dan zie je eerst een schermvullende melding: de pagina werkt het best op een groot scherm. Op een telefoon kun je in het menu van je browser een vinkje bij <i>Desktopsite</i> zetten (in Brave en Chrome onder ⋮); je ziet dan de volledige indeling, verkleind, en de melding blijft weg. Met <b>Bekijk de instructievideo's</b> (de knop die klaarstaat) open je dit venster bij <i>Videoinstructie</i>, om te zien hoe de pagina werkt zonder zelf iets in te voeren; na <i>Sluiten</i> staat de melding er nog. Met <b>Toch doorgaan</b> of <kbd>Esc</kbd> ga je verder in de indeling voor een smal scherm. De melding komt bij elke keer openen terug, omdat de pagina niets in de browser bewaart.</p>
     <p class="note">Wil je eerst rondkijken? Kies <b>Voorbeeld bekijken</b>. Het voorbeeld laat alles zien: werkdruktaken, codes met notities en versies (bijvoorbeeld 482828), labels zonder notities (513240), en licenties die verlopen zijn, binnenkort verlopen of later verlopen. De voorbeeldnotities staan alleen in het geheugen. Met <i>Voorbeeld downloaden</i> krijg je hetzelfde voorbeeld als bestand <code>werkdruk.md</code>, om als begin van je eigen lijst in je map te zetten.</p>
   </section>
 
@@ -4750,10 +4771,10 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
       <li><b>Stijl</b> en <b>◐</b>: de stijl van de pagina, en licht of donker. De hulp opende je tot v359 met <b>?</b> op deze plek; die staat nu als <b>Ondersteuning</b> in de zijbalk.</li>
       <li>De balk heeft een vaste indeling: bovenaan één regel met links de titel (die altijd volledig in beeld staat; is het venster te smal, dan gaan de knoppen rechts naar een volgende regel), en rechts het zoekveld (in de tabbladen waar je kunt zoeken), Bron ▾, Alleen urgent, Stijl, het vergrootglas, ◐, Instellingen en Uitloggen. De tabbladen staan in de zijbalk links (zie hieronder). De labels <i>Niet opgeslagen</i>, <i>Opgeslagen</i> en <i>n secties gewijzigd</i> verschijnen links van het zoekveld en de knoppen, op een vaste plek. Bron ▾ en Alleen urgent staan er ook al voordat je iets hebt geladen, zodat niets verschuift. Is het venster te smal voor alles op één regel, dan gaan de knoppen naar een volgende regel. De knoppen blijven op hun plek als je een map of het voorbeeld laadt; past de informatie over de bron niet, dan wordt die afgekort met ….</li>
-      <li>Op een smal scherm (telefoon) staan de knoppen achter <b>☰</b>, staat de titel op een eigen regel en is de zijbalk altijd een smalle strook met icoontjes.</li>
+      <li>Op een smal scherm (telefoon) staan de knoppen achter <b>☰</b>, staat de titel op een eigen regel en is de zijbalk een smalle strook met icoontjes, die je met <b>»</b> bovenaan uitklapt (zie hieronder).</li>
     </ul>
     <h4>De tabbladen</h4>
-    <p>De tabbladen staan in de <b>zijbalk</b> links, gegroepeerd per werkgebied: <i>Overzicht</i> (Document, Mindmap, Tekstcontrole, en Totaaloverzicht en Bewerken als je die in Instellingen aanzet), <i>Werkdruk</i> (Jaar, Maand, Week, Dag, Taken), <i>Projecten</i> (Dossier, Licenties, Overgang), <i>Logboek</i> (Daginvoer, Historie) en <i>Over</i> (bovenaan de knop <i>Ondersteuning</i>, dan Release notes, met de nieuwste versie erachter, zoals <i>Release notes v189</i>, en daaronder de knop <i>Nieuwe versie?</i>). Elk tabblad heeft een icoontje. Zolang er nog geen bestand, map of het voorbeeld is geladen, zijn alleen Document (met het beginscherm) en Release notes te kiezen; de andere tabbladen staan er wel, maar zijn grijs. Daarna opent de pagina je starttabblad: Document, tenzij je bij Instellingen → Starttabblad een ander kiest. Tabbladen die je niet gebruikt, verberg je in Instellingen onder <i>Menu</i>, met een schakelaar per tabblad van Werkdruk, Projecten en Logboek; een groep zonder tabbladen verdwijnt dan met zijn naam. Totaaloverzicht en Bewerken staan standaard uit en hebben in Instellingen elk een eigen schakelaar (<i>Tabblad Totaaloverzicht</i>, <i>Tabblad Bewerken</i>). Een verborgen tabblad opent niet met zijn sneltoets, en is het je starttabblad, dan opent Document. Met <b>Inklappen</b> bovenaan maak je de zijbalk smal: dan zie je alleen de icoontjes, en wijs je een icoontje aan voor de naam; met <b>»</b> klap je hem weer uit. Die keuze wordt bewaard in instellingen.md. In de zijbalk kies je met <kbd>↑</kbd> en <kbd>↓</kbd> het vorige of volgende tabblad; <kbd>←</kbd> en <kbd>→</kbd> bladeren in Maand, Week en Dag, ook als je net op het tabblad hebt geklikt. Bij Jaar tot en met Taken staan boven de samenvatting de jaarkeuze (‹ 2026 ›) en de knop <i>Verlof plannen</i>; de samenvatting zelf staat alleen bij die tabbladen.</p>
+    <p>De tabbladen staan in de <b>zijbalk</b> links, gegroepeerd per werkgebied: <i>Overzicht</i> (Document, Mindmap, Tekstcontrole, en Totaaloverzicht en Bewerken als je die in Instellingen aanzet), <i>Werkdruk</i> (Jaar, Maand, Week, Dag, Taken), <i>Projecten</i> (Dossier, Licenties, Overgang), <i>Logboek</i> (Daginvoer, Historie) en <i>Over</i> (bovenaan de knop <i>Ondersteuning</i>, dan Release notes, met de nieuwste versie erachter, zoals <i>Release notes v189</i>, en daaronder de knop <i>Nieuwe versie?</i>). Elk tabblad heeft een icoontje. Zolang er nog geen bestand, map of het voorbeeld is geladen, zijn alleen Document (met het beginscherm) en Release notes te kiezen; de andere tabbladen staan er wel, maar zijn grijs. Daarna opent de pagina je starttabblad: Document, tenzij je bij Instellingen → Starttabblad een ander kiest. Tabbladen die je niet gebruikt, verberg je in Instellingen onder <i>Menu</i>, met een schakelaar per tabblad van Werkdruk, Projecten en Logboek; een groep zonder tabbladen verdwijnt dan met zijn naam. Totaaloverzicht en Bewerken staan standaard uit en hebben in Instellingen elk een eigen schakelaar (<i>Tabblad Totaaloverzicht</i>, <i>Tabblad Bewerken</i>). Een verborgen tabblad opent niet met zijn sneltoets, en is het je starttabblad, dan opent Document. Met <b>Inklappen</b> bovenaan maak je de zijbalk smal: dan zie je alleen de icoontjes, en wijs je een icoontje aan voor de naam; met <b>»</b> klap je hem weer uit. Die keuze wordt bewaard in instellingen.md. Op een smal scherm (tot 720 px breed, zoals een telefoon) is de zijbalk altijd eerst de smalle strook; met <b>»</b> bovenaan klap je hem uit, over de pagina heen, met de namen van de tabbladen erbij. Hij klapt weer in zodra je een tabblad kiest, ernaast klikt, op <kbd>Esc</kbd> drukt of op <i>Inklappen</i> klikt. Die stand wordt niet bewaard en verandert je keuze voor een breed scherm niet. In de zijbalk kies je met <kbd>↑</kbd> en <kbd>↓</kbd> het vorige of volgende tabblad; <kbd>←</kbd> en <kbd>→</kbd> bladeren in Maand, Week en Dag, ook als je net op het tabblad hebt geklikt. Bij Jaar tot en met Taken staan boven de samenvatting de jaarkeuze (‹ 2026 ›) en de knop <i>Verlof plannen</i>; de samenvatting zelf staat alleen bij die tabbladen.</p>
     <p>Bovenaan de groep <i>Over</i> staat de knop <b>Ondersteuning</b> (het vraagteken in een rondje; ingeklapt en op een telefoon alleen het pictogram). Hij opent dit venster, met bovenaan de instructievideo's en daaronder de uitleg van alle onderdelen; de toets <kbd>?</kbd> doet hetzelfde.</p>
     <p>Onder Release notes staat de knop <b>Nieuwe versie?</b> (de ronde pijl; ingeklapt en op een telefoon alleen het pictogram, wijs het aan voor de naam). Klik je erop, dan vraagt de pagina één keer bij GitHub op wat de nieuwste versie van Werkdruk in beeld is; zie <i>Je gegevens</i>. Tijdens het controleren staat er <i>Controleren…</i> en kun je niet nog eens klikken. Is er een nieuwere versie, dan verschijnt rechtsonder een ballonnetje, boven de andere, bijvoorbeeld <i>Nieuwe versie: v352 staat op GitHub; je gebruikt v350.</i>, met <b>Naar GitHub</b> (opent de pagina op GitHub in een nieuw tabblad) en <b>Sluiten</b>. Download het bestand daar en zet het zelf in de plaats van je huidige: de pagina werkt zichzelf niet bij. Heb je de nieuwste (of staat jouw versie nog niet op GitHub), dan zie je kort <i>Je gebruikt de nieuwste versie (v350).</i> Lukt het niet, dan zegt een melding waarom: geen verbinding of op deze werkplek geblokkeerd, te vaak gevraagd (GitHub geeft zonder aanmelden hooguit 60 antwoorden per uur per netwerk; probeer het over een uur opnieuw), een antwoord dat niet te lezen is, of geen antwoord binnen 8 seconden. Er is dan niets aan de hand: de pagina werkt gewoon verder.</p>
     <p>Onderaan de zijbalk staat onder <b>Bron</b> waar je gegevens vandaan komen: de naam van het bestand (of <i>voorbeeld</i>), wanneer het voor het laatst is opgeslagen (of <i>Wordt niet opgeslagen</i>), en of wijzigingen van buitenaf vanzelf verschijnen (<i>Ververst automatisch</i>, met een gekleurde stip) of niet (<i>Niet automatisch ververst</i>, grijze stip). Het kaartje verschijnt zodra er iets is geladen. In de ingeklapte zijbalk en op een telefoon zie je alleen het pictogram met de stip; wijs het aan voor de volledige tekst. Heb je dezelfde map ook in een ander tabblad van dezelfde browser open, dan staat er <i>Ook open in een ander tabblad</i> en krijg je in beide tabbladen een melding. Werk dan bij voorkeur in één tabblad. De regel verdwijnt zodra je het andere tabblad sluit of daar een andere map kiest. De pagina ziet dit alleen binnen dezelfde browser: niet in een andere browser, een privévenster of op een andere computer. Twee mappen met dezelfde naam kan ze in een enkel geval voor dezelfde map aanzien.</p>
@@ -11039,7 +11060,7 @@ WIB.kern.document = (function () {
     const breder = function () { if (!smal.matches) door(); };
     function door() { if (el.hidden) return; el.hidden = true; WIB.venster.sluit(el); smal.removeEventListener('change', breder); }
     el.hidden = false;
-    WIB.venster.open(el, { sluit: door, focus: '#klein-door' });
+    WIB.venster.open(el, { sluit: door, focus: '#klein-video' });   // v367: de instructievideo's zijn de standaardknop
     document.getElementById('klein-door').addEventListener('click', door);
     // v365: de instructievideo's: Ondersteuning opent bij Videoinstructie, bovenop de melding; na Sluiten staat de melding er nog
     document.getElementById('klein-video').addEventListener('click', function () { if (window.WIB.werkdruk) WIB.werkdruk.openHulp('h-video'); });
@@ -17634,6 +17655,22 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     clearTimeout(toastTimer); el.classList.remove('show'); toastNiveau = 0;
   }
 
+  /* v366: op een smal scherm (tot 720 px) klapt de knop bovenaan de zijbalk hem uit over de pagina heen en weer in. Die stand
+     is tijdelijk (html[data-zijbalk-smal="open"]) en staat los van de instelling Zijbalk voor een breed scherm: ze wordt
+     niet bewaard, en na het kiezen van een tabblad, een klik ernaast of Esc klapt de zijbalk weer in. */
+  const smalScherm = window.matchMedia('(max-width: 720px)');
+  function zijbalkSmalOpen() { return document.documentElement.getAttribute('data-zijbalk-smal') === 'open'; }
+  // de knop zegt wat hij doet: op een smal scherm volgt hij de tijdelijke stand, op een breed scherm de instelling
+  function zijbalkWisselBij() {
+    const wissel = document.getElementById('zijbalkwissel'), uit = smalScherm.matches ? zijbalkSmalOpen() : S.settings.zijbalk !== 'ingeklapt';
+    wissel.setAttribute('aria-expanded', uit ? 'true' : 'false');
+    wissel.title = uit ? 'Zijbalk inklappen' : 'Zijbalk uitklappen';
+    const label = wissel.querySelector('.tab-label'); if (label) label.textContent = uit ? 'Inklappen' : 'Uitklappen';
+  }
+  function zetZijbalkSmal(open) {
+    if (open) document.documentElement.setAttribute('data-zijbalk-smal', 'open'); else document.documentElement.removeAttribute('data-zijbalk-smal');
+    zijbalkWisselBij();
+  }
   function applyTheme() {
     const t = S.settings.theme;
     if (t === 'licht') document.documentElement.setAttribute('data-theme', 'light');
@@ -17647,11 +17684,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     const ingeklapt = S.settings.zijbalk === 'ingeklapt', wissel = document.getElementById('zijbalkwissel');
     document.documentElement.setAttribute('data-zijbalk', ingeklapt ? 'ingeklapt' : 'uitgeklapt');
     document.documentElement.setAttribute('data-tijd', S.settings.tijdTonen);   // v276: de weergave van herkende tijd in taken
-    if (wissel) {
-      wissel.setAttribute('aria-expanded', ingeklapt ? 'false' : 'true');
-      wissel.title = ingeklapt ? 'Zijbalk uitklappen' : 'Zijbalk inklappen';
-      const label = wissel.querySelector('.tab-label'); if (label) label.textContent = ingeklapt ? 'Uitklappen' : 'Inklappen';
-    }
+    if (wissel) zijbalkWisselBij();
     if (window.WIB.document) WIB.document.toonHistExtern();
     if (window.WIB.notities && WIB.notities.weergaveBij) WIB.notities.weergaveBij();   // v191: notities WYSIWYG of markdown
     // v190/v197/v262: tabbladen die in Instellingen uit staan (Bewerken, Totaaloverzicht en de keuzes bij Menu); staat er een open
@@ -20609,7 +20642,15 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       sel.style.width = Math.ceil(ctx.measureText(tekst).width + rand) + 'px';
     });
   }
-  $('#zijbalkwissel').addEventListener('click', () => zetInstelling('zijbalk', S.settings.zijbalk === 'ingeklapt' ? 'uitgeklapt' : 'ingeklapt'));
+  $('#zijbalkwissel').addEventListener('click', () => {
+    if (smalScherm.matches) zetZijbalkSmal(!zijbalkSmalOpen());   // v366: tijdelijk, zonder de instelling te wijzigen
+    else zetInstelling('zijbalk', S.settings.zijbalk === 'ingeklapt' ? 'uitgeklapt' : 'ingeklapt');
+  });
+  // v366: de uitgeklapte zijbalk op een smal scherm klapt in na een keuze erin, een klik ernaast (die klik doet verder niets) of Esc
+  $('#tabs').addEventListener('click', (e) => { if (zijbalkSmalOpen() && e.target.closest('button') && !e.target.closest('#zijbalkwissel')) zetZijbalkSmal(false); });
+  document.addEventListener('click', (e) => { if (zijbalkSmalOpen() && !e.target.closest('#tabs')) { e.preventDefault(); e.stopPropagation(); zetZijbalkSmal(false); } }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zijbalkSmalOpen()) { e.preventDefault(); e.stopPropagation(); zetZijbalkSmal(false); document.getElementById('zijbalkwissel').focus(); } }, true);
+  smalScherm.addEventListener('change', () => { if (!smalScherm.matches && zijbalkSmalOpen()) zetZijbalkSmal(false); else zijbalkWisselBij(); });
 
   window.WIB.werkdruk = {
     ontvangTekst, conceptGewijzigd, zetWeergave: zetView, editorBijgewerkt, openHulp: (onderdeel) => openHelp(onderdeel), melding: toast, meldingWeg: toastWeg, zetMap,
