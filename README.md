@@ -31,3 +31,27 @@ De video's zijn opgenomen bij versie v356, met verzonnen gegevens; video 2 is op
 ## Licentie
 
 Zie [LICENSE](LICENSE).
+
+## Screenshots
+
+Gemaakt met het voorbeeld (verzonnen gegevens).
+
+**Mindmap.** Je document als boom; bij elke tak staat hoeveel er nog onder zit.
+
+![Mindmap](screenshots/mindmap.png)
+
+**Mindmap, uitgeklapt.** Alle takken open, met de taken per onderwerp.
+
+![Mindmap, uitgeklapt](screenshots/mindmap_uitgeklapt.png)
+
+**Document.** Je werk onder koppen, met de werkbalk om taken toe te voegen.
+
+![Document](screenshots/document.png)
+
+**Licenties.** Alle licenties per project, de eerst verlopende bovenaan.
+
+![Licenties](screenshots/licenties.png)
+
+**Werkdruk, Jaar.** Per dag en per week hoe vol je jaar is.
+
+![Werkdruk, Jaar](screenshots/werkdruk%20-%20jaar.png)
