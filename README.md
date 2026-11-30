@@ -26,7 +26,7 @@ Zeven korte video's in de map [`instructievideo`](instructievideo), samen ruim t
 | 6 | [Van jou, en terug te vinden](instructievideo/6-van-jou.mp4) | Zoeken, daginvoer en historie, je bestanden, een nieuwe versie en wat je daarna naloopt, stijl en sneltoetsen | 4:06 |
 | 7 | [Samengevat](instructievideo/7-samengevat.mp4) | De kern nog eens, en de drie stappen om te beginnen | 0:28 |
 
-De video's zijn opgenomen bij versie v356, met verzonnen gegevens; in video 2 en 7 staat nog de oude bestandsnaam `werkdruk-in-beeld.html` in beeld. De stem is gemaakt met ElevenLabs. In video 6 heeft het onderdeel over een nieuwe versie nog geen stem; de tekst staat wel in de ondertitels, en de spraak volgt later.
+De video's zijn opgenomen bij versie v356, met verzonnen gegevens; video 2 en 7 zijn opnieuw opgenomen bij v359, met de bestandsnaam `index.html`. De stem is gemaakt met ElevenLabs. In video 6 heeft het onderdeel over een nieuwe versie nog geen stem; de tekst staat wel in de ondertitels, en de spraak volgt later.
 
 ## Licentie
 
