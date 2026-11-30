@@ -494,6 +494,10 @@ tr.jump:hover td { background: var(--accent-soft); }
 /* Instellingen: links het sprongmenu, ernaast de groepen in één leeskolom (v353) */
 .setgrid { display: grid; grid-template-columns: 210px minmax(0, 760px); gap: 0 36px; align-items: start; }
 .setcol { min-width: 0; }
+/* v357: de inhoud van Instellingen is het ankerpunt voor wat erin absoluut staat (de verborgen schermlezertekst van Meer uitleg,
+   .sr-only). Zonder dit viel die tekst buiten het schuifvlak: de laag achter het venster werd duizenden pixels hoog en een klik
+   in het sprongmenu schoof de kop van het venster uit beeld. */
+.setmodal .modal-body { position: relative; }
 .setnav { position: sticky; top: 0; display: flex; flex-direction: column; gap: 2px; padding: 4px 0; }
 .setnav button { font: inherit; font-size: var(--fs-l); text-align: left; color: var(--ink); background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
 .setnav button:hover { background: var(--surface-2); border-color: var(--line); }
@@ -2570,6 +2574,11 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v357</span> De kop van Instellingen blijft staan als je naar een groep springt <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Klikte je in Instellingen op een groep in de lijst links (of, op een smal scherm, op een knop bovenaan), dan schoof de kop van het venster uit beeld: de titel, het zoekveld en het kruisje verdwenen naar boven, tot je het venster sloot en opnieuw opende. De kop blijft nu staan en alleen de instellingen schuiven. De fout zat erin sinds de groepen van v353 en werd zichtbaar door <i>Meer uitleg</i> (v354); ze is gevonden bij het opnieuw opnemen van de instructievideo's.</li>
+      <li>Tests: één nieuwe in de browser, op 1400 en op 420 breed: na een klik op elke groep staan de kop en het zoekveld nog op hun plek en is de laag achter het venster niet meegeschoven; hij faalt op v356. De test van v353 keek alleen of de lijst met groepen bleef staan. Hulp niet geraakt.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v356</span> De balk bovenaan Instellingen uitgelijnd <span class="datum">29 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>De grijze balk bovenaan Instellingen (waar je instellingen worden bewaard, met zo nodig <i>instellingen.md downloaden</i>) was zo breed als zijn tekst en hield daardoor op een willekeurige plek op, soms ook voorbij de instellingen eronder. Hij loopt nu van de linker- tot de rechterrand van de inhoud (de lijst met groepen en de instellingen ernaast), met de tekst links en de knop rechts, in het midden. Op een smal scherm staat de knop onder de tekst.</li>
       <li>Tests: één nieuwe in de browser, op 1400 en 420 breed, in een map, bij een map die alleen gelezen kan worden en zonder map; op 1400 faalt hij op v355.</li>
