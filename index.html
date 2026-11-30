@@ -162,7 +162,8 @@ p { margin: 0; }
 @media (max-width: 720px) { .grid3 { grid-template-columns: 1fr; } .panel { padding: 14px; } }
 @media (max-width: 640px) { .wrap { padding: 16px 20px 56px; } }
 
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px; background: var(--surface-2); }
+/* v363 (F-smal1): een rij keuzeknoppen breekt af als ze niet op het scherm past (Taken op een telefoon), in plaats van de pagina breder te maken */
+.seg { display: inline-flex; flex-wrap: wrap; max-width: 100%; border: 1px solid var(--line); border-radius: var(--radius-pill); padding: 2px; background: var(--surface-2); }
 .seg button { border: 0; background: transparent; padding: 4px 12px; border-radius: var(--radius-pill); font-size: var(--fs-m); font-weight: 700; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
 
@@ -766,7 +767,7 @@ tr.jump:hover td { background: var(--accent-soft); }
   }
   .inhoud summary {
     cursor: pointer; padding: 12px 18px; font-weight: 600;
-    list-style: none; display: flex; align-items: center; gap: 10px;
+    list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
   }
   .inhoud summary::-webkit-details-marker { display: none; }
   .inhoud summary::before {
@@ -815,7 +816,7 @@ tr.jump:hover td { background: var(--accent-soft); }
   .sectie.ingeklapt > .kop-inklap { color: var(--grijs); }
   .sectie.ingeklapt > .sectie-inhoud { display: none; }
   .sectie > .kop-inklap:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .inhoud-knoppen { margin-left: auto; display: flex; gap: 6px; }
+  .inhoud-knoppen { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }   /* v363: breekt af op een telefoon */
   .inhoud-knoppen button {
     font: inherit; font-size: var(--fs-m); font-weight: 500; color: var(--accent);
     background: var(--accent-zacht); border: 1px solid transparent; border-radius: 6px;
@@ -932,8 +933,8 @@ tr.jump:hover td { background: var(--accent-soft); }
 .totaal-kop .totaal-knoppen { display: flex; gap: 8px; margin: 10px 0 18px; }
 /* Tekstcontrole (v252): bevindingen per bestand */
 .tc-balk { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 12px 0 20px; }
-.tc-veld { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-m); color: var(--muted); }
-.tc-veld select { max-width: 260px; }
+.tc-veld { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-m); color: var(--muted); max-width: 100%; }
+.tc-veld select { max-width: 260px; min-width: 0; flex: 0 1 auto; }   /* v363: de keuzelijst krimpt mee op een smal scherm */
 .tc-ernst { flex-wrap: wrap; }
 .tc-ernst b { font-weight: 400; opacity: .8; margin-left: 2px; }
 .tc-bestand { margin: 0 0 26px; max-width: 980px; }
@@ -1047,7 +1048,7 @@ tr.jump:hover td { background: var(--accent-soft); }
   .release h2 { font-size: var(--fs-kop-3); margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
   .release h2 .datum { font-size: var(--fs-m); font-weight: 400; color: var(--grijs); }
   .release ul { margin: 6px 0 0; padding-left: 1.3em; }
-  .release li { margin: 3px 0; }
+  .release li { margin: 3px 0; overflow-wrap: anywhere; }   /* v363: een lange code of een adres breekt af op een telefoon */
   .soort {
     display: inline-block; font-size: var(--fs-xs); font-weight: 600; line-height: 1.6; vertical-align: 1px;
     padding: 0 7px; border-radius: 9px; margin-right: 8px; text-transform: lowercase;
@@ -1313,16 +1314,18 @@ body {
 
 /* beginscherm */
 .leeg { margin: 6vh auto 0; padding: 0 24px 60px; }
+/* v363: op een telefoon past het beginscherm: minder opvulling opzij, een kleinere kop (tot 437 px breed; daarboven de
+   grootte van voorheen) en een afbreekpunt in het lange woord van de kop (werkdruk-bestanden). */
 .neerzetvlak {
   border: 2px dashed var(--lijn);
-  padding: 56px 32px;
+  padding: 56px clamp(14px, 6vw, 32px);
   text-align: center;
   transition: border-color .15s, background .15s;
   border-color: var(--line-strong);
   background: var(--surface);
   border-radius: var(--radius-l);
 }
-.neerzetvlak h1 { font-size: clamp(28px, 4vw, 38px); line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; }
+.neerzetvlak h1 { font-size: clamp(22px, 6.4vw, clamp(28px, 4vw, 38px)); overflow-wrap: anywhere; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; }
 .neerzet-knoppen .btn { font-size: var(--fs-l); padding: 9px 18px; }
 .neerzet-knoppen .filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
@@ -1812,7 +1815,7 @@ body {
 .ov-telling li { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
 .ov-telling b { color: var(--ink); }
 .ov-koppen, .ov-rij { display: grid; grid-template-columns: minmax(0, 1fr) clamp(32px, 14%, 160px) minmax(0, 1fr); align-items: center; max-width: 1100px; }
-.ov-koppen { font-size: var(--fs-s); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.ov-koppen { font-size: var(--fs-s); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); overflow-wrap: anywhere; }
 .ov-uitleg { color: var(--muted); font-size: var(--fs-m); margin: 0 0 8px; }
 .ov-rij { margin: 0 0 8px; }
 .ov-kolom { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
@@ -1889,11 +1892,12 @@ body {
   .lic-tabel thead { display: block; }
   .lic-tabel thead tr { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 6px 6px; border-bottom: 1px solid var(--line-strong); }
   .lic-tabel thead th:nth-child(n) { width: auto; padding: 0; border-bottom: 0; }
-  .lic-tabel tbody tr { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 4px 10px; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+  /* v363: een rij die afbreekt (tot v362 een raster van twee kolommen): past de datum niet meer naast de status, dan komt ze eronder */
+  .lic-tabel tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 9px 6px; border-bottom: 1px solid var(--line); }
   .lic-tabel tbody tr:hover { background: var(--accent-soft); }
   .lic-tabel td { padding: 0; border-bottom: 0; min-width: 0; overflow-wrap: anywhere; }
   .lic-tabel tbody tr:hover td { background: none; }
-  .lic-tabel td:nth-child(n+3) { grid-column: 1 / -1; }
+  .lic-tabel td:nth-child(n+3) { flex: 0 0 100%; }
 }
 /* v349: de ballonnetjes rechtsonder boven elkaar (Na een update boven dat van de licenties), zonder overlap; tot v348 stond
    #lic-melding hier zelf vast */
@@ -1933,7 +1937,7 @@ body {
   .bw-vlak { flex-direction: column; min-height: 0; }
   .bw-editor { min-height: 45vh; }
   .bw-paneel { min-height: 45vh; border-top: 1px solid var(--line); }
-  .hist-werkbalk, .seg.hist-filter { flex-wrap: wrap; }
+  .hist-werkbalk { flex-wrap: wrap; }
 }
 @media (max-width: 800px) {
   #notitievenster .hulp-vlak { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
@@ -2447,7 +2451,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 <main id="hoofd">
   <section class="leeg" id="leeg">
     <div class="neerzetvlak" id="neerzetvlak">
-      <h1>Kies de map met je werkdrukbestanden</h1>
+      <h1>Kies de map met je werkdruk&shy;bestanden</h1>
       <p>Of sleep de map (of een los bestand) hierheen. Alles wordt hier in de browser gelezen en verlaat je computer niet.</p>
       <div class="neerzet-knoppen">
         <button type="button" class="btn primary" id="mapkiezer">Map kiezen</button>
@@ -2583,6 +2587,14 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v363</span> Op een telefoon past elk scherm in de breedte <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Op een telefoon paste het beginscherm niet: het woord <i>werkdrukbestanden</i> in de kop stak buiten het vlak en de pagina schoof opzij. De kop is op een smal scherm nu kleiner (22 tot 28 px; vanaf 437 px breed zoals voorheen), het vlak heeft minder opvulling opzij, en het lange woord breekt zo nodig af als <i>werkdruk-bestanden</i>.</li>
+      <li><span class="soort herstel">herstel</span>Ook op andere schermen schoof de pagina op een telefoon opzij; dat is hersteld. <b>Taken</b>: de rij <i>Alle / Meegeteld / Onvolledig / Uitgezet</i> breekt af (de bekende fout F-smal1). <b>Document</b>: <i>Alles inklappen</i> en <i>Alles uitklappen</i> naast <i>Index</i> komen onder elkaar. <b>Release notes</b>: een lange code of een adres breekt af.</li>
+      <li><span class="soort herstel">herstel</span>Op een heel smal scherm (320 px): de keuzelijst <i>Bestand</i> in Tekstcontrole krimpt mee, in Licenties komt de datum onder de status als ze er niet naast past, en de koppen in Overgang breken af.</li>
+      <li>Op een breed scherm is er niets veranderd. De lege regel in de balk boven de pictogrammen is er bewust: daar verschijnt <i>Niet opgeslagen</i>, zodat de knoppen niet verspringen.</li>
+      <li>Tests: één nieuwe in de browser, op 360 en 320 px breed: het beginscherm (ook met een breder lettertype, zoals op Android), Release notes, Ondersteuning, elk tabblad met het voorbeeld en Instellingen zijn niet breder dan het venster; hij faalt op v362. Een tweede bewaakt dat het beginscherm op 1400 px gelijk is gebleven. De test van F-smal1 is geen bekende fout meer. Hulp niet geraakt.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v362</span> In Ondersteuning kun je door het linkermenu schuiven <span class="datum">30 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>De inhoudsopgave links in het venster <i>Ondersteuning</i> schuift nu zelf, met een eigen schuifbalk. De lijst is langer dan het venster hoog is; het onderste deel viel buiten beeld en was alleen te bereiken door de tekst rechts helemaal naar beneden te schuiven.</li>
       <li><span class="soort herstel">herstel</span>De inhoudsopgave blijft nu tot onderaan de tekst in beeld. Tot v361 schoof ze voorbij het twintigste onderdeel mee uit beeld.</li>
