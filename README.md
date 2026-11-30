@@ -4,6 +4,8 @@ Werkdruk in beeld laat zien of je werk in je tijd past. Je schrijft je werk éé
 
 Het is één bestand: `index.html`. Het werkt volledig op je eigen computer. Er valt niets te installeren, de pagina maakt uit zichzelf geen verbinding met internet en bewaart niets in de browser. Alleen als je daar zelf om vraagt, kijkt ze bij GitHub of er een nieuwe versie is. Je gegevens staan als gewone tekstbestanden (Markdown) in een map die je zelf kiest.
 
+**Demo:** <a href="https://petervanrijt.github.io/werkdrukinbeeld/" target="_blank" rel="noopener noreferrer">petervanrijt.github.io/werkdrukinbeeld</a>. Hier probeer je de pagina direct in je browser, zonder iets te downloaden. Kies **Voorbeeld bekijken** om rond te kijken met verzonnen gegevens; er wordt niets opgeslagen of verstuurd.
+
 ## Beginnen
 
 1. Download `index.html` en open het in je browser. Je mag het bestand een eigen naam geven, bijvoorbeeld `werkdruk-in-beeld.html` (zo heette het tot v358). Gebruik bij voorkeur Edge of Chrome: die kunnen direct in je map lezen en schrijven. In Firefox en Safari gaat opslaan via een download.
