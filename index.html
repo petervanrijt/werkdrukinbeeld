@@ -1899,6 +1899,14 @@ body {
   .lic-tabel tbody tr:hover td { background: none; }
   .lic-tabel td:nth-child(n+3) { flex: 0 0 100%; }
 }
+/* v364: de melding bij het openen op een telefoon of een smal venster: schermvullend, de tekst in het midden */
+.kleinscherm { position: fixed; inset: 0; z-index: 200; background: var(--bg); color: var(--ink); display: flex; overflow-y: auto;
+  padding: max(24px, env(safe-area-inset-top, 0px)) 22px max(24px, env(safe-area-inset-bottom, 0px)); }
+.klein-inhoud { max-width: 440px; margin: auto; text-align: center; }
+.klein-inhoud svg { width: 56px; height: 56px; color: var(--accent); margin-bottom: 12px; }
+.klein-inhoud h2 { font-size: var(--fs-kop-2); line-height: 1.2; margin: 0 0 14px; font-family: var(--font-display); }
+.klein-inhoud p { margin: 0 0 12px; font-size: var(--fs-body); line-height: 1.5; color: var(--muted); }
+.klein-inhoud .btn { margin-top: 10px; padding: 10px 22px; }
 /* v349: de ballonnetjes rechtsonder boven elkaar (Na een update boven dat van de licenties), zonder overlap; tot v348 stond
    #lic-melding hier zelf vast */
 /* v358: de ballonnetjes zijn altijd even groot. De hoek heeft een vaste breedte (380 px, op een smal scherm de breedte van het
@@ -2587,6 +2595,14 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v364</span> Melding bij het openen op een telefoon of een klein scherm <span class="datum">30 nov 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Open je de pagina op een telefoon of in een smal venster (tot 720 px breed), dan staat er eerst een schermvullende melding: <i>Werkdruk in beeld werkt het best op een groot scherm</i>. Ze raadt een computer aan, of een vinkje bij <i>Desktopsite</i> in het menu van je browser (in Brave en Chrome onder ⋮). Met <b>Toch doorgaan</b> of <kbd>Esc</kbd> ga je verder.</li>
+      <li>Zet je <i>Desktopsite</i> aan of kantel je het toestel zodat het venster breder wordt dan 720 px, dan verdwijnt de melding vanzelf. Ze verschijnt alleen bij het openen: maak je een breed venster later smal, dan komt ze niet.</li>
+      <li>De pagina onthoudt je keuze niet, omdat ze niets in de browser bewaart: bij een volgende keer openen op een klein scherm staat de melding er weer.</li>
+      <li>Hulp bijgewerkt: <i>Snel beginnen</i> (op een telefoon of een klein scherm).</li>
+      <li>Tests: vijf nieuwe in de browser: de melding op 320, 360 en 720 px (schermvullend, bovenop, de knop in beeld en met de focus), doorgaan en Esc, geen melding op 721 en 1400 px, vanzelf sluiten als het venster breder wordt, en opnieuw na herladen. Ze falen op v363. De testbrowser klikt de melding in de andere tests zelf weg.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v363</span> Op een telefoon past elk scherm in de breedte <span class="datum">30 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Op een telefoon paste het beginscherm niet: het woord <i>werkdrukbestanden</i> in de kop stak buiten het vlak en de pagina schoof opzij. De kop is op een smal scherm nu kleiner (22 tot 28 px; vanaf 437 px breed zoals voorheen), het vlak heeft minder opvulling opzij, en het lange woord breekt zo nodig af als <i>werkdruk-bestanden</i>.</li>
       <li><span class="soort herstel">herstel</span>Ook op andere schermen schoof de pagina op een telefoon opzij; dat is hersteld. <b>Taken</b>: de rij <i>Alle / Meegeteld / Onvolledig / Uitgezet</i> breekt af (de bekende fout F-smal1). <b>Document</b>: <i>Alles inklappen</i> en <i>Alles uitklappen</i> naast <i>Index</i> komen onder elkaar. <b>Release notes</b>: een lange code of een adres breekt af.</li>
@@ -4560,6 +4576,19 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 </div>
 <div id="tooltip" role="tooltip"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<!-- v364: melding bij het openen op een telefoon of een smal venster (tot 720 px breed): de pagina werkt beter op een groot
+     scherm. Schermvullend, met een knop om toch door te gaan. De pagina onthoudt de keuze niet (ze bewaart niets in de browser). -->
+<div class="kleinscherm" id="kleinscherm" role="dialog" aria-modal="true" aria-labelledby="klein-titel" aria-describedby="klein-tekst" hidden>
+  <div class="klein-inhoud">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8.5 20h7M12 16.5V20"/></svg>
+    <h2 id="klein-titel">Werkdruk in beeld werkt het best op een groot scherm</h2>
+    <div id="klein-tekst">
+      <p>Op een telefoon of een klein scherm verlies je snel het overzicht: de tabbladen, de tabellen en de kalender hebben ruimte nodig. Gebruik de pagina bij voorkeur op een computer.</p>
+      <p>Wil je toch op dit toestel werken, zet dan in het menu van je browser een vinkje bij <b>Desktopsite</b> (in Brave en Chrome onder <b>⋮</b>). Je ziet dan de volledige indeling, verkleind.</p>
+    </div>
+    <button type="button" class="btn primary" id="klein-door">Toch doorgaan</button>
+  </div>
+</div>
 <div id="modalRoot"></div>
 <div id="popRoot"></div>
 <div class="hulp za-overlay" id="zoekalles" hidden role="dialog" aria-modal="true" aria-labelledby="za-titel">
@@ -4690,6 +4719,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>Voeg taken toe in het tabblad <b>Document</b>: klik in de tekst en typ, of gebruik <b>+ Nieuwe taak</b>. Sla daarna op met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i> in de balk. Zet je in Instellingen het tabblad <b>Bewerken</b> aan, dan kan het ook daar, in de platte markdown.</li>
       <li>De pagina onthoudt niets in de browser. Open je haar later opnieuw, kies dan weer dezelfde map.</li>
     </ol>
+    <p><b>Op een telefoon of een klein scherm.</b> Open je de pagina in een venster tot 720 px breed, dan zie je eerst een schermvullende melding: de pagina werkt het best op een groot scherm. Op een telefoon kun je in het menu van je browser een vinkje bij <i>Desktopsite</i> zetten (in Brave en Chrome onder ⋮); je ziet dan de volledige indeling, verkleind, en de melding blijft weg. Met <b>Toch doorgaan</b> of <kbd>Esc</kbd> ga je verder in de indeling voor een smal scherm. De melding komt bij elke keer openen terug, omdat de pagina niets in de browser bewaart.</p>
     <p class="note">Wil je eerst rondkijken? Kies <b>Voorbeeld bekijken</b>. Het voorbeeld laat alles zien: werkdruktaken, codes met notities en versies (bijvoorbeeld 482828), labels zonder notities (513240), en licenties die verlopen zijn, binnenkort verlopen of later verlopen. De voorbeeldnotities staan alleen in het geheugen. Met <i>Voorbeeld downloaden</i> krijg je hetzelfde voorbeeld als bestand <code>werkdruk.md</code>, om als begin van je eigen lijst in je map te zetten.</p>
   </section>
 
@@ -10985,6 +11015,21 @@ WIB.kern.document = (function () {
   /* ---------- 7. Sneltoetsen ---------- */
   function openHulp() { if (window.WIB.werkdruk) WIB.werkdruk.openHulp(); }
   document.getElementById('hulpknop').addEventListener('click', openHulp);
+  /* v364: open je de pagina op een telefoon of in een smal venster (tot 720 px breed: de breedte waarop de pagina naar de
+     telefoonindeling gaat), dan staat er eerst een schermvullende melding dat ze beter werkt op een groot scherm of met
+     Desktopsite aan. Toch doorgaan (of Esc) sluit haar; wordt het venster breder (Desktopsite zonder herladen, of het
+     toestel gekanteld), dan sluit ze vanzelf. Alleen bij het openen: later smaller maken toont haar niet opnieuw. De pagina
+     bewaart niets in de browser, dus bij een volgende keer openen staat de melding er weer. */
+  (function () {
+    const el = document.getElementById('kleinscherm'), smal = window.matchMedia('(max-width: 720px)');
+    if (!smal.matches) return;
+    const breder = function () { if (!smal.matches) door(); };
+    function door() { if (el.hidden) return; el.hidden = true; WIB.venster.sluit(el); smal.removeEventListener('change', breder); }
+    el.hidden = false;
+    WIB.venster.open(el, { sluit: door, focus: '#klein-door' });
+    document.getElementById('klein-door').addEventListener('click', door);
+    smal.addEventListener('change', breder);
+  })();
 
   function volgendeKop(richting) {
     const koppen = Array.prototype.filter.call(doc.querySelectorAll('.kop-inklap'), function (k) { return k.offsetParent !== null; });
