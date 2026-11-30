@@ -2,7 +2,7 @@
 
 Werkdruk in beeld laat zien of je werk in je tijd past. Je schrijft je werk één keer op, de pagina rekent uit wanneer het druk wordt, en per project houd je notities, licenties en bijlagen bij elkaar.
 
-Het is één bestand: `werkdruk-in-beeld.html`. Het werkt volledig op je eigen computer. Er valt niets te installeren, de pagina maakt geen verbinding met internet en bewaart niets in de browser. Je gegevens staan als gewone tekstbestanden (Markdown) in een map die je zelf kiest.
+Het is één bestand: `werkdruk-in-beeld.html`. Het werkt volledig op je eigen computer. Er valt niets te installeren, de pagina maakt uit zichzelf geen verbinding met internet en bewaart niets in de browser. Alleen als je daar zelf om vraagt, kijkt ze bij GitHub of er een nieuwe versie is. Je gegevens staan als gewone tekstbestanden (Markdown) in een map die je zelf kiest.
 
 ## Beginnen
 
@@ -14,19 +14,19 @@ Wil je eerst rondkijken? Kies **Voorbeeld bekijken**. Het vraagteken rechtsboven
 
 ## Instructievideo's
 
-Zeven korte video's in de map [`instructievideo`](instructievideo), samen ongeveer twintig minuten. Download een video om hem af te spelen. Bij elke video hoort een ondertitelbestand met dezelfde naam (`.srt`).
+Zeven korte video's in de map [`instructievideo`](instructievideo), samen ruim twintig minuten. Download een video om hem af te spelen. Bij elke video hoort een ondertitelbestand met dezelfde naam (`.srt`).
 
 | Deel | Video | Onderwerp | Duur |
 |---|---|---|---|
 | 1 | [De kern](instructievideo/1-de-kern.mp4) | Waar de pagina voor is, in vier punten | 0:52 |
 | 2 | [Beginnen, vanaf niets](instructievideo/2-beginnen.mp4) | Het bestand openen, een map kiezen, je uren instellen, de indeling van het scherm | 1:44 |
-| 3 | [Je werk opschrijven](instructievideo/3-opschrijven.mp4) | Typen in Document, taken met uren, to-do's en urgent, indelen en verplaatsen, de mindmap, tekstcontrole | 5:00 |
-| 4 | [Past het? De werkdruk](instructievideo/4-doorrekenen.mp4) | Jaar, maand, week en dag, alle taken, verlof plannen, soort werk, naar een nieuw jaar | 4:19 |
+| 3 | [Je werk opschrijven](instructievideo/3-opschrijven.mp4) | Typen in Document, taken met uren, to-do's en urgent, indelen en verplaatsen, de mindmap, tekstcontrole | 5:01 |
+| 4 | [Past het? De werkdruk](instructievideo/4-doorrekenen.mp4) | Jaar, maand, week en dag, alle taken, verlof plannen, soort werk, naar een nieuw jaar | 4:21 |
 | 5 | [Per project alles bij elkaar](instructievideo/5-per-project.mp4) | Codes en notities, versies, bijlagen, licenties, dossier, van project naar dienst | 4:34 |
-| 6 | [Van jou, en terug te vinden](instructievideo/6-van-jou.mp4) | Zoeken, daginvoer en historie, je bestanden, stijl en sneltoetsen | 2:58 |
+| 6 | [Van jou, en terug te vinden](instructievideo/6-van-jou.mp4) | Zoeken, daginvoer en historie, je bestanden, een nieuwe versie en wat je daarna naloopt, stijl en sneltoetsen | 4:06 |
 | 7 | [Samengevat](instructievideo/7-samengevat.mp4) | De kern nog eens, en de drie stappen om te beginnen | 0:28 |
 
-De video's zijn opgenomen bij versie v301, met verzonnen gegevens. De stem is gemaakt met ElevenLabs.
+De video's zijn opgenomen bij versie v356, met verzonnen gegevens. De stem is gemaakt met ElevenLabs. In video 6 heeft het onderdeel over een nieuwe versie nog geen stem; de tekst staat wel in de ondertitels, en de spraak volgt later.
 
 ## Licentie
 

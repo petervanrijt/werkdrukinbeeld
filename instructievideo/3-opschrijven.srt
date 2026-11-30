@@ -13,280 +13,280 @@ het werkt zoals een tekstverwerker.
 Klik in de tekst en typ.
 
 4
-00:00:13,802 --> 00:00:17,619
+00:00:13,817 --> 00:00:17,634
 Met de keuzelijst in de werkbalk
 maak je van een regel een kop.
 
 5
-00:00:21,122 --> 00:00:23,881
+00:00:21,137 --> 00:00:23,896
 Met Enter begin je een
 nieuw opsommingspunt.
 
 6
-00:00:24,278 --> 00:00:28,253
+00:00:24,293 --> 00:00:28,268
 Met Tab springt een punt in,
 en met Shift+Tab weer terug.
 
 7
-00:00:32,125 --> 00:00:36,028
+00:00:32,127 --> 00:00:36,030
 Vet, schuin en een link zet je
 met de knoppen in de werkbalk.
 
 8
-00:00:36,967 --> 00:00:41,935
+00:00:36,969 --> 00:00:41,937
 Zodra je iets wijzigt, verschijnt bovenaan
 het oranje label Niet opgeslagen.
 
 9
-00:00:42,582 --> 00:00:47,076
+00:00:42,584 --> 00:00:47,078
 Klik erop, of druk op Ctrl+S, en
 je tekst staat in het bestand.
 
 10
-00:00:48,380 --> 00:00:53,408
+00:00:48,382 --> 00:00:53,410
 Een taak die tijd kost, schrijf je op één
 regel, in een vaste volgorde: de naam,
 
 11
-00:00:53,408 --> 00:00:57,304
+00:00:53,410 --> 00:00:57,306
 hoe vaak, en hoeveel uur per
 keer, met streepjes ertussen.
 
 12
-00:00:59,939 --> 00:01:06,017
+00:00:59,941 --> 00:01:06,019
 Bijvoorbeeld: Maandrapportage opstellen,
 streepje, maandelijks, streepje, zes uur.
 
 13
-00:01:06,596 --> 00:01:10,244
+00:01:06,598 --> 00:01:10,246
 Daarachter mag je nog zetten
 wanneer, waar, en een opmerking.
 
 14
-00:01:11,508 --> 00:01:13,611
+00:01:11,510 --> 00:01:13,613
 Je hoeft die opzet niet te onthouden.
 
 15
-00:01:13,941 --> 00:01:18,459
+00:01:13,943 --> 00:01:18,461
 Klik op + Nieuwe taak, en je krijgt
 een invulvenster met keuzelijsten.
 
 16
-00:01:18,870 --> 00:01:20,556
+00:01:18,872 --> 00:01:20,558
 Alleen de naam is verplicht.
 
 17
-00:01:27,826 --> 00:01:30,641
+00:01:27,827 --> 00:01:30,642
 Weet je alleen hoeveel
 uur iets per jaar kost?
 
 18
-00:01:30,842 --> 00:01:32,239
+00:01:30,843 --> 00:01:32,240
 Ook daar is een knop voor.
 
 19
-00:01:36,282 --> 00:01:41,154
+00:01:36,281 --> 00:01:41,153
 Achter elke taak die de pagina herkent,
 verschijnt een label: de frequentie,
 
 20
-00:01:41,154 --> 00:01:43,776
+00:01:41,153 --> 00:01:43,775
 de uren per keer en de uren per jaar.
 
 21
-00:01:44,423 --> 00:01:47,137
+00:01:44,422 --> 00:01:47,136
 Is het label oranje, dan
 ontbreekt er nog iets.
 
 22
-00:01:47,730 --> 00:01:52,347
+00:01:47,729 --> 00:01:52,346
 Een bestaande taak pas je aan
 met Taak bewerken, of met F2.
 
 23
-00:01:59,520 --> 00:02:02,627
+00:01:59,541 --> 00:02:02,648
 En de kop boven een taak
 is meteen zijn categorie.
 
 24
-00:02:02,937 --> 00:02:04,866
+00:02:02,958 --> 00:02:04,887
 Die zie je later terug in de grafieken.
 
 25
-00:02:05,729 --> 00:02:07,813
+00:02:05,750 --> 00:02:07,834
 Niet alles is terugkerend werk.
 
 26
-00:02:08,077 --> 00:02:12,233
+00:02:08,098 --> 00:02:12,254
 Voor een losse to-do klik je op Taak:
 je krijgt een punt met een vakje,
 
 27
-00:02:12,233 --> 00:02:14,122
+00:02:12,254 --> 00:02:14,143
 dat je met één klik afvinkt.
 
 28
-00:02:15,510 --> 00:02:20,266
+00:02:15,531 --> 00:02:20,287
 Met de knop Taak ⇄ punt maak je van een
 bestaand punt een taak, of andersom.
 
 29
-00:02:20,947 --> 00:02:24,500
+00:02:20,968 --> 00:02:24,521
 Zo'n to-do zonder uren telt
 niet mee in je werkdruk.
 
 30
-00:02:25,220 --> 00:02:26,297
+00:02:25,241 --> 00:02:26,318
 Is iets dringend?
 
 31
-00:02:26,519 --> 00:02:29,197
+00:02:26,540 --> 00:02:29,218
 Zet de cursor erin en klik op Urgent.
 
 32
-00:02:30,105 --> 00:02:34,046
+00:02:30,127 --> 00:02:34,068
 Met Alleen urgent in de balk zie je
 daarna alleen nog wat dringend is,
 
 33
-00:02:34,046 --> 00:02:35,591
+00:02:34,068 --> 00:02:35,613
 in de meeste tabbladen.
 
 34
-00:02:36,388 --> 00:02:39,335
+00:02:36,410 --> 00:02:39,357
 Een afgevinkte taak telt
 niet meer als urgent.
 
 35
-00:02:43,388 --> 00:02:46,267
+00:02:43,410 --> 00:02:46,289
 Wordt je document lang,
 dan helpt de indeling.
 
 36
-00:02:46,577 --> 00:02:49,896
+00:02:46,599 --> 00:02:49,918
 Elke kop klap je in en uit
 met het pijltje ervoor.
 
 37
-00:02:50,595 --> 00:02:52,420
+00:02:50,617 --> 00:02:52,442
 Bovenaan staat een index.
 
 38
-00:02:52,539 --> 00:02:56,586
+00:02:52,561 --> 00:02:56,608
 Klap hem open, en je ziet alle koppen,
 met de voortgang van je to-do's:
 
 39
-00:02:56,586 --> 00:02:58,546
+00:02:56,608 --> 00:02:58,568
 bijvoorbeeld drie van de vijf.
 
 40
-00:03:00,455 --> 00:03:05,198
+00:03:00,477 --> 00:03:05,220
 Met de knop In/uitgeklapt bepaal je hoe
 een kop opent als je de pagina laadt.
 
 41
-00:03:08,956 --> 00:03:11,292
+00:03:08,996 --> 00:03:11,332
 Verplaatsen gaat met knippen en plakken.
 
 42
-00:03:11,488 --> 00:03:14,703
+00:03:11,528 --> 00:03:14,743
 Klik drie keer op een punt om
 het te selecteren, knip het,
 
 43
-00:03:14,703 --> 00:03:16,394
+00:03:14,743 --> 00:03:16,434
 en plak het ergens anders.
 
 44
-00:03:17,918 --> 00:03:20,074
+00:03:17,958 --> 00:03:20,114
 Het vinkje en urgent gaan mee.
 
 45
-00:03:20,714 --> 00:03:22,535
+00:03:20,754 --> 00:03:22,575
 Wil je ook de subpunten meenemen?
 
 46
-00:03:22,762 --> 00:03:26,860
+00:03:22,802 --> 00:03:26,900
 Selecteer dan vanaf het begin van
 de regel, met Shift en pijl omlaag.
 
 47
-00:03:33,348 --> 00:03:37,901
+00:03:33,387 --> 00:03:37,940
 Een opsomming uit Word of Outlook plak
 je er zo in, en andersom werkt het ook.
 
 48
-00:03:39,965 --> 00:03:43,587
+00:03:40,005 --> 00:03:43,627
 En gaat er iets mis, dan
 maakt Ctrl+Z het ongedaan.
 
 49
-00:03:46,316 --> 00:03:50,212
+00:03:46,354 --> 00:03:50,250
 Hetzelfde document zie je in het
 tabblad Mindmap als een boom.
 
 50
-00:03:50,862 --> 00:03:52,841
+00:03:50,900 --> 00:03:52,879
 Klik op een tak om hem uit te klappen,
 
 51
-00:03:52,841 --> 00:03:55,956
+00:03:52,879 --> 00:03:55,994
 en dubbelklik om naar die
 plek in het document te gaan.
 
 52
-00:04:02,572 --> 00:04:06,254
+00:04:02,608 --> 00:04:06,290
 De dikte van een lijn laat zien
 hoeveel uren per jaar eronder vallen.
 
 53
-00:04:06,830 --> 00:04:09,270
+00:04:06,866 --> 00:04:09,306
 Zo zie je in één blik waar je tijd zit.
 
 54
-00:04:09,844 --> 00:04:13,368
+00:04:09,880 --> 00:04:13,404
 Met de knoppen erboven kies je
 wat je ziet: de opsommingen,
 
 55
-00:04:13,368 --> 00:04:16,425
+00:04:13,404 --> 00:04:16,461
 de voortgang van je taken
 en de projectnummers.
 
 56
-00:04:20,098 --> 00:04:22,170
+00:04:20,134 --> 00:04:22,206
 Twee hulpmiddelen horen hier nog bij.
 
 57
-00:04:22,576 --> 00:04:26,217
+00:04:22,612 --> 00:04:26,253
 Tekstcontrole loopt je bestanden
 na en laat zien wat niet klopt:
 
 58
-00:04:26,217 --> 00:04:30,221
+00:04:26,253 --> 00:04:30,257
 een taak die niet meetelt, een link
 die afbreekt, een dubbele kop.
 
 59
-00:04:30,979 --> 00:04:33,111
+00:04:31,015 --> 00:04:33,147
 Klik op de regel en je staat er.
 
 60
-00:04:34,532 --> 00:04:36,558
+00:04:34,568 --> 00:04:36,594
 De pagina wijzigt zelf niets.
 
 61
-00:04:37,212 --> 00:04:42,234
+00:04:37,248 --> 00:04:42,270
 En wie liever de kale tekst ziet, zet in
 Instellingen het tabblad Bewerken aan.
 
 62
-00:04:49,419 --> 00:04:52,934
+00:04:50,311 --> 00:04:53,826
 Links staat dan de tekst,
 rechts hoe de pagina hem leest.
 
 63
-00:04:54,819 --> 00:04:58,764
+00:04:55,710 --> 00:04:59,655
 In de volgende video zie je wat
 de pagina met je taken uitrekent.

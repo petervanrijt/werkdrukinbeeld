@@ -1,154 +1,213 @@
 1
-00:00:00,633 --> 00:00:05,781
+00:00:00,633 --> 00:00:05,396
+De spraak in de video volgt later, wanneer
+er weer credits zijn bij ElevenLabs.
+
+2
+00:00:06,253 --> 00:00:11,401
 Het vierde van de vier punten: alles
 blijft van jou, en je vindt alles terug.
 
-2
-00:00:07,593 --> 00:00:09,336
+3
+00:00:13,213 --> 00:00:14,956
 Zoeken kan op twee manieren.
 
-3
-00:00:10,763 --> 00:00:14,099
+4
+00:00:16,383 --> 00:00:19,719
 Het zoekveld in de balk zoekt
 in het tabblad dat je ziet.
 
-4
-00:00:17,843 --> 00:00:23,190
+5
+00:00:23,462 --> 00:00:28,809
 En met Ctrl+K, of het vergrootglas,
 zoek je in alles tegelijk: je taken,
 
-5
-00:00:23,190 --> 00:00:26,633
+6
+00:00:28,809 --> 00:00:32,252
 alle notities, de
 daginvoer en de historie.
 
-6
-00:00:27,643 --> 00:00:32,189
+7
+00:00:33,263 --> 00:00:37,809
 Typ een paar woorden, kies met de pijltjes,
 en Enter brengt je naar de juiste regel.
 
-7
-00:00:38,194 --> 00:00:42,577
+8
+00:00:43,815 --> 00:00:48,198
 In Daginvoer leg je per dag vast
 wat er speelde, in vrije tekst.
 
-8
-00:00:49,996 --> 00:00:52,310
+9
+00:00:55,615 --> 00:00:57,929
 In de kalender krijgt zo'n dag een stip.
 
-9
-00:00:54,788 --> 00:00:56,417
+10
+00:01:00,407 --> 00:01:02,036
 Historie doet dat vanzelf.
 
-10
-00:00:57,598 --> 00:01:02,170
+11
+00:01:03,217 --> 00:01:07,789
 Bij elke opslag legt de pagina vast
 wat er veranderde, regel voor regel:
 
-11
-00:01:02,170 --> 00:01:05,658
+12
+00:01:07,789 --> 00:01:11,277
 voor je takenlijst, je
 instellingen en je notities.
 
-12
-00:01:08,343 --> 00:01:11,700
+13
+00:01:13,962 --> 00:01:17,319
 Zo zie je altijd terug wat
 er wanneer is gewijzigd.
 
-13
-00:01:13,287 --> 00:01:15,136
+14
+00:01:18,906 --> 00:01:20,755
 En dan je gegevens zelf.
 
-14
-00:01:16,202 --> 00:01:19,871
+15
+00:01:21,822 --> 00:01:25,486
 Alles staat in de map die je
 koos, als gewone tekstbestanden.
 
-15
-00:01:20,611 --> 00:01:23,464
+16
+00:01:26,231 --> 00:01:29,084
 Je kunt je takenlijst ook
 gewoon in Kladblok openen.
 
-16
-00:01:24,745 --> 00:01:28,938
+17
+00:01:30,365 --> 00:01:34,558
 Wijzigt een ander programma het bestand,
 dan ververst de pagina vanzelf.
 
-17
-00:01:32,488 --> 00:01:36,474
+18
+00:01:38,108 --> 00:01:42,094
 En heb je zelf nog iets openstaan,
 dan kies jij welke versie blijft.
 
-18
-00:01:41,274 --> 00:01:44,227
-De pagina maakt geen enkele
-verbinding met internet.
-
 19
-00:01:44,578 --> 00:01:47,924
+00:01:46,738 --> 00:01:50,079
 Er wordt niets verstuurd, en er
 blijft niets achter in de browser.
 
 20
-00:01:49,507 --> 00:01:52,905
+00:01:51,667 --> 00:01:55,065
 In Edge en Chrome schrijft
 de pagina direct in je map.
 
 21
-00:01:53,446 --> 00:01:56,693
+00:01:55,606 --> 00:01:58,853
 In Firefox en Safari gaat
 opslaan via een download:
 
 22
-00:01:56,693 --> 00:01:59,109
+00:01:58,853 --> 00:02:01,269
 dat bestand zet je zelf in de map.
 
 23
-00:02:00,860 --> 00:02:03,192
-Tot slot zet je de pagina naar je hand.
+00:02:02,622 --> 00:02:06,272
+Werkdruk in beeld wordt verder ontwikkeld.
 
 24
-00:02:03,782 --> 00:02:09,498
+00:02:06,755 --> 00:02:10,262
+Wil je weten of er een nieuwe versie is?
+
+25
+00:02:10,612 --> 00:02:14,119
+Klik dan in de zijbalk op Nieuwe versie.
+
+26
+00:02:14,524 --> 00:02:20,674
+Alleen op dat moment vraagt de pagina
+bij GitHub het laatste versienummer op.
+
+27
+00:02:21,023 --> 00:02:24,601
+Van jouw gegevens gaat daarbij niets mee.
+
+28
+00:02:24,951 --> 00:02:29,526
+Is er een nieuwere versie, dan
+download je het bestand zelf,
+
+29
+00:02:29,526 --> 00:02:32,673
+en zet je het op de plek van het oude.
+
+30
+00:02:34,399 --> 00:02:39,335
+In Instellingen kun je dit bij
+elk openen laten controleren.
+
+31
+00:02:39,685 --> 00:02:42,049
+Dat staat standaard uit.
+
+32
+00:02:44,074 --> 00:02:49,796
+Soms vraagt een nieuwe versie dat je
+zelf iets naloopt in je bestanden.
+
+33
+00:02:50,066 --> 00:02:54,502
+Dan verschijnt rechtsonder
+de melding: Na een update.
+
+34
+00:02:55,085 --> 00:03:00,592
+Klik op Bekijk, en Tekstcontrole
+laat zien om welke regels het gaat.
+
+35
+00:03:01,175 --> 00:03:05,111
+Heb je alles nagelopen,
+klik dan op Nagelopen.
+
+36
+00:03:08,504 --> 00:03:10,836
+Tot slot zet je de pagina naar je hand.
+
+37
+00:03:11,425 --> 00:03:17,141
 Met Stijl kies je uit zes stijlen, van
 rustig tot compact, elk in licht en donker.
 
-25
-00:02:14,664 --> 00:02:17,977
+38
+00:03:22,307 --> 00:03:25,620
 In Instellingen verberg je de
 tabbladen die je niet gebruikt,
 
-26
-00:02:17,977 --> 00:02:20,237
+39
+00:03:25,620 --> 00:03:27,880
 en kies je met welk tabblad je start.
 
-27
-00:02:25,615 --> 00:02:28,359
+40
+00:03:33,277 --> 00:03:36,022
 De zijbalk klap je in
 tot een smalle strook.
 
-28
-00:02:31,729 --> 00:02:35,241
+41
+00:03:39,406 --> 00:03:42,918
 Bijna alles heeft een sneltoets:
 de cijfers voor de tabbladen,
 
-29
-00:02:35,241 --> 00:02:37,247
+42
+00:03:42,918 --> 00:03:44,924
 de schuine streep om te zoeken.
 
-30
-00:02:39,918 --> 00:02:42,264
+43
+00:03:47,596 --> 00:03:49,942
 Het vraagteken rechtsboven opent de hulp,
 
-31
-00:02:42,264 --> 00:02:45,089
+44
+00:03:49,942 --> 00:03:52,766
 waarin alles uit deze
 video's nog eens staat.
 
-32
-00:02:49,372 --> 00:02:52,902
+45
+00:03:57,053 --> 00:04:00,584
 En wat er per versie verandert,
 lees je in Release notes.
 
-33
-00:02:54,977 --> 00:02:57,380
+46
+00:04:02,657 --> 00:04:05,059
 In de laatste video vat ik alles samen.

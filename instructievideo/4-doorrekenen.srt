@@ -13,178 +13,178 @@ hebt: je werkdagen, zonder je parttimedag,
 feestdagen en verlof.
 
 4
-00:00:17,615 --> 00:00:20,947
+00:00:17,614 --> 00:00:20,946
 Het tabblad Jaar toont het
 hele jaar als kalender.
 
 5
-00:00:21,906 --> 00:00:24,197
+00:00:21,905 --> 00:00:24,196
 De kleur zegt hoe vol een dag is.
 
 6
-00:00:24,908 --> 00:00:26,272
+00:00:24,907 --> 00:00:26,271
 Groen is ruimte.
 
 7
-00:00:26,939 --> 00:00:28,242
+00:00:26,938 --> 00:00:28,241
 Geel is krap.
 
 8
-00:00:28,869 --> 00:00:30,127
+00:00:28,868 --> 00:00:30,126
 Oranje is vol.
 
 9
-00:00:30,744 --> 00:00:32,485
+00:00:30,743 --> 00:00:32,484
 En rood is overvol.
 
 10
-00:00:33,558 --> 00:00:36,030
+00:00:33,557 --> 00:00:36,029
 Bovenaan staat de
 samenvatting van je jaar.
 
 11
-00:00:37,280 --> 00:00:42,613
+00:00:37,279 --> 00:00:42,612
 Daaronder staan grafieken per maand en per
 week, de rustigste en de drukste weken,
 
 12
-00:00:42,613 --> 00:00:45,464
+00:00:42,612 --> 00:00:45,463
 en je tijd per categorie of per locatie.
 
 13
-00:00:47,012 --> 00:00:48,384
+00:00:47,011 --> 00:00:48,383
 Zie je een rode week?
 
 14
-00:00:48,714 --> 00:00:50,817
+00:00:48,713 --> 00:00:50,816
 Klik erop, en je ziet waar het aan ligt.
 
 15
-00:00:52,715 --> 00:00:55,911
+00:00:52,714 --> 00:00:55,910
 Maand, Week en Dag
 zoomen steeds verder in.
 
 16
-00:00:56,539 --> 00:00:59,111
+00:00:56,538 --> 00:00:59,110
 Maand toont per dag de geplande uren.
 
 17
-00:01:00,327 --> 00:01:02,403
+00:01:00,326 --> 00:01:02,402
 Week zet de dagen naast elkaar.
 
 18
-00:01:03,596 --> 00:01:07,109
+00:01:03,595 --> 00:01:07,108
 En Dag toont de taken van
 die ene dag, met hun uren.
 
 19
-00:01:08,458 --> 00:01:12,737
+00:01:08,457 --> 00:01:12,736
 Bladeren doe je met Vorige en
 Volgende, of met de pijltjestoetsen.
 
 20
-00:01:13,972 --> 00:01:17,618
+00:01:13,971 --> 00:01:17,617
 Het pijltje achter een taak brengt
 je naar de regel in je document.
 
 21
-00:01:19,273 --> 00:01:21,339
+00:01:19,272 --> 00:01:21,338
 Staat een taak op de verkeerde dagen?
 
 22
-00:01:21,688 --> 00:01:23,768
+00:01:21,687 --> 00:01:23,767
 Dan helpt het onderdeel wanneer.
 
 23
-00:01:24,644 --> 00:01:29,114
+00:01:24,643 --> 00:01:29,113
 Zonder wanneer verdeelt de pagina een
 taak gelijkmatig over zijn periode.
 
 24
-00:01:30,363 --> 00:01:36,345
+00:01:30,362 --> 00:01:36,344
 Schrijf je erbij: eerste week, dinsdag,
 of oktober, dan valt hij op dat moment.
 
 25
-00:01:37,937 --> 00:01:39,601
+00:01:37,941 --> 00:01:39,605
 Zo zie je de echte pieken.
 
 26
-00:01:41,758 --> 00:01:46,854
+00:01:41,762 --> 00:01:46,858
 Het tabblad Taken zet alles in één
 tabel: de frequentie, de uren per keer,
 
 27
-00:01:46,854 --> 00:01:50,066
+00:01:46,858 --> 00:01:50,070
 de uren per jaar en het
 aandeel in je tijd.
 
 28
-00:01:50,870 --> 00:01:52,925
+00:01:50,874 --> 00:01:52,929
 Klik op een kolomkop om te sorteren.
 
 29
-00:01:55,223 --> 00:01:58,988
+00:01:55,227 --> 00:01:58,992
 Met het filter Onvolledig zie je
 welke taken nog niet meetellen,
 
 30
-00:01:58,988 --> 00:02:01,650
+00:01:58,992 --> 00:02:01,654
 omdat de frequentie of de uren ontbreken.
 
 31
-00:02:04,767 --> 00:02:07,353
+00:02:04,770 --> 00:02:07,356
 Hier probeer je ook uit
 wat er gebeurt als.
 
 32
-00:02:07,976 --> 00:02:12,773
+00:02:07,979 --> 00:02:12,776
 Vink een taak uit, of verander de
 uren, en alle overzichten rekenen mee.
 
 33
-00:02:14,394 --> 00:02:19,546
+00:02:14,397 --> 00:02:19,549
 Dat is tijdelijk: er verandert niets in je
 bestand, en met Herstel zet je het terug.
 
 34
-00:02:23,507 --> 00:02:25,893
+00:02:23,510 --> 00:02:25,896
 Verlof plan je in dezelfde kalender.
 
 35
-00:02:26,672 --> 00:02:29,430
+00:02:26,675 --> 00:02:29,433
 Klik op Verlof plannen,
 en klik op een dag.
 
 36
-00:02:30,013 --> 00:02:33,470
+00:02:30,016 --> 00:02:33,473
 Eén klik is een hele dag, een
 tweede klik een halve dag,
 
 37
-00:02:33,470 --> 00:02:35,695
+00:02:33,473 --> 00:02:35,698
 en een derde haalt het weer weg.
 
 38
-00:02:36,955 --> 00:02:39,211
+00:02:36,958 --> 00:02:39,214
 Klik op een weeknummer voor een hele week.
 
 39
-00:02:40,222 --> 00:02:43,644
+00:02:40,225 --> 00:02:43,647
 De balk erboven telt mee hoeveel
 verlofdagen je nog hebt.
 
 40
-00:02:44,428 --> 00:02:48,831
+00:02:44,431 --> 00:02:48,834
 In dezelfde balk kies je geboorteverlof,
 dat je per hele week plant,
 
 41
-00:02:48,831 --> 00:02:51,801
+00:02:48,834 --> 00:02:51,804
 of een eigen vrije dag, zoals een brugdag.
 
 42
-00:02:53,343 --> 00:02:56,313
+00:02:53,346 --> 00:02:56,316
 En wat gebeurt er met een
 taak die in je verlof valt?
 
@@ -230,35 +230,35 @@ dag vooral uit overleg bestaat,
 of als een week te weinig diep werk heeft.
 
 52
-00:03:39,703 --> 00:03:41,405
+00:03:40,446 --> 00:03:42,148
 De grenzen stel je zelf in.
 
 53
-00:03:47,654 --> 00:03:51,051
+00:03:48,997 --> 00:03:52,394
 En met het label #focus
 houd je een blok vrij.
 
 54
-00:03:53,448 --> 00:03:57,656
+00:03:54,791 --> 00:03:58,999
 Aan het eind van het jaar klik je in
 Jaar op de knop naar het volgende jaar.
 
 55
-00:03:59,813 --> 00:04:02,856
+00:04:01,158 --> 00:04:04,201
 De pagina zet afgeronde,
 eenmalige taken apart,
 
 56
-00:04:02,856 --> 00:04:07,444
+00:04:04,201 --> 00:04:08,789
 bewaart eerst een kopie van je
 lijst, en toont dan het nieuwe jaar.
 
 57
-00:04:09,015 --> 00:04:11,992
+00:04:10,360 --> 00:04:13,337
 Taken zonder jaartal komen
 gewoon elk jaar terug.
 
 58
-00:04:14,998 --> 00:04:18,510
+00:04:16,343 --> 00:04:19,855
 In de volgende video: per
 project alles bij elkaar.
