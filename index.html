@@ -2383,11 +2383,11 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
         <button type="button" class="bron-keuze" id="bronvoorbeeld" role="menuitem">Voorbeeld bekijken</button>
       </div>
     </span>
-    <div class="zoek" id="zoekvak" hidden>
-      <input type="search" id="zoek" placeholder="Zoeken…" aria-label="Zoeken in dit tabblad (sneltoets /)" autocomplete="off" spellcheck="false">
+    <div class="zoek" id="zoekvak">
+      <input type="search" id="zoek" placeholder="Zoeken in ondersteuning…" aria-label="Zoeken in dit tabblad (sneltoets /)" autocomplete="off" spellcheck="false">
       <span class="zoek-teller" id="zoekteller" aria-live="polite"></span>
-      <button type="button" class="ikoon-knop" id="zoekvorige" title="Vorige treffer (Shift+Enter)" aria-label="Vorige treffer">↑</button>
-      <button type="button" class="ikoon-knop" id="zoekvolgende" title="Volgende treffer (Enter)" aria-label="Volgende treffer">↓</button>
+      <button type="button" class="ikoon-knop" id="zoekvorige" title="Vorige treffer (Shift+Enter)" aria-label="Vorige treffer" hidden>↑</button>
+      <button type="button" class="ikoon-knop" id="zoekvolgende" title="Volgende treffer (Enter)" aria-label="Volgende treffer" hidden>↓</button>
     </div>
     <button type="button" class="knop" id="filterknop" aria-pressed="false" disabled title="Alleen urgente items tonen, in het document, de mindmap en het tabblad Taken">Alleen urgent: uit</button>
   </span>
@@ -2603,6 +2603,14 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v370</span> Zoeken kan ook zonder map: in Ondersteuning en de release notes <span class="datum">1 dec 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Het zoekveld in de balk staat er nu ook als je nog geen map, bestand of voorbeeld hebt gekozen. Wat je daar typt, gaat naar <i>Zoeken in alles</i>, dat dan in <i>Ondersteuning</i> en de release notes zoekt. Tot v369 was het veld op het beginscherm verborgen.</li>
+      <li><span class="soort nieuw">nieuw</span><i>Zoeken in alles</i> (<kbd>Ctrl</kbd>+<kbd>K</kbd> of het vergrootglas) zoekt nu ook in de uitleg van <i>Ondersteuning</i> en in de release notes, ook als je wel een map hebt. Die treffers staan onder de treffers in je eigen tekst. Een treffer uit Ondersteuning opent dat venster bij het onderdeel; een treffer uit de release notes opent dat tabblad met de zoekterm ingevuld.</li>
+      <li>Heb je een map, bestand of het voorbeeld geladen, dan zoekt het zoekveld in de balk zoals voorheen in het tabblad dat je ziet.</li>
+      <li>Hulp bijgewerkt: <i>De balk en de tabbladen</i> (het zoekveld) en <i>Zoeken in alles</i>.</li>
+      <li>Tests: twee nieuwe voor de zoekfunctie zelf (de hulp en de release notes als bron, en het fragment rond het gezochte woord) en twee in de browser (zonder map: het veld, typen, de groepen en een treffer openen; met een map: je eigen tekst bovenaan en het gewone zoekveld). Ze falen op v369. Twee bestaande tests zijn aangepast aan de extra treffers.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v369</span> Ongedaan maken zet de cursor terug waar je de wijziging begon <span class="datum">30 nov 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Na <i>Ongedaan maken</i> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) staat de cursor weer op de plek waar hij stond vóór de wijziging die je terugdraait. Tot v368 kwam hij op dezelfde regel als waar hij op dat moment stond, geteld vanaf boven: na een wijziging die regels toevoegde of weghaalde was dat een andere regel. Voorbeeld: Enter, Enter, Ctrl+Z, Ctrl+Z aan het eind van een taak zette de cursor aan het begin van de volgende taak; nu staat hij weer aan het eind van de taak waar je begon.</li>
       <li>Ook als je na het typen de cursor ergens anders zet en dan pas op <kbd>Ctrl</kbd>+<kbd>Z</kbd> drukt, komt hij terug waar je begon te typen. Staat die plek buiten beeld, dan schuift de pagina ernaartoe.</li>
@@ -4644,7 +4652,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 <div class="hulp za-overlay" id="zoekalles" hidden role="dialog" aria-modal="true" aria-labelledby="za-titel">
   <div class="hulp-vlak za-vlak">
     <h2 id="za-titel" class="sr-only">Zoeken in alles</h2>
-    <input type="search" id="za-zoek" class="za-zoek" placeholder="Zoek in taken, notities, daginvoer, historie en tabbladen…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="za-lijst" aria-autocomplete="list" aria-label="Zoeken in alles">
+    <input type="search" id="za-zoek" class="za-zoek" placeholder="Zoek in taken, notities, daginvoer, historie, ondersteuning en release notes…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="za-lijst" aria-autocomplete="list" aria-label="Zoeken in alles">
     <div id="za-status" class="za-status" aria-live="polite"></div>
     <ul id="za-lijst" class="za-lijst" role="listbox" aria-label="Resultaten"></ul>
     <p class="za-tip"><kbd>↑</kbd> <kbd>↓</kbd> kiezen · <kbd>Enter</kbd> openen · <kbd>Esc</kbd> sluiten</p>
@@ -4778,7 +4786,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h4>De balk bovenaan</h4>
     <ul>
       <li><b>Bron ▾</b>: <i>Map kiezen…</i> (een andere map), <i>Los bestand kiezen…</i> (alleen één werkdruk.md, zonder de andere bestanden uit de map; instellingen, historie en notities blijven dan in het geheugen; kan het bestand niet worden gelezen, dan blijft alles zoals het was, ook je map), <i>Opnieuw inladen</i> (werkdruk.md en instellingen.md opnieuw van schijf lezen; uitgeschakeld zolang er nog niets of alleen het voorbeeld is ingeladen) en <i>Voorbeeld bekijken</i>.</li>
-      <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
+      <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). Heb je nog geen map, bestand of voorbeeld gekozen, dan staat het veld er ook: wat je typt, gaat dan naar <i>Zoeken in alles</i>, dat in Ondersteuning en de release notes zoekt. In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
       <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>◐</b>): de instellingen staan in groepen. <i>Werktijd en verlof</i>: uren per werkdag, parttimedag, verlof per jaar, wat er gebeurt met taken in je verlof, en vanaf welk percentage het krap is (met de schuif, of typ het getal). <i>Uiterlijk</i>: weergave, stijl, starttabblad en <i>Herkende tijd in taken</i> (hoe Document laat zien wat de pagina als tijd leest). <i>Tabbladen en menu</i>: de tabbladen Bewerken en Totaaloverzicht, en welke tabbladen je in de zijbalk ziet. <i>Notities en codes</i>: notities bewerken zoals in Document, de codes voor notities en het volgnummer. <i>Controles en updates</i>: <i>Tekstcontrole na een update</i> (of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>) en <i>Bij het openen controleren op een nieuwe versie</i> (standaard uit, zie <i>Je gegevens</i>). Daarna <i>Historie</i>, <i>Soort werk</i> en <i>Feestdagen</i>; dit alles geldt voor elk jaar. Het blok <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Links staat een lijst met de groepen, die blijft staan terwijl je schuift (op een smal scherm een rij knoppen bovenaan): klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Een schakelaar staat naast zijn naam. Bij elke instelling staat één korte zin uitleg; de rest klap je open met <i>Meer uitleg</i>. Met het zoekveld bovenaan het venster vind je een instelling op haar naam, op een woord uit de uitleg (ook achter <i>Meer uitleg</i>, dat dan openklapt) of op de naam van een groep; groepen zonder treffer verdwijnen, ook uit de lijst links. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Helemaal onderaan, in het blok <i>Wissen</i>, staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof van alle jaren. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan. De pagina vraagt het eerst in een apart venster; de focus staat dan op <i>Annuleren</i>, en Esc annuleert ook.</li>
@@ -5200,11 +5208,12 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 
   <section id="h-zoekalles">
     <h3>Zoeken in alles</h3>
-    <p>Met <kbd>Ctrl</kbd>+<kbd>K</kbd> (op de Mac <kbd>⌘</kbd>+<kbd>K</kbd>) of het vergrootglas rechtsboven in de balk zoek je in één keer door alles: de taken en koppen in werkdruk.md, de notities van alle codes, daginvoer en historie. Ook de tabbladen, een paar acties (zoals <i>Nieuwe taak</i>, <i>Nieuwe daginvoer</i>, <i>Instellingen</i>) en per code <i>Dossier</i> en <i>Notities</i> staan erin. Zonder zoekterm zie je de tabbladen en acties; zo spring je ook snel naar een tabblad.</p>
+    <p>Met <kbd>Ctrl</kbd>+<kbd>K</kbd> (op de Mac <kbd>⌘</kbd>+<kbd>K</kbd>) of het vergrootglas rechtsboven in de balk zoek je in één keer door alles: de taken en koppen in werkdruk.md, de notities van alle codes, daginvoer en historie, en daaronder de uitleg in <i>Ondersteuning</i> en de release notes. Ook de tabbladen, een paar acties (zoals <i>Nieuwe taak</i>, <i>Nieuwe daginvoer</i>, <i>Instellingen</i>) en per code <i>Dossier</i> en <i>Notities</i> staan erin. Zonder zoekterm zie je de tabbladen en acties; zo spring je ook snel naar een tabblad.</p>
     <ul>
       <li>Typ een of meer woorden. Een regel komt in de lijst als alle woorden erin staan, in willekeurige volgorde; hoofdletters en accenten maken niet uit (<i>cafe</i> vindt ook <i>café</i>). In je tekst zoekt de pagina vanaf twee tekens.</li>
       <li>De treffers staan per bron, met eronder waar ze staan: het regelnummer en de kop in werkdruk.md, de code en de kop in de notities, de dag van de daginvoer, of het bestand en het moment in de historie. Per bron zie je er hoogstens 50; staan er meer, maak de zoekopdracht dan preciezer.</li>
-      <li>Kies met <kbd>↑</kbd> en <kbd>↓</kbd> en open met <kbd>Enter</kbd>, of klik. Een taak opent Document bij die regel; een notitie opent het notitievenster met de cursor op die regel; een daginvoer of historievermelding opent dat tabblad, gefilterd op die dag. <kbd>Esc</kbd> sluit het venster.</li>
+      <li>Kies met <kbd>↑</kbd> en <kbd>↓</kbd> en open met <kbd>Enter</kbd>, of klik. Een taak opent Document bij die regel; een notitie opent het notitievenster met de cursor op die regel; een daginvoer of historievermelding opent dat tabblad, gefilterd op die dag; een treffer uit Ondersteuning opent dat venster bij het onderdeel, en een treffer uit de release notes opent dat tabblad met de zoekterm ingevuld. <kbd>Esc</kbd> sluit het venster.</li>
+      <li>Zoeken in alles werkt ook als je nog geen map, bestand of voorbeeld hebt gekozen: dan zoekt het in Ondersteuning en de release notes. Je kunt dan ook gewoon in het zoekveld in de balk typen.</li>
       <li>De notities worden gelezen als je het venster opent; notities die nog niet zijn opgeslagen, doen gewoon mee. Kan een notitiebestand niet worden gelezen, dan staat dat onderaan de lijst. Een verborgen tabblad doet niet mee.</li>
     </ul>
   </section>
@@ -10939,6 +10948,7 @@ WIB.kern.document = (function () {
 
   /* ---------- Eén zoekveld: zoekt in het tabblad dat u ziet ---------- */
   const zoektermen = { document: '', mindmap: '', bewerken: '', totaal: '', daginvoer: '', historie: '', taken: '' };
+  const ZOEK_ZONDER_BRON = 'Zoeken in ondersteuning…';   // v370: het zoekveld op het beginscherm
   const zoekPlaceholder = { totaal: 'Zoeken in overzicht…', document: 'Zoeken in document…', mindmap: 'Zoeken in mindmap…', bewerken: 'Zoeken in tekst…', daginvoer: 'Zoeken in daginvoer…', historie: 'Zoeken in historie…', releasenotes: 'Zoeken in release notes…', taken: 'Zoeken in taken…' };
   function zoekTab() { return tabActief; }
   // voert de zoekopdracht uit voor het actieve tabblad; springen = naar de eerste treffer gaan
@@ -10965,6 +10975,14 @@ WIB.kern.document = (function () {
     else if (zoekTab() === 'bewerken') bwZoek(zoekveld.value.trim(), richting);
   }
   zoekveld.addEventListener('input', function () {
+    // v370: op het beginscherm is er geen document om in te zoeken: de tekst gaat naar Zoeken in alles
+    if (tabActief === 'document' && doc.hidden) {
+      const t = zoekveld.value;
+      if (!t || !window.WIB.notities) return;
+      zoekveld.value = '';
+      WIB.notities.zoekInAlles(t);
+      return;
+    }
     clearTimeout(zoekTimer);
     zoekNodig = true;
     zoekTimer = setTimeout(function () { zoekNodig = false; zoekActief(true); }, 200);
@@ -10982,12 +11000,20 @@ WIB.kern.document = (function () {
   });
   document.getElementById('zoekvorige').addEventListener('click', function () { zoekVolgende(-1); });
   document.getElementById('zoekvolgende').addEventListener('click', function () { zoekVolgende(1); });
+  // de tekst in het lege veld en de pijltjes ↑ ↓, passend bij het tabblad (ook direct na het laden van een document)
+  function zoekveldUiterlijk(naam) {
+    const leeg = naam === 'document' && doc.hidden;
+    zoekveld.placeholder = leeg ? ZOEK_ZONDER_BRON : zoekPlaceholder[naam] || 'Zoeken…';
+    document.getElementById('zoekvorige').hidden = document.getElementById('zoekvolgende').hidden = leeg || !(naam === 'document' || naam === 'bewerken');
+  }
   // bij wisselen van tabblad: term van dat tabblad terugzetten en de zoekopdracht daar uitvoeren
   function zoekveldVoorTab(naam) {
-    zoekveld.placeholder = zoekPlaceholder[naam] || 'Zoeken…';
-    zoekveld.value = zoektermen[naam] || '';
-    zoekvak.hidden = (naam === 'document' && doc.hidden) || ['jaar', 'maand', 'week', 'dag', 'dossier', 'licenties', 'overgang', 'tekstcontrole'].indexOf(naam) >= 0 || (naam === 'taken' && !bron);
-    document.getElementById('zoekvorige').hidden = document.getElementById('zoekvolgende').hidden = !(naam === 'document' || naam === 'bewerken');
+    // v370: is er nog geen map, bestand of voorbeeld gekozen (het beginscherm), dan staat het zoekveld er ook: wat je typt,
+    // gaat naar Zoeken in alles, dat dan in Ondersteuning en Release notes zoekt. Tot v369 was het veld hier verborgen.
+    const leeg = naam === 'document' && doc.hidden;
+    zoekveld.value = leeg ? '' : zoektermen[naam] || '';
+    zoekvak.hidden = ['jaar', 'maand', 'week', 'dag', 'dossier', 'licenties', 'overgang', 'tekstcontrole'].indexOf(naam) >= 0 || (naam === 'taken' && !bron);
+    zoekveldUiterlijk(naam);
     zoekActief(false);
   }
 
@@ -13339,6 +13365,7 @@ WIB.kern.document = (function () {
     doc.hidden = false; colofon.hidden = false; kiesknop.hidden = false;
     pasVlakkenAan();
     zoekvak.hidden = ['jaar', 'maand', 'week', 'dag', 'dossier', 'licenties', 'overgang', 'tekstcontrole'].indexOf(tabActief) >= 0;
+    zoekveldUiterlijk(tabActief);   // v370: het veld stond er al op het beginscherm, met een andere tekst en zonder pijltjes
     if (!editorVuil()) { bwVuil = true; if (tabActief === 'bewerken') bwToon(); }
     window.scrollTo(0, behoud ? scroll : 0);
     if (zoekveld.value.trim() && tabActief === 'document') zoek(false);
@@ -21688,15 +21715,30 @@ WIB.kern.notities = (function () {
     });
     return uit;
   }
+  // v370: een stuk van een lange tekst rond het eerste gezochte woord (de hulp en de release notes bestaan uit alinea's)
+  function zoekFragment(tekst, woorden, lengte) {
+    const t = String(tekst || '').replace(/\s+/g, ' ').trim();
+    lengte = lengte || 160;
+    if (t.length <= lengte) return t;
+    const n = zoekNorm(t);
+    let p = -1;
+    (woorden || []).forEach(function (w) { const i = n.indexOf(w); if (i >= 0 && (p < 0 || i < p)) p = i; });
+    let van = Math.max(0, Math.min(p < 0 ? 0 : p - 50, t.length - lengte));
+    if (van > 0) { const s = t.indexOf(' ', van); if (s >= 0 && s < van + 20) van = s + 1; }   // op een woordgrens beginnen
+    let tot = Math.min(t.length, van + lengte);
+    if (tot < t.length) { const s = t.lastIndexOf(' ', tot); if (s > van + lengte - 30) tot = s; }
+    return (van > 0 ? '… ' : '') + t.slice(van, tot) + (tot < t.length ? ' …' : '');
+  }
   // bronnen: { acties: [{ naam, ... }], werkdruk: tekst, notities: [{ code, tekst } of { code, fout }],
-  //            daginvoer: [{ datum, tijd, body }], historie: [{ datum, tijd, bestand, hunks: [{ regels: [{ s, t }] }] }] }
+  //            daginvoer: [{ datum, tijd, body }], historie: [{ datum, tijd, bestand, hunks: [{ regels: [{ s, t }] }] }],
+  //            hulp: [{ id, titel, stukken: [tekst] }], releases: [{ versie, titel, datum, punten: [tekst] }] }   (de laatste twee: v370)
   // Geeft per groep de treffers (hoogstens max; het totaal staat in aantal) en de notities die niet te lezen waren.
   function zoekAlles(bronnen, q, max) {
     max = max || 50;
     const w = zoekWoorden(q), b = bronnen || {};
     const groep = function (lijst) { return { items: lijst.slice(0, max), aantal: lijst.length }; };
     const acties = (b.acties || []).filter(function (a) { return !w.length || zoekPast(w, a.naam + ' ' + (a.trefwoorden || '')); });
-    if (zoekNorm(q).trim().length < 2) return { woorden: w, acties: groep(acties), werkdruk: groep([]), notities: groep([]), daginvoer: groep([]), historie: groep([]), fouten: [] };
+    if (zoekNorm(q).trim().length < 2) return { woorden: w, acties: groep(acties), werkdruk: groep([]), notities: groep([]), daginvoer: groep([]), historie: groep([]), hulp: groep([]), releases: groep([]), fouten: [] };
     const werkdruk = zoekRegels(b.werkdruk, w);
     const notities = [], fouten = [];
     (b.notities || []).forEach(function (n) {
@@ -21715,7 +21757,21 @@ WIB.kern.notities = (function () {
       (v.hunks || []).forEach(function (h) { h.regels.forEach(function (r) { if (zoekPast(w, r.t)) { n++; if (!eerste) eerste = r; } }); });
       if (eerste) historie.push({ datum: v.datum, tijd: v.tijd, bestand: v.bestand, teken: eerste.s, tekst: platteTekst(eerste.t) || eerste.t.trim(), meer: n - 1 });
     });
-    return { woorden: w, acties: groep(acties), werkdruk: groep(werkdruk), notities: groep(notities), daginvoer: groep(daginvoer), historie: groep(historie), fouten: fouten };
+    // v370: de hulp (Ondersteuning) en de release notes: die zijn er ook zonder map. Per alinea of punt waarin alle woorden staan
+    // een treffer; staan de woorden alleen in de titel van het onderdeel of de versie, dan één treffer voor dat geheel.
+    const hulp = [];
+    (b.hulp || []).forEach(function (o) {
+      let n = 0;
+      (o.stukken || []).forEach(function (st) { if (zoekPast(w, st)) { hulp.push({ id: o.id, titel: o.titel, tekst: zoekFragment(st, w) }); n++; } });
+      if (!n && zoekPast(w, o.titel)) hulp.push({ id: o.id, titel: o.titel, tekst: o.titel });
+    });
+    const releases = [];
+    (b.releases || []).forEach(function (v) {
+      let n = 0;
+      (v.punten || []).forEach(function (pt) { if (zoekPast(w, pt)) { releases.push({ versie: v.versie, titel: v.titel, datum: v.datum, tekst: zoekFragment(pt, w) }); n++; } });
+      if (!n && zoekPast(w, v.versie + ' ' + v.titel)) releases.push({ versie: v.versie, titel: v.titel, datum: v.datum, tekst: v.titel });
+    });
+    return { woorden: w, acties: groep(acties), werkdruk: groep(werkdruk), notities: groep(notities), daginvoer: groep(daginvoer), historie: groep(historie), hulp: groep(hulp), releases: groep(releases), fouten: fouten };
   }
 
   /* ---------- notities en versies via de gegevenslaag (v290; stap 4 van DOCS_PVR/plan-gegevenslaag.md) ---------- */
@@ -21833,7 +21889,7 @@ WIB.kern.notities = (function () {
       volg: notitieVolg(versiePad, nieuw, o, function () { return oud; }), na: notitieNa(o), opslag: o.opslag
     });
   }
-  return { licNalopen, notitieOpslaan, notitieAfvinken, zoekAlles, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
+  return { licNalopen, notitieOpslaan, notitieAfvinken, zoekAlles, zoekFragment, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
 })();
 </script>
 <script data-deel="notities">
@@ -23360,6 +23416,29 @@ WIB.kern.notities = (function () {
       }).sort(function (x, y) { return zm ? (x.code < y.code ? -1 : x.code > y.code ? 1 : 0) : x.code.localeCompare(y.code); });
     }, function (e) { return [{ code: '(map notities)', fout: e }]; });
   }
+  // v370: de hulp en de release notes als bron (één keer uitgelezen: ze veranderen niet terwijl de pagina open is). Per
+  // onderdeel van de hulp de alinea's, punten en tabelrijen; per versie de punten, zonder het label nieuw of herstel.
+  let zaVast = null;
+  function zaVasteBronnen() {
+    if (zaVast) return zaVast;
+    const tekst = function (el) {
+      if (el.tagName === 'TR') return [].map.call(el.children, function (c) { return c.textContent.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join(' · ');
+      const k = el.cloneNode(true); k.querySelectorAll('ul, ol, .soort').forEach(function (x) { x.remove(); });
+      return k.textContent.replace(/\s+/g, ' ').trim();
+    };
+    const hulp = [], releases = [], tpl = document.getElementById('tpl-help');
+    (tpl ? tpl.content.querySelectorAll('section[id^="h-"]') : []).forEach(function (sec) {
+      const h = sec.querySelector('h3');
+      hulp.push({ id: sec.id, titel: h ? h.textContent.trim() : sec.id, stukken: [].map.call(sec.querySelectorAll('p, li, tr, h4'), tekst).filter(Boolean) });
+    });
+    document.querySelectorAll('#releasenotes .release').forEach(function (rel) {
+      const h = rel.querySelector('h2'); if (!h) return;
+      const v = h.querySelector('.versie'), d = h.querySelector('.datum'), k = h.cloneNode(true);
+      k.querySelectorAll('.versie, .datum, .tijd').forEach(function (x) { x.remove(); });
+      releases.push({ versie: v ? v.textContent.trim() : '', datum: d ? d.textContent.trim() : '', titel: k.textContent.replace(/\s+/g, ' ').trim(), punten: [].map.call(rel.querySelectorAll('li'), tekst).filter(Boolean) });
+    });
+    return (zaVast = { hulp: hulp, releases: releases });
+  }
   function zaTabZichtbaar(t) { const b = document.getElementById('tab-' + t); return !!b && !b.hidden && !b.disabled; }
   function zaActies() {
     const uit = [];
@@ -23397,7 +23476,8 @@ WIB.kern.notities = (function () {
       werkdruk: WIB.document.heeftBron() ? WIB.document.tekst() : '',
       notities: zaNotities || [],
       daginvoer: zaTabZichtbaar('daginvoer') ? kd.parseDaginvoer(WIB.document.daginvoerTekst() || '') : [],
-      historie: zaTabZichtbaar('historie') ? historie : []
+      historie: zaTabZichtbaar('historie') ? historie : [],
+      hulp: zaVasteBronnen().hulp, releases: zaTabZichtbaar('releasenotes') ? zaVasteBronnen().releases : []
     };
     const r = zoekAlles(bronnen, q);
     if (beurt !== zaBeurt) return;
@@ -23424,11 +23504,23 @@ WIB.kern.notities = (function () {
       return item((x.teken === '-' ? '− ' : '+ ') + zaMarkeer(x.tekst, r.woorden), esc(x.bestand) + ' · ' + esc(datumLang(x.datum)) + ' ' + esc(x.tijd.slice(0, 5)),
         function () { WIB.document.zetZoekterm('historie', nlTekst(new Date(x.datum + 'T00:00:00'))); WIB.document.toonTab('historie'); });
     }).join('') + meer(r.historie);
+    // v370: de hulp en de release notes, onder je eigen tekst
+    if (r.hulp.aantal) h += kop('Ondersteuning', r.hulp) + r.hulp.items.map(function (x) {
+      return item(zaMarkeer(x.tekst, r.woorden), 'Ondersteuning · ' + esc(x.titel), function () { if (window.WIB.werkdruk) WIB.werkdruk.openHulp(x.id); });
+    }).join('') + meer(r.hulp);
+    if (r.releases.aantal) h += kop('Release notes', r.releases) + r.releases.items.map(function (x) {
+      // het zoekveld van Release notes zoekt een aaneengesloten stuk tekst: bij meer woorden daarom op de versie met haar titel
+      return item(zaMarkeer(x.tekst, r.woorden), esc(x.versie) + ' · ' + esc(x.titel) + (x.datum ? ' · ' + esc(x.datum) : ''),
+        function () { WIB.document.zetZoekterm('releasenotes', r.woorden.length === 1 ? q.trim() : x.versie + ' ' + x.titel); WIB.document.toonTab('releasenotes'); });
+    }).join('') + meer(r.releases);
     r.fouten.forEach(function (f) { h += '<li class="za-fout" role="presentation">' + esc('notities/' + f.code + '.md kon niet worden gelezen (' + (f.fout && f.fout.message ? f.fout.message : f.fout) + '); daarin is niet gezocht.') + '</li>'; });
     zaLijst.innerHTML = h;
-    const totaal = r.werkdruk.aantal + r.notities.aantal + r.daginvoer.aantal + r.historie.aantal;
-    zaStatus.textContent = zaNotities === null ? 'De notities worden gelezen…' : q.trim().length < 2 ? 'Typ minstens twee tekens om in je tekst te zoeken.' :
-      totaal ? totaal + (totaal === 1 ? ' treffer' : ' treffers') + ' in je tekst' : 'Niets gevonden in je tekst.';
+    const totaal = r.werkdruk.aantal + r.notities.aantal + r.daginvoer.aantal + r.historie.aantal, uitleg = r.hulp.aantal + r.releases.aantal;
+    const erbij = uitleg ? uitleg + ' in Ondersteuning en Release notes' : '';
+    const zonderBron = !WIB.document.heeftBron();   // v370: nog geen map, bestand of voorbeeld: er is alleen de uitleg om in te zoeken
+    zaStatus.textContent = zaNotities === null ? 'De notities worden gelezen…' : q.trim().length < 2 ? (zonderBron ? 'Typ minstens twee tekens om in Ondersteuning en Release notes te zoeken.' : 'Typ minstens twee tekens om in je tekst te zoeken.') :
+      zonderBron ? (uitleg ? uitleg + (uitleg === 1 ? ' treffer' : ' treffers') + ' in Ondersteuning en Release notes' : 'Niets gevonden in Ondersteuning en Release notes.') :
+      totaal ? totaal + (totaal === 1 ? ' treffer' : ' treffers') + ' in je tekst' + (erbij ? '; ' + erbij : '') : 'Niets gevonden in je tekst' + (erbij ? '; ' + erbij + '.' : '.');
     zaKies(zaKeuzes.length ? 0 : -1);
   }
   function zaKies(i) {
@@ -23443,15 +23535,18 @@ WIB.kern.notities = (function () {
     zaSluit();
     doe();
   }
-  function zoekInAlles() {
+  // begin (v370): de tekst waarmee het venster opengaat (uit het zoekveld in de balk zolang er nog geen map is gekozen)
+  function zoekInAlles(begin) {
+    const metTekst = typeof begin === 'string';
     if (zaOpen()) { zaZoek.focus(); zaZoek.select(); return; }
+    if (metTekst) zaZoek.value = begin;
     zaVlak.hidden = false;
     WIB.venster.open(zaVlak, { sluit: zaSluit, achtergrond: true, focus: zaZoek, toetsen: function (e) {
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (zaKeuzes.length) zaKies((zaActief + (e.key === 'ArrowDown' ? 1 : -1) + zaKeuzes.length) % zaKeuzes.length); return true; }
       if (e.key === 'Enter' && document.activeElement === zaZoek) { e.preventDefault(); clearTimeout(zaTimer); if (zaTimer) { zaTimer = null; zaToon(); } zaDoe(zaActief); return true; }
       return false;
     } });
-    zaZoek.select();
+    if (metTekst) zaZoek.setSelectionRange(begin.length, begin.length); else zaZoek.select();   // verder typen achter wat er al staat
     zaNotities = null;
     zaToon();
     zaLeesNotities().then(function (n) { zaNotities = n; if (zaOpen()) zaToon(); });
@@ -23459,7 +23554,7 @@ WIB.kern.notities = (function () {
   zaZoek.addEventListener('input', function () { clearTimeout(zaTimer); zaTimer = setTimeout(function () { zaTimer = null; zaToon(); }, 120); });
   zaLijst.addEventListener('mousemove', function (e) { const el = e.target.closest('.za-item'); if (el && +el.getAttribute('data-za') !== zaActief) zaKies(+el.getAttribute('data-za')); });
   zaLijst.addEventListener('click', function (e) { const el = e.target.closest('.za-item'); if (el) zaDoe(+el.getAttribute('data-za')); });
-  document.getElementById('zoekallesknop').addEventListener('click', zoekInAlles);
+  document.getElementById('zoekallesknop').addEventListener('click', function () { zoekInAlles(); });
   document.addEventListener('keydown', function (e) {
     if (!(e.ctrlKey || e.metaKey) || e.altKey || e.shiftKey || (e.key !== 'k' && e.key !== 'K')) return;
     if (WIB.venster.isOpen() && !zaOpen()) return;   // niet over een ander venster heen
@@ -23533,7 +23628,7 @@ WIB.kern.notities = (function () {
     bronGewijzigd: bronGewijzigd,
     zetMap: function (dir) { map = dir || null; zonderMap = maakZonderMap(); voorbeeldActief = false; const m = document.getElementById('lic-melding'); if (m) m.remove(); return scanGevuld().then(function () { if (dir) meldLicenties(); }); },
     licStatus: function (nr) { return licStatus[nr] || null; },
-    toonLicenties: toonLicenties,
+    toonLicenties: toonLicenties, zoekInAlles: zoekInAlles,
     toonDossier: toonDossier,
     toonOvergang: toonOvergang,
     openDossier: openDossier,
