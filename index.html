@@ -514,7 +514,10 @@ tr.jump:hover td { background: var(--accent-soft); }
 .setyear .meer { margin: -6px 0 12px; }
 .soortdetail { display: grid; gap: 6px; }
 .krapinvoer input[type="range"] { flex: 1 1 12em; min-width: 0; }
-.field .krapinvoer input[type="number"] { width: 5em; }
+.field .krapinvoer input[type="number"], .field .ntmaat input[type="number"] { width: 5em; }
+.field .ntmaat { flex-wrap: wrap; gap: 6px 8px; }
+.field .ntmaat label { font-weight: 500; }
+.field .ntmaat .ntmaat-spatie { flex: 0 0 14px; }
 /* v371: de melding over opslaan in de kop van Instellingen, direct achter de titel */
 .modal-head .set-status { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
 .modal-head .setzoek { flex: 0 1 260px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 8px; padding: 7px 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: var(--fs-l); }
@@ -1709,7 +1712,11 @@ body {
 .za-meer, .za-fout { padding: 4px 8px; font-size: var(--fs-s); }
 .za-fout { color: var(--urg); }
 .za-tip { font-size: var(--fs-xs); color: var(--muted); margin: 8px 2px 0; }   /* zwaarder dan .hulp, die (sinds v134 samengevoegd) later staat */
-#notitievenster .hulp-vlak { max-width: 1280px; width: 96vw; height: 90vh; max-height: 90vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; position: relative; }
+/* v372: de breedte en hoogte van het notitievenster zijn in te stellen (Instellingen → Notities en codes), tot 99% van het
+   browservenster. Zonder instelling geldt wat er altijd stond: 96% breed (hooguit 1280 px) en 90% hoog. Met een eigen maat
+   wordt de ruimte om het venster kleiner (--nt-boven, --nt-rand), zodat het de gekozen maat krijgt en in beeld blijft. */
+#notitievenster { padding-top: var(--nt-boven, max(24px, env(safe-area-inset-top, 0px))); padding-left: var(--nt-rand, 16px); padding-right: var(--nt-rand, 16px); }
+#notitievenster .hulp-vlak { max-width: var(--nt-max, 1280px); width: var(--nt-breed, 96vw); height: var(--nt-hoog, 90vh); max-height: var(--nt-hoog, 90vh); display: flex; flex-direction: column; padding: 0; overflow: hidden; position: relative; }
 /* v236: je sleept een bestand boven het notitievenster; de tekst staat in data-sleep. Sinds v325 ook boven Document (#hoofd):
    daar staat het vlak vast in beeld, naast de zijbalk (de plek komt uit --sleep-plek, --sleep-rand en --sleep-laag van #hoofd).
    Sinds v338 begint het onder de balk en de werkbalk van het tabblad: de pagina meet dat tijdens het slepen (--sleep-boven) */
@@ -1954,6 +1961,10 @@ body {
   .hist-werkbalk { flex-wrap: wrap; }
 }
 @media (max-width: 800px) {
+  /* v373: op een smal scherm vult het notitievenster het hele scherm. De laag eromheen hield haar opvulling (24 px boven, 16 px
+     opzij), waardoor het venster smaller was dan het scherm en de onderste 24 px buiten beeld vielen. De eigen maat van v372
+     geldt hier niet. */
+  #notitievenster { padding: 0; }
   #notitievenster .hulp-vlak { width: 100vw; height: 100vh; max-height: 100vh; border-radius: 0; }
   .nt-kop h2 { white-space: normal; font-size: var(--fs-kop-3); }
   /* v250: de status ("Niet opgeslagen · opslaan") staat op een eigen regel die altijd ruimte houdt. Verscheen hij naast de
@@ -2605,6 +2616,20 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v373</span> Op een smal scherm vult het notitievenster het hele scherm <span class="datum">4 dec 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Op een telefoon of in een smal venster (tot 800 px breed) hoort het notitievenster het hele scherm te vullen. Het begon echter 24 px lager en 16 px van de rand, waardoor de onderste 24 px buiten beeld vielen. Het vult nu precies het scherm, met alle knoppen in beeld.</li>
+      <li>Gevonden bij het bouwen van de instelling van v372. Op een breed scherm verandert er niets.</li>
+      <li>Tests: één nieuwe in de browser, op 420 × 800 en 800 × 700: het venster is precies zo groot als het scherm en alle knoppen staan in beeld; hij faalt op v371. Hulp: zie v372.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
+    <div class="release"><h2><span class="versie">v372</span> De grootte van het notitievenster instellen <span class="datum">4 dec 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Bij <b>Instellingen → Notities en codes</b> stel je de <i>Grootte van het notitievenster</i> in: de breedte en de hoogte, elk als percentage van het browservenster, van 50 tot en met 99. Met 99 en 99 vult het notitievenster bijna het hele scherm.</li>
+      <li>Laat je een veld leeg, dan geldt wat er altijd al gold: 96% breed, maar niet breder dan 1280 px, en 90% hoog. Met een eigen breedte vervalt die grens van 1280 px. Een getal buiten 50–99 wordt niet opgeslagen.</li>
+      <li>Je keuze staat in instellingen.md als <code>- Notitievenster breedte: 99%</code> en <code>- Notitievenster hoogte: 99%</code>, alleen als je iets hebt gekozen. Een bestaand instellingen.md verandert dus niet.</li>
+      <li>Hulp bijgewerkt: <i>De balk en de tabbladen</i> (Instellingen, de groep Notities en codes) en <i>Notities per code</i>.</li>
+      <li>Tests: twee nieuwe voor de instelling zelf (de grenzen, schrijven en lezen, en dat de standaard geen regels geeft) en twee in de browser (de velden, 99% breed en hoog en helemaal in beeld, terug naar de standaard, een ongeldig getal, en de maat uit het bestand na het openen van de map). Ze falen op v371. Drie bestaande momentopnames van de instellingen laten de twee nieuwe velden buiten beschouwing; met die velden eruit is hun uitkomst gelijk aan de vastgelegde.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v371</span> De melding over opslaan staat ook in het venster Instellingen <span class="datum">1 dec 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>Wijzig je iets in <i>Instellingen</i>, dan staat de melding over opslaan nu ook in de kop van dat venster, naast de titel: <i>Opgeslagen</i> met de tijd, of zonder map <i>Bijgewerkt (alleen in geheugen)</i>. Tot v370 stond ze alleen in de balk van de pagina, en die zit achter het venster.</li>
       <li><span class="soort nieuw">nieuw</span>Sluit je <i>Instellingen</i> nadat er iets is opgeslagen, dan staat dezelfde melding daarna in de balk. Op beide plekken blijft ze ongeveer tweeënhalve seconde staan (in de balk was dat minder dan een seconde).</li>
@@ -4799,7 +4824,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Zoekveld</b>: zoekt in het tabblad dat je ziet (Document, Mindmap, Bewerken, Totaaloverzicht, Daginvoer, Historie, Taken, Release notes). Heb je nog geen map, bestand of voorbeeld gekozen, dan staat het veld er ook: wat je typt, gaat dan naar <i>Zoeken in alles</i>, dat in Ondersteuning en de release notes zoekt. In Tekstcontrole, Jaar, Maand, Week, Dag, Dossier, Licenties en Overgang is er geen zoekveld. Het zoekveld is overal even breed; in Document en Bewerken staan er de pijltjes ↑ en ↓ in om naar de vorige of volgende treffer te gaan. Op een telefoon staat het zoekveld achter <b>☰</b>, op een eigen regel over de volle breedte.</li>
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
-      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>◐</b>): de instellingen staan in groepen. Elke wijziging wordt meteen bewaard. Je ziet dat aan de melding <i>Opgeslagen</i> met de tijd, in de kop van het venster naast de titel; zonder map staat er <i>Bijgewerkt (alleen in geheugen)</i>. Sluit je het venster, dan staat dezelfde melding nog even in de balk. <i>Werktijd en verlof</i>: uren per werkdag, parttimedag, verlof per jaar, wat er gebeurt met taken in je verlof, en vanaf welk percentage het krap is (met de schuif, of typ het getal). <i>Uiterlijk</i>: weergave, stijl, starttabblad en <i>Herkende tijd in taken</i> (hoe Document laat zien wat de pagina als tijd leest). <i>Tabbladen en menu</i>: de tabbladen Bewerken en Totaaloverzicht, en welke tabbladen je in de zijbalk ziet. <i>Notities en codes</i>: notities bewerken zoals in Document, de codes voor notities en het volgnummer. <i>Controles en updates</i>: <i>Tekstcontrole na een update</i> (of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>) en <i>Bij het openen controleren op een nieuwe versie</i> (standaard uit, zie <i>Je gegevens</i>). Daarna <i>Historie</i>, <i>Soort werk</i> en <i>Feestdagen</i>; dit alles geldt voor elk jaar. Het blok <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Links staat een lijst met de groepen, die blijft staan terwijl je schuift (op een smal scherm een rij knoppen bovenaan): klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Een schakelaar staat naast zijn naam. Bij elke instelling staat één korte zin uitleg; de rest klap je open met <i>Meer uitleg</i>. Met het zoekveld bovenaan het venster vind je een instelling op haar naam, op een woord uit de uitleg (ook achter <i>Meer uitleg</i>, dat dan openklapt) of op de naam van een groep; groepen zonder treffer verdwijnen, ook uit de lijst links. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Helemaal onderaan, in het blok <i>Wissen</i>, staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof van alle jaren. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan. De pagina vraagt het eerst in een apart venster; de focus staat dan op <i>Annuleren</i>, en Esc annuleert ook.</li>
+      <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>◐</b>): de instellingen staan in groepen. Elke wijziging wordt meteen bewaard. Je ziet dat aan de melding <i>Opgeslagen</i> met de tijd, in de kop van het venster naast de titel; zonder map staat er <i>Bijgewerkt (alleen in geheugen)</i>. Sluit je het venster, dan staat dezelfde melding nog even in de balk. <i>Werktijd en verlof</i>: uren per werkdag, parttimedag, verlof per jaar, wat er gebeurt met taken in je verlof, en vanaf welk percentage het krap is (met de schuif, of typ het getal). <i>Uiterlijk</i>: weergave, stijl, starttabblad en <i>Herkende tijd in taken</i> (hoe Document laat zien wat de pagina als tijd leest). <i>Tabbladen en menu</i>: de tabbladen Bewerken en Totaaloverzicht, en welke tabbladen je in de zijbalk ziet. <i>Notities en codes</i>: notities bewerken zoals in Document, de grootte van het notitievenster (breedte en hoogte in procenten van het browservenster, van 50 tot en met 99; leeg is de standaard: 96% breed tot hooguit 1280 px, en 90% hoog), de codes voor notities en het volgnummer. <i>Controles en updates</i>: <i>Tekstcontrole na een update</i> (of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>) en <i>Bij het openen controleren op een nieuwe versie</i> (standaard uit, zie <i>Je gegevens</i>). Daarna <i>Historie</i>, <i>Soort werk</i> en <i>Feestdagen</i>; dit alles geldt voor elk jaar. Het blok <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Links staat een lijst met de groepen, die blijft staan terwijl je schuift (op een smal scherm een rij knoppen bovenaan): klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Een schakelaar staat naast zijn naam. Bij elke instelling staat één korte zin uitleg; de rest klap je open met <i>Meer uitleg</i>. Met het zoekveld bovenaan het venster vind je een instelling op haar naam, op een woord uit de uitleg (ook achter <i>Meer uitleg</i>, dat dan openklapt) of op de naam van een groep; groepen zonder treffer verdwijnen, ook uit de lijst links. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Helemaal onderaan, in het blok <i>Wissen</i>, staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof van alle jaren. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan. De pagina vraagt het eerst in een apart venster; de focus staat dan op <i>Annuleren</i>, en Esc annuleert ook.</li>
       <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd.</li>
       <li><b>Vergrootglas</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): zoeken in alles, zie <i>Zoeken in alles</i>.</li>
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
@@ -5064,7 +5089,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <p>De patronen stel je in bij <b>Instellingen → Codes voor notities</b>. In een patroon is <code>9</code> een cijfer, <code>?</code> een letter en <code>*</code> de rest van het woord; alle andere tekens staan er letterlijk. Standaard zijn dat <code>999999</code> (projectnummer), <code>9999-999</code> (TPO-nummer) en <code>ONB-999</code> (onbekend, met een volgnummer). Hoofdletters maken niet uit: <code>onb-004</code> en <code>ONB-004</code> delen dezelfde notities. Een <b>omlijnd</b> label betekent: nog geen notities; een <b>gevuld</b> label: er zijn notities.</p>
     <h4>Het notitievenster</h4>
     <ul>
-      <li>Klik op het label: je bewerkt de notities zoals in Document, in de opgemaakte tekst. <kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>Tab</kbd>, vet en schuin, plakken en verplaatsen werken zoals daar (zie <i>Document en mindmap</i>), en wat je niet aanraakt, blijft in het bestand teken voor teken gelijk. De balk boven de tekst heeft <i>Urgent</i>, <i>Taak</i>, <i>Punt</i> (een nieuw opsommingspunt onder het punt bij de cursor), <i>Taak ⇄ punt</i>, <i>Tekstsoort</i> (alinea of kop 1–6), <b>B</b>, <i>I</i>, <i>Link</i> (de kettingschakel) en ongedaan maken en opnieuw (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). <i>Link</i> werkt zoals in Document. Een klik op een link zet de cursor er direct achter, zodat je hem met <i>Link</i> kunt bewerken; met <kbd>Ctrl</kbd>+klik (op een Mac <kbd>Cmd</kbd>+klik) open je hem. Een vinkje zet je met een klik. Wil je liever de markdown typen, met de opmaak ernaast, zet dan in Instellingen de schakelaar <i>Notities bewerken zoals in Document</i> uit. Een nieuwe notitie begint met een titel en een kop met de datum van vandaag. De titel is de code met de naam van de taak, zonder frequentie en uren (<code># 513240 · Vervanging telefooncentrale</code>); bij een kop of een punt dat geen taak in de vaste opzet is, de hele tekst.</li>
+      <li>Klik op het label: je bewerkt de notities zoals in Document, in de opgemaakte tekst. Vind je het venster te klein, stel dan bij <b>Instellingen → Notities en codes</b> de breedte en hoogte in, tot 99% van het browservenster; op een smal scherm vult het venster altijd het hele scherm. <kbd>Enter</kbd>, <kbd>Backspace</kbd>, <kbd>Tab</kbd>, vet en schuin, plakken en verplaatsen werken zoals daar (zie <i>Document en mindmap</i>), en wat je niet aanraakt, blijft in het bestand teken voor teken gelijk. De balk boven de tekst heeft <i>Urgent</i>, <i>Taak</i>, <i>Punt</i> (een nieuw opsommingspunt onder het punt bij de cursor), <i>Taak ⇄ punt</i>, <i>Tekstsoort</i> (alinea of kop 1–6), <b>B</b>, <i>I</i>, <i>Link</i> (de kettingschakel) en ongedaan maken en opnieuw (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>). <i>Link</i> werkt zoals in Document. Een klik op een link zet de cursor er direct achter, zodat je hem met <i>Link</i> kunt bewerken; met <kbd>Ctrl</kbd>+klik (op een Mac <kbd>Cmd</kbd>+klik) open je hem. Een vinkje zet je met een klik. Wil je liever de markdown typen, met de opmaak ernaast, zet dan in Instellingen de schakelaar <i>Notities bewerken zoals in Document</i> uit. Een nieuwe notitie begint met een titel en een kop met de datum van vandaag. De titel is de code met de naam van de taak, zonder frequentie en uren (<code># 513240 · Vervanging telefooncentrale</code>); bij een kop of een punt dat geen taak in de vaste opzet is, de hele tekst.</li>
       <li>Noem je in je notities een ander project, zet de code dan vooraan een punt of kop: de code wordt een label, en een klik erop opent de notities bij die code. Een code die je typt, wordt een label zodra je de regel verlaat. Heb je nog niet opgeslagen, dan vraagt de pagina eerst of je dat wilt weggooien; sla dus eerst op met <kbd>Ctrl</kbd>+<kbd>S</kbd>. De code van de notities zelf, bijvoorbeeld in de titel bovenaan, wordt geen label. In de markdownweergave staan de labels in de opmaak naast het tekstvak.</li>
       <li><i>Datum invoegen</i> zet een kop met de datum van vandaag onder de regel bij de cursor (in een lijst onder de hele lijst); in de markdownweergave op de plek van de cursor.</li>
       <li><i>Bijlage…</i> bewaart een bestand bij het project. Kies een of meer bestanden, of sleep ze vanuit de Verkenner of Finder naar het notitievenster. De pagina zet een kopie in <code>notities/123456/</code> (een map met de code als naam, naast je notitiebestand) en zet in je notities een opsommingspunt met een link naar het bestand, onder de regel van de cursor (staat de cursor in een lijst, dan als laatste punt van die lijst; in de markdownweergave direct onder de regel). Sla daarna je notities op om de link te bewaren. Er wordt nooit een bijlage overschreven: staat er al een bestand met die naam en dezelfde inhoud, dan komt er alleen een link bij; is de inhoud anders, dan krijgt het nieuwe bestand een volgnummer, zoals <code>offerte (2).pdf</code>. Een map kun je niet als bijlage bewaren. Er wordt één keer tegelijk gekopieerd: zet je een bestand neer terwijl er nog een bijlage wordt gekopieerd, dan wordt het niet gekopieerd; de melding noemt het, en je sleept het opnieuw als het kopiëren klaar is. Sleep je een bijlage uit een mailprogramma of vanaf een webpagina, dan geeft de browser vaak geen bestand door, maar alleen een naam of adres; de melding zegt dat dan. Bewaar het bestand eerst in een map en sleep het vanuit de Verkenner of Finder, of kies het met <i>Bijlage…</i>. Een bestand dat je naar het notitievenster sleept, wordt niet als document geopend. Zonder map waarin de pagina kan schrijven (dus ook in Firefox en Safari) is de knop er niet.</li>
@@ -16316,12 +16341,14 @@ WIB.kern.werkdruk = (function () {
   const MENU_NAAM = { jaar: 'Jaar', maand: 'Maand', week: 'Week', dag: 'Dag', taken: 'Taken', dossier: 'Dossier', licenties: 'Licenties', overgang: 'Overgang', daginvoer: 'Daginvoer', historie: 'Historie' };
   // v262: staat dit tabblad uit in Instellingen? Bewerken en Totaaloverzicht hebben een eigen schakelaar (standaard uit), de rest staat bij Menu
   function tabUit(s, t) { return (t === 'bewerken' && !s.bewerkenTab) || (t === 'totaal' && !s.totaalTab) || s.verborgen.includes(t); }
+  const NT_MAAT_MIN = 50, NT_MAAT_MAX = 99;   // v372: de grenzen voor de grootte van het notitievenster, in procenten
   const DEFAULT_SETTINGS = {
     urenPerDag: 9, parttime: -1, customHolidays: [], geboorte: [], gbvUren: [],
     contract: 45, workdays: [1, 2, 3, 4, 5], verlof: 25, verlofUnit: 'dagen',
     holidays: {}, verlofGedrag: 'inhalen', krap: 90, theme: 'auto',
     stijl: 'papier', histExtern: false, starttab: 'document', zijbalk: 'uitgeklapt', bewerkenTab: false, totaalTab: false, notitiesWysiwyg: true, verborgen: [],   // v262: Document opent, Totaaloverzicht staat uit
     codes: ['999999', '9999-999', 'ONB-999'], volgnummer: 'ONB-999', volgTeller: 0,
+    ntBreed: 0, ntHoog: 0,   // v372: de grootte van het notitievenster in procenten van het browservenster; 0 = de standaard
     alleenUrgent: false, mindmap: null,   // v244: null = de standaardkeuzes (mindmapKeuzes)
     tijdTonen: 'streep',   // v276: herkende tijd in taken (TIJD_KEUZE)
     soortTonen: false, soorten: null,   // v216: null = de standaardsoorten (DEFAULT_SOORTEN)
@@ -16409,6 +16436,7 @@ WIB.kern.werkdruk = (function () {
     if (s.verlofUnit !== 'uren') s.verlofUnit = 'dagen';
     if (s.verlofGedrag !== 'vervalt') s.verlofGedrag = 'inhalen';
     s.krap = isFinite(+s.krap) ? Math.max(76, Math.min(99, +s.krap)) : 90;
+    ['ntBreed', 'ntHoog'].forEach(function (k) { const v = Math.round(+s[k]); s[k] = isFinite(v) && v >= NT_MAAT_MIN ? Math.min(NT_MAAT_MAX, v) : 0; });   // v372: 50 tot en met 99, anders de standaard
     if (!['auto', 'licht', 'donker'].includes(s.theme)) s.theme = 'auto';
     if (!STIJLEN.includes(s.stijl)) s.stijl = 'papier';
     s.histExtern = s.histExtern === true;
@@ -16479,7 +16507,11 @@ WIB.kern.werkdruk = (function () {
       '- Opsommingen: ' + (mm.lijsten ? 'aan' : 'uit'), '- Taken: ' + (mm.taken ? 'aan' : 'uit'), '- Projectnummers: ' + (mm.nummers ? 'aan' : 'uit'), '- Dikte naar uren: ' + (mm.uren ? 'aan' : 'uit'),
       '- Uitgeklapt: ' + ids(mm.open), '- Ingeklapt: ' + ids(mm.dicht), '- Zonder opsommingen: ' + ids(mm.punten), '');
     L.push('## Historie', '- Externe wijzigingen vastleggen: ' + (s.histExtern ? 'ja' : 'nee'), '');
-    L.push('## Notities', '- Codes: ' + s.codes.join(', '), '- Volgnummer: ' + (s.volgnummer || 'geen'), '- Laatste volgnummer: ' + (s.volgTeller || 0), '- Notities bewerken: ' + (s.notitiesWysiwyg ? 'WYSIWYG' : 'markdown'), '');
+    L.push('## Notities', '- Codes: ' + s.codes.join(', '), '- Volgnummer: ' + (s.volgnummer || 'geen'), '- Laatste volgnummer: ' + (s.volgTeller || 0), '- Notities bewerken: ' + (s.notitiesWysiwyg ? 'WYSIWYG' : 'markdown'));
+    // v372: alleen als je een eigen grootte hebt gekozen: zo verandert de standaard een bestaand instellingen.md niet
+    if (s.ntBreed) L.push('- Notitievenster breedte: ' + s.ntBreed + '%');
+    if (s.ntHoog) L.push('- Notitievenster hoogte: ' + s.ntHoog + '%');
+    L.push('');
     L.push('## Soort werk', 'Per soort de woorden in de taaknaam die erbij horen. Een label #naam bij de taak of een kop met <!-- soort: naam --> gaat voor.', '',
       '- Soort werk tonen: ' + (s.soortTonen ? 'ja' : 'nee'), '- Hoogstens per dag: ' + grensAlsTekst(s.soortMax), '- Minstens per week: ' + grensAlsTekst(s.soortMin));
     (s.soorten || []).forEach(function (x) { L.push('- ' + x.naam + ': ' + x.woorden.join(', ')); });
@@ -16630,7 +16662,7 @@ WIB.kern.werkdruk = (function () {
         continue;
       }
       const n = parseFloat(v.replace(',', '.'));
-      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd|^tekstcontrole na een update|^nagelopen tot en met|^bij het openen controleren op een nieuwe versie/.test(k)) gebruikt.add(nr);
+      if (/uren per (werk)?dag|parttime|verlof per jaar|tijdens verlof|krap|thema|^stijl|starttab|zijbalk|^tabblad (bewerken|totaaloverzicht)|^notities bewerken|^notitievenster (breedte|hoogte)|^verborgen tabbladen|^codes?\b|notitiecode|volgnummer|extern|^alleen urgent|^herkende tijd|^tekstcontrole na een update|^nagelopen tot en met|^bij het openen controleren op een nieuwe versie/.test(k)) gebruikt.add(nr);
       if (/uren per (werk)?dag/.test(k)) { if (isFinite(n)) raw.urenPerDag = n; }
       else if (/parttime/.test(k)) { const i = DAGEN.findIndex(d => vl.startsWith(d) || vl === d.slice(0, 2)); raw.parttime = i >= 1 && i <= 5 ? i : -1; }
       else if (/verlof per jaar/.test(k)) { if (isFinite(n)) raw.verlof = n; raw.verlofUnit = /\b(uur|uren)\b/.test(vl) ? 'uren' : 'dagen'; }
@@ -16643,6 +16675,8 @@ WIB.kern.werkdruk = (function () {
       else if (/zijbalk/.test(k)) raw.zijbalk = /ingeklapt|smal|klein|icoon/.test(vl) ? 'ingeklapt' : 'uitgeklapt';
       else if (/^verborgen tabbladen/.test(k)) raw.verborgen = vl.split(/[,;]/).map(function (x) { x = x.trim(); return MENU_KEUZE.find(function (t) { return MENU_NAAM[t].toLowerCase() === x || t === x; }); }).filter(Boolean);
       else if (/^notities bewerken/.test(k)) raw.notitiesWysiwyg = !/markdown|platte|tekstvak/.test(vl);
+      else if (/^notitievenster breedte/.test(k)) { if (isFinite(n)) raw.ntBreed = n; }   // v372
+      else if (/^notitievenster hoogte/.test(k)) { if (isFinite(n)) raw.ntHoog = n; }
       else if (/^tabblad bewerken/.test(k)) raw.bewerkenTab = /^(ja|aan|yes|true)\b/.test(vl);
       else if (/^tabblad totaaloverzicht/.test(k)) raw.totaalTab = /^(ja|aan|yes|true)\b/.test(vl);
       else if (/^tekstcontrole na een update/.test(k)) raw.tcNaUpdate = !/^(nee|uit|no|false)\b/.test(vl);   // v348
@@ -17097,13 +17131,22 @@ WIB.kern.werkdruk = (function () {
     return woorden.every(function (w) { return t.indexOf(w) >= 0; });
   }
   // v355: Krap vanaf als getal: een heel getal van 76 tot en met 99, net als de schuif; anders null (niet opslaan)
+  // v372: de breedte of hoogte van het notitievenster uit een invoerveld: leeg is 0 (de standaard), een heel getal van 50 tot
+  // en met 99 is dat getal, al het andere null (niet opslaan)
+  function ntMaatUitTekst(t) {
+    const x = String(t == null ? '' : t).trim().replace(/\s*%$/, '').replace(',', '.');
+    if (!x) return 0;
+    if (!/^\d+(\.0+)?$/.test(x)) return null;
+    const v = +x;
+    return v >= NT_MAAT_MIN && v <= NT_MAAT_MAX ? v : null;
+  }
   function krapUitTekst(t) {
     const x = String(t == null ? '' : t).trim().replace(',', '.');
     if (!/^\d+(\.0+)?$/.test(x)) return null;
     const v = +x;
     return v >= 76 && v <= 99 ? v : null;
   }
-  return { zoekPast, krapUitTekst, versieUitAntwoord, versieUitkomst, conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
+  return { zoekPast, krapUitTekst, ntMaatUitTekst, versieUitAntwoord, versieUitkomst, conceptBruikbaar, codeLooptDoor, kopRegelNaWeghalen, instellingenOpslaan, volgnummerUitgeven, volgnummerTerug, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, jaarovergangPlan, jaarovergangToepassen, DEFAULT_SOORTEN, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet, deriveSettings, normalizeVerlof, normalizeSettings, fmtNum, serializeSettings, parseSettingsText, codeSleutel, codeRegex, volgDelen, volgendeCode, volgPlek, dagStatus, geboorteWeken, niceStep, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug };
 })();
 </script>
 <script data-deel="werkdruk">
@@ -17117,7 +17160,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   'use strict';
   // de DOM-vrije logica (instellingen.md, codes en volgnummer) staat sinds v108 in WIB.kern.werkdruk
   const K = WIB.kern.werkdruk;
-  const { zoekPast, krapUitTekst, versieUitkomst, codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
+  const { zoekPast, krapUitTekst, ntMaatUitTekst, versieUitkomst, codeLooptDoor, kopRegelNaWeghalen, MENU_KEUZE, MENU_NAAM, tabUit, STIJLEN, STIJL_LABEL, TAB_NAMEN, DEFAULT_SETTINGS, deriveSettings, normalizeSettings, fmtNum, parseSettingsText, codeSleutel, codeRegex, dagStatus, grafiekAs, wanneerNietHerkend, stukkenOpScherm, TIJD_KEUZE, TIJD_LABEL, taakDelenRuw, eenVolgnummer, regelLinks, zonderRegelLinks, regelLinksTerug, soortenUitTekst, soortenAlsTekst, grensUitTekst, grensAlsTekst, soortTeVeel, soortTeWeinig, focusPastNiet } = K;
   // regels onder het blok bij de cursor zetten (v185): dezelfde functie als de knop Taak in Document
   const { regelsOnder } = WIB.kern.document;
 
@@ -17793,6 +17836,14 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     if (open) document.documentElement.setAttribute('data-zijbalk-smal', 'open'); else document.documentElement.removeAttribute('data-zijbalk-smal');
     zijbalkWisselBij();
   }
+  // v372: de gekozen grootte van het notitievenster, als waarden voor de opmaak (zonder keuze geldt de standaard uit de CSS)
+  function zetNtMaat() {
+    const r = document.documentElement.style, b = S.settings.ntBreed, h = S.settings.ntHoog;
+    if (b) { r.setProperty('--nt-breed', b + 'vw'); r.setProperty('--nt-max', 'none'); r.setProperty('--nt-rand', 'min(16px, ' + (100 - b) / 2 + 'vw)'); }
+    else ['--nt-breed', '--nt-max', '--nt-rand'].forEach(function (n) { r.removeProperty(n); });
+    if (h) { r.setProperty('--nt-hoog', h + 'vh'); r.setProperty('--nt-boven', 'min(24px, ' + (100 - h) / 2 + 'vh)'); }
+    else ['--nt-hoog', '--nt-boven'].forEach(function (n) { r.removeProperty(n); });
+  }
   function applyTheme() {
     const t = S.settings.theme;
     if (t === 'licht') document.documentElement.setAttribute('data-theme', 'light');
@@ -17805,7 +17856,8 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     // zijbalk in- of uitgeklapt (v124)
     const ingeklapt = S.settings.zijbalk === 'ingeklapt', wissel = document.getElementById('zijbalkwissel');
     document.documentElement.setAttribute('data-zijbalk', ingeklapt ? 'ingeklapt' : 'uitgeklapt');
-    document.documentElement.setAttribute('data-tijd', S.settings.tijdTonen);   // v276: de weergave van herkende tijd in taken
+    document.documentElement.setAttribute('data-tijd', S.settings.tijdTonen);
+    zetNtMaat();   // v276: de weergave van herkende tijd in taken
     if (wissel) zijbalkWisselBij();
     if (window.WIB.document) WIB.document.toonHistExtern();
     if (window.WIB.notities && WIB.notities.weergaveBij) WIB.notities.weergaveBij();   // v191: notities WYSIWYG of markdown
@@ -19761,6 +19813,13 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       s2.krap = v;
       const ander = root.querySelector(k === 'krap' ? '#setKrapGetal' : '#setKrap'); if (ander) ander.value = String(v);
     }
+    else if (k === 'ntBreed' || k === 'ntHoog') {
+      // v372: leeg is de standaard; een ongeldig getal wordt niet opgeslagen en bij verlaten komt de vorige waarde terug
+      // (een getalveld met iets wat geen getal is, geeft een lege waarde: dat is geen keuze voor de standaard)
+      const v = el.validity && el.validity.badInput ? null : ntMaatUitTekst(el.value);
+      if (v === null) { if (!isInput) el.value = s2[k] ? String(s2[k]) : ''; return false; }
+      s2[k] = v; zetNtMaat();
+    }
     else if (k === 'holiday') {
       s2.holidays = Object.assign({}, s2.holidays, { [el.value]: el.checked });
     } else if (k === 'stijl') { s2.stijl = STIJLEN.includes(el.value) ? el.value : 'papier'; applyTheme(); }
@@ -19863,6 +19922,12 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       '<div class="soortgrens"><label for="setSoortMax">Waarschuwen als een dag meer heeft dan</label><input type="text" id="setSoortMax" class="txt" data-set="soortMax" value="' + esc(grensAlsTekst(s.soortMax)) + '" spellcheck="false" placeholder="overleg 60%">' +
       '<label for="setSoortMin">of een week minder dan</label><input type="text" id="setSoortMin" class="txt" data-set="soortMin" value="' + esc(grensAlsTekst(s.soortMin)) + '" spellcheck="false" placeholder="diep 4 uur"></div>' +
       '<span class="help-text">Een soort met een percentage van de dag of met uren per week; <i>geen</i> zet de waarschuwing uit.</span>' + meerUitleg('de grenzen van Soort werk', 'Een taak met <code>#focus</code> is een focusblok: Dag meldt het als de rest van de dag daar niet meer naast past.') + '</div></div>';
+    // v372: de grootte van het notitievenster, in procenten van het browservenster
+    const ntMaat = '<div class="field"><span class="lbl" id="lblNtMaat">Grootte van het notitievenster</span><div class="inline ntmaat" role="group" aria-labelledby="lblNtMaat">' +
+      '<label for="setNtBreed">Breedte</label><input type="number" id="setNtBreed" min="50" max="99" step="1" value="' + (s.ntBreed || '') + '" placeholder="96" data-set="ntBreed"><span aria-hidden="true">%</span><span class="ntmaat-spatie"></span>' +
+      '<label for="setNtHoog">Hoogte</label><input type="number" id="setNtHoog" min="50" max="99" step="1" value="' + (s.ntHoog || '') + '" placeholder="90" data-set="ntHoog"><span aria-hidden="true">%</span></div>' +
+      '<span class="help-text">Hoeveel van het browservenster het notitievenster inneemt: een heel getal van 50 tot en met 99.</span>' +
+      meerUitleg('de grootte van het notitievenster', 'Laat je een veld leeg, dan geldt de standaard: 96% breed, maar niet breder dan 1280 px, en 90% hoog. Met een eigen getal vervalt die grens van 1280 px. Op een telefoon vult het notitievenster altijd het hele scherm.') + '</div>';
     const codes = '<div class="field"><label for="setCodes">Codes voor notities</label><input type="text" id="setCodes" class="txt" data-set="codes" value="' + esc(s.codes.join(', ')) + '" spellcheck="false"><span class="help-text">Een opsommingspunt dat met zo\'n code begint, krijgt een label voor notities.</span>' + meerUitleg('Codes voor notities', 'Patronen, gescheiden door komma\'s: <code>9</code> is een cijfer, <code>?</code> een letter, <code>*</code> de rest van het woord; andere tekens staan er letterlijk.') + '</div>';
     const volgnummer = '<div class="field"><label for="setVolg">Volgnummer</label><input type="text" id="setVolg" class="txt" data-set="volgnummer" value="' + esc(s.volgnummer) + '" spellcheck="false"><span class="help-text">Eén patroon voor de knop <b>+ Volgnummer</b> in Document; leeg: geen knop.</span>' + meerUitleg('Volgnummer', 'Met één reeks negens voor het nummer: ONB-999 geeft ONB-001, ONB-002, enzovoort.') + '' +
         '<span class="help-text volg-fout" id="volgFout" role="status"' + (volgnummerMeer ? '' : ' hidden') + '>' + (volgnummerMeer ? 'In instellingen.md stonden meerdere volgnummers (' + esc(volgnummerMeer) + '); alleen ' + esc(s.volgnummer) + ' wordt gebruikt. Er kan er maar één zijn.' : '') + '</span></div>';
@@ -19874,7 +19939,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       { id: 'werk', naam: 'Werktijd en verlof', html: uren + parttime + verlof + verlofGedrag + krap },
       { id: 'uiterlijk', naam: 'Uiterlijk', html: weergave + stijl + starttab + tijd },
       { id: 'tabbladen', naam: 'Tabbladen en menu', html: bewerken + totaal + menu },
-      { id: 'notities', naam: 'Notities en codes', html: notities + codes + volgnummer },
+      { id: 'notities', naam: 'Notities en codes', html: notities + ntMaat + codes + volgnummer },
       { id: 'controles', naam: 'Controles en updates', html: tekstcontrole + versie },
       { id: 'historie', naam: 'Historie', html: historie },
       { id: 'soort', naam: 'Soort werk', html: soort },
