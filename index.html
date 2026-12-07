@@ -1332,6 +1332,10 @@ body {
 }
 .neerzetvlak h1 { font-size: clamp(22px, 6.4vw, clamp(28px, 4vw, 38px)); overflow-wrap: anywhere; line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 12px; font-family: var(--font-display); font-weight: 700; }
 .neerzet-knoppen .btn { font-size: var(--fs-l); padding: 9px 18px; }
+/* v374: het vak Demo onder het vak met de map: Voorbeeld bekijken, Voorbeeld downloaden en Lege pagina */
+.demovak { margin: 20px 0 0; padding: 24px clamp(14px, 6vw, 32px) 28px; text-align: center; border: 1px solid var(--line-strong); background: var(--surface); border-radius: var(--radius-l); }
+.demovak h2 { margin: 0 0 8px; }
+.demovak p { margin: 0 0 18px; color: var(--grijs); overflow-wrap: anywhere; }
 .neerzet-knoppen .filebtn input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- koppelingen tussen document en werkdruk ---------- */
@@ -2485,10 +2489,17 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <div class="neerzet-knoppen">
         <button type="button" class="btn primary" id="mapkiezer">Map kiezen</button>
         <label class="btn filebtn">Los bestand kiezen<input type="file" id="kiezer" accept=".md,.markdown,.mdown,.txt,text/markdown,text/plain"></label>
-        <button type="button" class="btn" id="startvoorbeeld">Voorbeeld bekijken</button>
-        <button type="button" class="btn" data-act="download-sample" title="Het voorbeeld opslaan als werkdruk.md">Voorbeeld downloaden</button>
       </div>
       <div class="fout" id="fout" role="alert"></div>
+    </div>
+    <div class="demovak" id="demovak" role="group" aria-labelledby="demokop">
+      <h2 id="demokop">Demo</h2>
+      <p>Eerst uitproberen zonder map? Bekijk het voorbeeld of begin op een lege pagina; daarbij wordt niets opgeslagen. Of download het voorbeeld als begin voor je eigen map.</p>
+      <div class="neerzet-knoppen">
+        <button type="button" class="btn" id="startvoorbeeld">Voorbeeld bekijken</button>
+        <button type="button" class="btn" data-act="download-sample" title="Het voorbeeld opslaan als werkdruk.md">Voorbeeld downloaden</button>
+        <button type="button" class="btn" id="startleeg" title="Zonder map beginnen met een lege takenlijst; er wordt niets opgeslagen">Lege pagina</button>
+      </div>
     </div>
     <div class="uitleg">
       <p>De pagina werkt volledig lokaal op je computer, ook zonder internet. Je gegevens worden opgeslagen in tekstbestanden in <a href="https://markdownformatting.com/cheat-sheet" target="_blank" rel="noopener noreferrer nofollow">Markdown</a> formaat. De pagina gebruikt geen externe bibliotheken. Een ingebouwde beveiligingsregel blokkeert elke poging van de pagina om gegevens op te halen of te versturen; alleen als je erom vraagt, mag ze bij GitHub opvragen of er een nieuwe versie is. De pagina slaat niets op in de browser: geen cookies en geen browseropslag. Na het sluiten van het tabblad vervalt de toegang tot de map; niet opgeslagen wijzigingen gaan verloren.</p>
@@ -2616,6 +2627,15 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v374</span> Een vak Demo op het beginscherm, met Lege pagina <span class="datum">7 dec 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Op het beginscherm staat onder het vak <i>Kies de map met je werkdrukbestanden</i> een eigen vak <b>Demo</b>, met drie knoppen: <i>Voorbeeld bekijken</i>, <i>Voorbeeld downloaden</i> en <i>Lege pagina</i>. De eerste twee stonden tot v373 in de rij naast <i>Map kiezen</i> en <i>Los bestand kiezen</i> en werken zoals voorheen.</li>
+      <li><span class="soort nieuw">nieuw</span><b>Lege pagina</b> is nieuw: je begint zonder map op een lege takenlijst, met dezelfde begintekst die een nieuwe map krijgt (de kop <i>Mijn werktaken</i>, de opzetregel en de kop <i>Taken</i>). Je kunt meteen zelf taken typen en alle tabbladen proberen. Er wordt niets opgeslagen: onder <i>Bron</i> staat <i>lege pagina</i> en <i>Wordt niet opgeslagen</i>.</li>
+      <li>Bewaren kan via downloaden (<i>Niet opgeslagen · downloaden</i> in de balk of <kbd>Ctrl</kbd>+<kbd>S</kbd>): je krijgt <code>werkdruk.md</code>, en een melding zegt dat je het in een eigen map zet en die met <i>Bron → Map kiezen</i> kiest. Sluit je de pagina met wijzigingen die je niet hebt gedownload, dan vraagt de browser eerst of je weg wilt.</li>
+      <li>In het menu <i>Bron ▾</i> in de balk staat <i>Lege pagina</i> niet; daar is niets gewijzigd.</li>
+      <li>Hulp bijgewerkt: <i>Snel beginnen</i> (het vak Demo en Lege pagina) en <i>De balk en de tabbladen</i> (Bron).</li>
+      <li>Tests: twee nieuwe in de browser: het vak Demo staat onder het vak met de map, met de drie knoppen in die volgorde, even groot als de knoppen erboven en binnen het venster op 1400 en 400 px; en Lege pagina opent de begintekst zonder map, met de juiste tekst onder Bron, typen, downloaden als werkdruk.md met de melding, en geen voorbeeldnotities. Ze falen op v373. De test van v224 (de knoppen op het beginscherm) volgt de nieuwe indeling.</li>
+      <li>Handmatige actie: geen.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v373</span> Op een smal scherm vult het notitievenster het hele scherm <span class="datum">4 dec 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Op een telefoon of in een smal venster (tot 800 px breed) hoort het notitievenster het hele scherm te vullen. Het begon echter 24 px lager en 16 px van de rand, waardoor de onderste 24 px buiten beeld vielen. Het vult nu precies het scherm, met alle knoppen in beeld.</li>
       <li>Gevonden bij het bouwen van de instelling van v372. Op een breed scherm verandert er niets.</li>
@@ -4813,7 +4833,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>De pagina onthoudt niets in de browser. Open je haar later opnieuw, kies dan weer dezelfde map.</li>
     </ol>
     <p><b>Op een telefoon of een klein scherm.</b> Open je de pagina in een venster tot 720 px breed, dan zie je eerst een schermvullende melding: de pagina werkt het best op een groot scherm. Op een telefoon kun je in het menu van je browser een vinkje bij <i>Desktopsite</i> zetten (in Brave en Chrome onder ⋮); je ziet dan de volledige indeling, verkleind, en de melding blijft weg. Met <b>Bekijk de instructievideo's</b> (de knop die klaarstaat) open je dit venster bij <i>Videoinstructie</i>, om te zien hoe de pagina werkt zonder zelf iets in te voeren; na <i>Sluiten</i> staat de melding er nog. Met <b>Toch doorgaan</b> of <kbd>Esc</kbd> ga je verder in de indeling voor een smal scherm. De melding komt bij elke keer openen terug, omdat de pagina niets in de browser bewaart.</p>
-    <p class="note">Wil je eerst rondkijken? Kies <b>Voorbeeld bekijken</b>. Het voorbeeld laat alles zien: werkdruktaken, codes met notities en versies (bijvoorbeeld 482828), labels zonder notities (513240), en licenties die verlopen zijn, binnenkort verlopen of later verlopen. De voorbeeldnotities staan alleen in het geheugen. Met <i>Voorbeeld downloaden</i> krijg je hetzelfde voorbeeld als bestand <code>werkdruk.md</code>, om als begin van je eigen lijst in je map te zetten.</p>
+    <p class="note">Wil je eerst rondkijken? Onder het vak met de map staat op het beginscherm het vak <b>Demo</b>, met drie knoppen. Kies <b>Voorbeeld bekijken</b>. Het voorbeeld laat alles zien: werkdruktaken, codes met notities en versies (bijvoorbeeld 482828), labels zonder notities (513240), en licenties die verlopen zijn, binnenkort verlopen of later verlopen. De voorbeeldnotities staan alleen in het geheugen. Met <i>Voorbeeld downloaden</i> krijg je hetzelfde voorbeeld als bestand <code>werkdruk.md</code>, om als begin van je eigen lijst in je map te zetten. Met <b>Lege pagina</b> begin je zonder map op een lege takenlijst: alleen de kop <i>Mijn werktaken</i>, de regel die laat zien hoe je een taak schrijft, en de kop <i>Taken</i>. Je kunt meteen zelf taken typen en alle tabbladen proberen. Ook dat staat alleen in het geheugen: onder <i>Bron</i> staat <i>lege pagina</i> en <i>Wordt niet opgeslagen</i>. Wil je bewaren wat je hebt getypt, klik dan op <i>Niet opgeslagen · downloaden</i> in de balk (of druk op <kbd>Ctrl</kbd>+<kbd>S</kbd>): je krijgt <code>werkdruk.md</code>. Zet dat in een eigen map en kies die met <i>Bron → Map kiezen</i>; daarna slaat de pagina in die map op.</p>
   </section>
 
   <section id="h-balk">
@@ -4836,7 +4856,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <p>De tabbladen staan in de <b>zijbalk</b> links, gegroepeerd per werkgebied: <i>Overzicht</i> (Document, Mindmap, Tekstcontrole, en Totaaloverzicht en Bewerken als je die in Instellingen aanzet), <i>Werkdruk</i> (Jaar, Maand, Week, Dag, Taken), <i>Projecten</i> (Dossier, Licenties, Overgang), <i>Logboek</i> (Daginvoer, Historie) en <i>Over</i> (bovenaan de knop <i>Ondersteuning</i>, dan Release notes, met de nieuwste versie erachter, zoals <i>Release notes v189</i>, en daaronder de knop <i>Nieuwe versie?</i>). Elk tabblad heeft een icoontje. Zolang er nog geen bestand, map of het voorbeeld is geladen, zijn alleen Document (met het beginscherm) en Release notes te kiezen; de andere tabbladen staan er wel, maar zijn grijs. Daarna opent de pagina je starttabblad: Document, tenzij je bij Instellingen → Starttabblad een ander kiest. Tabbladen die je niet gebruikt, verberg je in Instellingen onder <i>Menu</i>, met een schakelaar per tabblad van Werkdruk, Projecten en Logboek; een groep zonder tabbladen verdwijnt dan met zijn naam. Totaaloverzicht en Bewerken staan standaard uit en hebben in Instellingen elk een eigen schakelaar (<i>Tabblad Totaaloverzicht</i>, <i>Tabblad Bewerken</i>). Een verborgen tabblad opent niet met zijn sneltoets, en is het je starttabblad, dan opent Document. Met <b>Inklappen</b> bovenaan maak je de zijbalk smal: dan zie je alleen de icoontjes, en wijs je een icoontje aan voor de naam; met <b>»</b> klap je hem weer uit. Die keuze wordt bewaard in instellingen.md. Op een smal scherm (tot 720 px breed, zoals een telefoon) is de zijbalk altijd eerst de smalle strook; met <b>»</b> bovenaan klap je hem uit, over de pagina heen, met de namen van de tabbladen erbij. Hij klapt weer in zodra je een tabblad kiest, ernaast klikt, op <kbd>Esc</kbd> drukt of op <i>Inklappen</i> klikt. Die stand wordt niet bewaard en verandert je keuze voor een breed scherm niet. In de zijbalk kies je met <kbd>↑</kbd> en <kbd>↓</kbd> het vorige of volgende tabblad; <kbd>←</kbd> en <kbd>→</kbd> bladeren in Maand, Week en Dag, ook als je net op het tabblad hebt geklikt. Bij Jaar tot en met Taken staan boven de samenvatting de jaarkeuze (‹ 2026 ›) en de knop <i>Verlof plannen</i>; de samenvatting zelf staat alleen bij die tabbladen.</p>
     <p>Bovenaan de groep <i>Over</i> staat de knop <b>Ondersteuning</b> (het vraagteken in een rondje; ingeklapt en op een telefoon alleen het pictogram). Hij opent dit venster, met bovenaan de instructievideo's en daaronder de uitleg van alle onderdelen; de toets <kbd>?</kbd> doet hetzelfde.</p>
     <p>Onder Release notes staat de knop <b>Nieuwe versie?</b> (de ronde pijl; ingeklapt en op een telefoon alleen het pictogram, wijs het aan voor de naam). Klik je erop, dan vraagt de pagina één keer bij GitHub op wat de nieuwste versie van Werkdruk in beeld is; zie <i>Je gegevens</i>. Tijdens het controleren staat er <i>Controleren…</i> en kun je niet nog eens klikken. Is er een nieuwere versie, dan verschijnt rechtsonder een ballonnetje, boven de andere, bijvoorbeeld <i>Nieuwe versie: v352 staat op GitHub; je gebruikt v350.</i>, met <b>Naar GitHub</b> (opent de pagina op GitHub in een nieuw tabblad) en <b>Sluiten</b>. Download het bestand daar en zet het zelf in de plaats van je huidige: de pagina werkt zichzelf niet bij. Heb je de nieuwste (of staat jouw versie nog niet op GitHub), dan zie je kort <i>Je gebruikt de nieuwste versie (v350).</i> Lukt het niet, dan zegt een melding waarom: geen verbinding of op deze werkplek geblokkeerd, te vaak gevraagd (GitHub geeft zonder aanmelden hooguit 60 antwoorden per uur per netwerk; probeer het over een uur opnieuw), een antwoord dat niet te lezen is, of geen antwoord binnen 8 seconden. Er is dan niets aan de hand: de pagina werkt gewoon verder.</p>
-    <p>Onderaan de zijbalk staat onder <b>Bron</b> waar je gegevens vandaan komen: de naam van het bestand (of <i>voorbeeld</i>), wanneer het voor het laatst is opgeslagen (of <i>Wordt niet opgeslagen</i>), en of wijzigingen van buitenaf vanzelf verschijnen (<i>Ververst automatisch</i>, met een gekleurde stip) of niet (<i>Niet automatisch ververst</i>, grijze stip). Het kaartje verschijnt zodra er iets is geladen. In de ingeklapte zijbalk en op een telefoon zie je alleen het pictogram met de stip; wijs het aan voor de volledige tekst. Heb je dezelfde map ook in een ander tabblad van dezelfde browser open, dan staat er <i>Ook open in een ander tabblad</i> en krijg je in beide tabbladen een melding. Werk dan bij voorkeur in één tabblad. De regel verdwijnt zodra je het andere tabblad sluit of daar een andere map kiest. De pagina ziet dit alleen binnen dezelfde browser: niet in een andere browser, een privévenster of op een andere computer. Twee mappen met dezelfde naam kan ze in een enkel geval voor dezelfde map aanzien.</p>
+    <p>Onderaan de zijbalk staat onder <b>Bron</b> waar je gegevens vandaan komen: de naam van het bestand (of <i>voorbeeld</i> of <i>lege pagina</i>), wanneer het voor het laatst is opgeslagen (of <i>Wordt niet opgeslagen</i>), en of wijzigingen van buitenaf vanzelf verschijnen (<i>Ververst automatisch</i>, met een gekleurde stip) of niet (<i>Niet automatisch ververst</i>, grijze stip). Het kaartje verschijnt zodra er iets is geladen. In de ingeklapte zijbalk en op een telefoon zie je alleen het pictogram met de stip; wijs het aan voor de volledige tekst. Heb je dezelfde map ook in een ander tabblad van dezelfde browser open, dan staat er <i>Ook open in een ander tabblad</i> en krijg je in beide tabbladen een melding. Werk dan bij voorkeur in één tabblad. De regel verdwijnt zodra je het andere tabblad sluit of daar een andere map kiest. De pagina ziet dit alleen binnen dezelfde browser: niet in een andere browser, een privévenster of op een andere computer. Twee mappen met dezelfde naam kan ze in een enkel geval voor dezelfde map aanzien.</p>
     <ul>
       <li><b>Jaar</b>: alle maanden als kalender, gekleurd naar drukte. Klik op een dag, een weeknummer of een maand voor details. Daaronder grafieken per maand en per week, <i>Ruimte en pieken</i> (de rustigste en drukste weken) en de tijd per categorie of per locatie.</li>
       <li><b>Maand</b>: de maand als kalender met per dag de geplande uren, en de taken van die maand. Met <i>‹ Vorige</i> en <i>Volgende ›</i>, of <kbd>←</kbd> en <kbd>→</kbd>, blader je; dat geldt ook voor Week en Dag.</li>
@@ -11349,9 +11369,9 @@ WIB.kern.document = (function () {
   let bwTimer = null, bwVuil = true;
 
   // alleen via downloaden te bewaren: een map die alleen gelezen kan worden (Firefox, Safari) of een los ingelezen bestand (v141)
-  function alleenDownload() { return !!bron && !kanSchrijven() && bron.via !== 'voorbeeld' && bron.via !== 'ingebouwd'; }
+  function alleenDownload() { return !!bron && !kanSchrijven() && bron.via !== 'voorbeeld' && bron.via !== 'leeg' && bron.via !== 'ingebouwd'; }
   // v296 (stap 9 van het plan): wat nog naar de map moet, houdt de gegevenslaag bij; een wijziging telt mee als ze alleen via
-  // downloaden te bewaren is (niet zonder bron, niet in het voorbeeld en niet bij de ingebouwde tekst)
+  // downloaden te bewaren is (niet zonder bron, niet in het voorbeeld, niet op de lege pagina (v374) en niet bij de ingebouwde tekst)
   WIB.gegevens.zetDownload({ telt: alleenDownload });
   function isIngebouwd() { return !!(bron && bron.soort === 'vast' && bron.naam === 'ingebouwde tekst'); }
   // v295: werkdruk.md in de map, of een los bestand dat de browser laat schrijven (de gegevenslaag schrijft het)
@@ -11426,7 +11446,10 @@ WIB.kern.document = (function () {
     toonOpgeslagen('Gedownload ' + new Date().toLocaleTimeString('nl-NL'));
     bwStatus.textContent = isIngebouwd()
       ? 'Gedownload als ' + naam + ' – de ingebouwde tekst kan niet worden opgeslagen; plak de inhoud in het blok ingebouwde-markdown onderaan het HTML-bestand'
+      : bron && bron.via === 'leeg' ? 'Gedownload als ' + naam + ' – zet het in een eigen map en kies die met Map kiezen'
       : 'Gedownload als ' + naam + ' – zet het over het oude bestand';
+    // v374: de lege pagina heeft geen map; zo kom je van de demo bij een eigen map
+    if (bron && bron.via === 'leeg') meld(naam + ' staat nu in je downloads. Zet het in een eigen map en kies die met Bron → Map kiezen; daarna slaat de pagina in die map op.');
     if (alleenDownload()) {
       meld(naam + ' staat nu in je downloads. Zet het over ' + naam + ' in je map; de pagina waarschuwt bij sluiten tot je de map opnieuw hebt ingelezen met deze versie erin.');
     }
@@ -12438,12 +12461,25 @@ WIB.kern.document = (function () {
       Promise.resolve(window.WIB.notities ? WIB.notities.voorbeeld() : null).then(meldNaUpdate);   // v349
     });
   }
-  // Opnieuw inladen kan pas als er iets is ingeladen (v143); bij het voorbeeld of de ingebouwde tekst valt er niets opnieuw te lezen
+  // v374: Lege pagina op het beginscherm (het vak Demo): zonder map beginnen met de begintekst die een nieuwe map krijgt
+  // (NIEUW_MD). Zoals het voorbeeld staat alles alleen in het geheugen; bewaren kan via downloaden.
+  function laadLeeg() {
+    return bevestigVervangen().then(function (ok) {
+      if (!ok) return;
+      if (hist.map) ontkoppelMap();
+      zetBron({ soort: 'vast', naam: 'lege pagina', via: 'leeg' });
+      opgeslagenLabel.hidden = false;
+      opgeslagenLabel.textContent = 'Wordt niet opgeslagen';
+      toon('lege pagina', NIEUW_MD);
+      meldNaUpdate();
+    });
+  }
+  // Opnieuw inladen kan pas als er iets is ingeladen (v143); bij het voorbeeld, de lege pagina (v374) of de ingebouwde tekst valt er niets opnieuw te lezen
   function werkHerlaadBij() {
-    const k = document.getElementById('bronherlaad'), kan = !!bron && bron.via !== 'voorbeeld' && bron.via !== 'ingebouwd';
+    const k = document.getElementById('bronherlaad'), kan = !!bron && bron.via !== 'voorbeeld' && bron.via !== 'leeg' && bron.via !== 'ingebouwd';
     k.disabled = !kan;
     k.title = kan ? (bron.soort === 'handle' ? 'werkdruk.md en instellingen.md opnieuw van schijf lezen' : 'Kies de map of het bestand opnieuw om de nieuwste versie in te laden')
-      : bron ? 'Het voorbeeld en de ingebouwde tekst komen niet van schijf' : 'Beschikbaar zodra er een map of bestand is ingeladen';
+      : bron ? (bron.via === 'leeg' ? 'De lege pagina komt niet van schijf' : 'Het voorbeeld en de ingebouwde tekst komen niet van schijf') : 'Beschikbaar zodra er een map of bestand is ingeladen';
   }
   function herlaad() {
     if (!bron) return;
@@ -12502,6 +12538,7 @@ WIB.kern.document = (function () {
   ['bronvoorbeeld', 'startvoorbeeld'].forEach(function (id) {
     document.getElementById(id).addEventListener('click', function () { if (window.WIB.werkdruk) laadVoorbeeld(WIB.werkdruk.voorbeeld()); });
   });
+  document.getElementById('startleeg').addEventListener('click', laadLeeg);
   if (kanMap) document.getElementById('hist-map').hidden = false;
 
   // Eén regel voor Historie en Daginvoer: laden vervangt de huidige inhoud; dat wordt bevestigd als er iets te verliezen is.
@@ -17429,7 +17466,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
   };
   const MD_NAME = 'werkdruk.md';
   // Waar de takenlijst vandaan komt: status 'loading' | 'ok' | 'failed' | 'idle'
-  // De bron van werkdruk.md, zoals het documentdeel die heeft ingeladen: via = 'map-fs' | 'map-ro' | 'bestand' | 'voorbeeld' | 'ingebouwd' (null = nog niets)
+  // De bron van werkdruk.md, zoals het documentdeel die heeft ingeladen: via = 'map-fs' | 'map-ro' | 'bestand' | 'voorbeeld' | 'leeg' (v374) | 'ingebouwd' (null = nog niets)
   const SRC = { via: null, name: '' };
   // Bestandssysteemtoegang (Chrome/Edge). Wordt uitgezet als de browser het op deze plek weigert.
   // Niet-opgeslagen bewerking van de takenlijst (null = geen)
@@ -18618,7 +18655,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     const filters = [['alle', 'Alle'], ['ok', 'Meegeteld'], ['onvolledig', 'Onvolledig'], ['uit', 'Uitgezet']].concat(counts.wanneer ? [['wanneer', 'Wanneer niet herkend']] : []);
     const nTemp = Object.keys(S.overrides).length + S.extra.length;
     let h = '<section class="panel"><div class="panel-head"><h2 class="tabkop">Taken</h2><p class="hint">Aanpassingen hier zijn tijdelijk, om te kijken wat het effect is. Ze verdwijnen bij opnieuw inladen. Wil je ze bewaren, pas dan de takenlijst aan via <button type="button" class="linkish" data-act="open-data">Takenlijst</button>.</p></div>' +
-      (nTemp ? '<div class="banner temp"><p>' + nTemp + (nTemp === 1 ? ' tijdelijke aanpassing' : ' tijdelijke aanpassingen') + ' ten opzichte van ' + (SRC.via === 'voorbeeld' ? 'het voorbeeld' : esc(SRC.name || MD_NAME)) + '.</p><button type="button" class="btn" data-act="reset-all-temp">Alles terugzetten</button></div>' : '') +
+      (nTemp ? '<div class="banner temp"><p>' + nTemp + (nTemp === 1 ? ' tijdelijke aanpassing' : ' tijdelijke aanpassingen') + ' ten opzichte van ' + (SRC.via === 'voorbeeld' ? 'het voorbeeld' : SRC.via === 'leeg' ? 'de lege pagina' : esc(SRC.name || MD_NAME)) + '.</p><button type="button" class="btn" data-act="reset-all-temp">Alles terugzetten</button></div>' : '') +
       '<div class="toolbar">' + (S.ui.q.trim() ? '<span class="counts">Zoekterm: <b>' + esc(S.ui.q.trim()) + '</b></span>' : '') +
       (urgentFilter() ? '<span class="counts"><b>Alleen urgente taken</b></span>' : '') +
       (LOCS.length ? '<select class="locfilter" data-fid="locfilter" data-act-change="locfilter" aria-label="Locatie"><option value="">Alle locaties</option>' +
@@ -19770,7 +19807,8 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     if (!startTabGedaan) { startTabGedaan = true; WIB.document.toonTab(tabUit(S.settings, S.settings.starttab) ? 'document' : S.settings.starttab); }
     if (!behoud) {
       const n = PARSED.tasks.length;
-      toast(n ? SRC.name + ' ingeladen: ' + n + (n === 1 ? ' werkdruktaak' : ' werkdruktaken') : 'In ' + SRC.name + ' zijn nog geen werkdruktaken herkend', true);
+      // v374: op de lege pagina staat nog geen taak; de melding zegt hoe je begint
+      toast(SRC.via === 'leeg' ? 'Lege pagina geopend: typ je eerste taak of klik op + Nieuwe taak. Er wordt niets opgeslagen.' : n ? SRC.name + ' ingeladen: ' + n + (n === 1 ? ' werkdruktaak' : ' werkdruktaken') : 'In ' + SRC.name + ' zijn nog geen werkdruktaken herkend', true);
     }
   }
   // Het concept (niet-opgeslagen tekst) is gedeeld met het tabblad Bewerken
