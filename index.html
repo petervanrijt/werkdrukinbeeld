@@ -2627,6 +2627,19 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v375</span> Wat je nog niet hebt opgeslagen, staat in een tijdelijk bestand in je map <span class="datum">10 dec 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>Valt de computer uit (of loopt de browser vast) terwijl er nog <i>Niet opgeslagen</i> staat, dan ben je je wijzigingen niet meer kwijt. Ongeveer een seconde na elke wijziging zet de pagina de hele niet-opgeslagen tekst in <code>werkdruk_niet_opgeslagen.md</code>, in je map naast werkdruk.md. Je hoeft er niets voor te doen.</li>
+      <li><code>werkdruk.md</code> zelf verandert pas als je opslaat, op elke manier die er al was (<kbd>Ctrl</kbd>+<kbd>S</kbd>, het label <i>Niet opgeslagen</i>, afvinken). Dan komt de tekst in werkdruk.md en gaat het tijdelijke bestand weg. Het gaat ook weg als je de wijzigingen weggooit, het bestand opnieuw inlaadt of een andere map kiest en doorgaat zonder opslaan.</li>
+      <li><span class="soort nieuw">nieuw</span>Staat het tijdelijke bestand er nog als je de map opent, dan vraagt de pagina of je de wijzigingen wilt terugzetten, met het moment waarop ze zijn bewaard. <i>Terugzetten</i> (ook <kbd>Esc</kbd> en <kbd>Enter</kbd>) zet ze terug als <i>Niet opgeslagen</i>; werkdruk.md verandert pas als je opslaat. <i>Weggooien</i> (rood) haalt het bestand weg. Is werkdruk.md daarna nog door een ander programma gewijzigd, dan zegt de vraag dat erbij. Staat in het bestand hetzelfde als in werkdruk.md, dan gaat het zonder vraag weg.</li>
+      <li><span class="soort nieuw">nieuw</span>Het notitievenster doet hetzelfde: wat je daar nog niet hebt opgeslagen, staat in <code>notities/123456_niet_opgeslagen.md</code>, naast de notitie. Na opslaan, of na sluiten met <i>Weggooien</i>, gaat het weg. Bij het openen van de map komt de vraag om terug te zetten na die over werkdruk.md; <i>Terugzetten</i> opent het notitievenster met die tekst als <i>Niet opgeslagen</i>. Staan er van meer codes zulke bestanden, dan komt de vraag voor de volgende zodra je die notitie opent. Het bestand telt nergens als notitie (Dossier, zoeken, Tekstcontrole).</li>
+      <li>Houd je de muis op <i>Niet opgeslagen</i> (in de balk of in het notitievenster), dan zie je hoe laat de wijzigingen zijn bewaard. Lukt het bewaren niet, dan zegt één melding dat; je tekst staat dan nog in de pagina en opslaan werkt zoals altijd.</li>
+      <li>Dit werkt alleen met een map waarin de pagina kan schrijven (Edge en Chrome). In Firefox en Safari, met een los bestand, het voorbeeld en de lege pagina kan de pagina nergens schrijven; daar verandert niets. De daginvoer, afvinken en de instellingen schreef de pagina altijd al direct weg.</li>
+      <li>De pagina maakt hiervoor geen verbinding en bewaart niets in de browser: de tijdelijke bestanden staan alleen in je eigen map.</li>
+      <li>Hulp bijgewerkt: <i>Bewerken en opslaan</i>, <i>De balk en de tabbladen</i> (Niet opgeslagen), <i>Notities per code</i> en de lijst met bestanden in je map.</li>
+      <li>Tests: dertien nieuwe, die falen op v374. Vijf in de kern (wanneer schrijven en weghalen, wat er bij het openen gebeurt, de tekst van de vraag, het moment in de tooltip, de naam van het bestand bij een notitie en dat het geen notitie is) en acht in de browser met een nagebootste map (bewaren na een wijziging, opslaan, weggooien, de vraag met Terugzetten en Weggooien, dezelfde map opnieuw kiezen, een mislukte schrijfactie, en hetzelfde voor het notitievenster met twee bestanden tegelijk).</li>
+      <li>De vastgelegde uitkomst van de gegevensacties (<code>tests/gouden/gegevens.json</code>) is opnieuw vastgelegd, omdat een andere uitkomst hier de bedoeling is: in de zes scenario's die eindigen met niet-opgeslagen tekst (opslaan mislukt of geannuleerd, een volgnummer ingevoegd, een notitie niet opgeslagen) staat nu het tijdelijke bestand in de map. Dat zijn 18 toevoegingen; verder is er geen enkel verschil met de vorige vastlegging.</li>
+      <li>Handmatige actie: geen. Zie je <code>werkdruk_niet_opgeslagen.md</code> in je map, laat het dan staan: de pagina ruimt het zelf op.</li>
+    </ul></div>
     <div class="release"><h2><span class="versie">v374</span> Een vak Demo op het beginscherm, met Lege pagina <span class="datum">7 dec 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>Op het beginscherm staat onder het vak <i>Kies de map met je werkdrukbestanden</i> een eigen vak <b>Demo</b>, met drie knoppen: <i>Voorbeeld bekijken</i>, <i>Voorbeeld downloaden</i> en <i>Lege pagina</i>. De eerste twee stonden tot v373 in de rij naast <i>Map kiezen</i> en <i>Los bestand kiezen</i> en werken zoals voorheen.</li>
       <li><span class="soort nieuw">nieuw</span><b>Lege pagina</b> is nieuw: je begint zonder map op een lege takenlijst, met dezelfde begintekst die een nieuwe map krijgt (de kop <i>Mijn werktaken</i>, de opzetregel en de kop <i>Taken</i>). Je kunt meteen zelf taken typen en alle tabbladen proberen. Er wordt niets opgeslagen: onder <i>Bron</i> staat <i>lege pagina</i> en <i>Wordt niet opgeslagen</i>.</li>
@@ -4845,7 +4858,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><b>Alleen urgent</b>: alleen de urgente items tonen, in Document, Mindmap, Bewerken (in de opgemaakte weergave rechts; de tekst links blijft volledig), Totaaloverzicht, Maand, Week en Dag (in de lijsten met taken; de kalender, de uren en de kleuren blijven gelden voor al je taken) en Taken. Een afgevinkte taak telt niet als urgent. In Tekstcontrole, Jaar, Dossier, Licenties, Overgang, Daginvoer, Historie en Release notes zijn geen urgente items: daar is de knop grijs, maar je ziet wel of het filter aan staat. De stand wordt bewaard in <code>instellingen.md</code>: open je de map opnieuw, dan staat de knop zoals je hem achterliet. Beschikbaar zodra er een bestand, map of het voorbeeld is geladen.</li>
       <li><b>n secties gewijzigd</b>: verschijnt als een ander programma werkdruk.md heeft gewijzigd; een klik springt naar de volgende gewijzigde sectie.</li>
       <li><b>Instellingen</b> (het pictogram met schuifjes, rechtsboven direct na <b>◐</b>): de instellingen staan in groepen. Elke wijziging wordt meteen bewaard. Je ziet dat aan de melding <i>Opgeslagen</i> met de tijd, in de kop van het venster naast de titel; zonder map staat er <i>Bijgewerkt (alleen in geheugen)</i>. Sluit je het venster, dan staat dezelfde melding nog even in de balk. <i>Werktijd en verlof</i>: uren per werkdag, parttimedag, verlof per jaar, wat er gebeurt met taken in je verlof, en vanaf welk percentage het krap is (met de schuif, of typ het getal). <i>Uiterlijk</i>: weergave, stijl, starttabblad en <i>Herkende tijd in taken</i> (hoe Document laat zien wat de pagina als tijd leest). <i>Tabbladen en menu</i>: de tabbladen Bewerken en Totaaloverzicht, en welke tabbladen je in de zijbalk ziet. <i>Notities en codes</i>: notities bewerken zoals in Document, de grootte van het notitievenster (breedte en hoogte in procenten van het browservenster, van 50 tot en met 99; leeg is de standaard: 96% breed tot hooguit 1280 px, en 90% hoog), de codes voor notities en het volgnummer. <i>Controles en updates</i>: <i>Tekstcontrole na een update</i> (of Tekstcontrole de soort <i>Na een update</i> naloopt; heb je op <i>Nagelopen</i> geklikt, dan staat daaronder tot en met welke versie, met de knop <i>Alles weer tonen</i>) en <i>Bij het openen controleren op een nieuwe versie</i> (standaard uit, zie <i>Je gegevens</i>). Daarna <i>Historie</i>, <i>Soort werk</i> en <i>Feestdagen</i>; dit alles geldt voor elk jaar. Het blok <i>Alleen voor 2026</i> (met pijltjes voor een ander jaar) bevat geboorteverlof en eigen feestdagen van dat jaar. Links staat een lijst met de groepen, die blijft staan terwijl je schuift (op een smal scherm een rij knoppen bovenaan): klik op een groep om erheen te springen; de groep waarin je bent, is gemarkeerd. Een schakelaar staat naast zijn naam. Bij elke instelling staat één korte zin uitleg; de rest klap je open met <i>Meer uitleg</i>. Met het zoekveld bovenaan het venster vind je een instelling op haar naam, op een woord uit de uitleg (ook achter <i>Meer uitleg</i>, dat dan openklapt) of op de naam van een groep; groepen zonder treffer verdwijnen, ook uit de lijst links. Esc in het zoekveld maakt het leeg; nog een keer Esc sluit het venster. Terwijl je typt, rekent de pagina pas na een korte pauze opnieuw; kies je een waarde of sluit je het venster, dan meteen. Elke wijziging gaat direct naar instellingen.md; <i>Klaar</i> sluit het venster. Helemaal onderaan, in het blok <i>Wissen</i>, staat <i>Instellingen en verlof wissen</i>: dat zet alle instellingen terug naar de standaard en wist je verlofplanning, eigen feestdagen en geboorteverlof van alle jaren. werkdruk.md, je notities, de historie en de teller van het volgnummer blijven staan. De pagina vraagt het eerst in een apart venster; de focus staat dan op <i>Annuleren</i>, en Esc annuleert ook.</li>
-      <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd.</li>
+      <li><b>Niet opgeslagen</b> (oranje): er zijn wijzigingen in werkdruk.md die nog niet in het bestand staan; klik erop om op te slaan. Na een opslagactie staat er kort <i>Opgeslagen</i> met de tijd. Met een map waarin de pagina kan schrijven, staan je wijzigingen intussen in <code>werkdruk_niet_opgeslagen.md</code>, zodat je ze niet kwijtraakt als de computer uitvalt (zie <i>Bewerken en opslaan</i>); houd de muis op het label om te zien wanneer ze zijn bewaard.</li>
       <li><b>Vergrootglas</b> (<kbd>Ctrl</kbd>+<kbd>K</kbd>): zoeken in alles, zie <i>Zoeken in alles</i>.</li>
       <li><b>Uitloggen</b> (het pictogram met de pijl naar buiten, helemaal rechts, na Instellingen): laadt de pagina opnieuw, zodat je opnieuw begint en een andere map of een ander bestand kunt kiezen. De toegang tot de huidige map vervalt dan. Heb je nog wijzigingen die niet zijn opgeslagen, dan vraagt de browser eerst of je de pagina wilt verlaten; kies dan <i>Annuleren</i> en sla eerst op.</li>
       <li><b>Stijl</b> en <b>◐</b>: de stijl van de pagina, en licht of donker. De hulp opende je tot v359 met <b>?</b> op deze plek; die staat nu als <b>Ondersteuning</b> in de zijbalk.</li>
@@ -5074,6 +5087,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <p>Maak je werkdruk.md met je eigen opslag leeg of bijna leeg (er verdwijnen meer dan 20 regels met tekst en er blijft minder dan een vijfde over), dan vraagt de pagina eerst of je dat echt wilt opslaan; de knop Annuleren staat voorop. Met <i>Toch opslaan</i> sla je het op; wat er stond, vind je terug in het tabblad Historie. Met <i>Annuleren</i> (of <kbd>Esc</kbd>) wordt er niets opgeslagen en blijft je tekst in de pagina, met <i>Niet opgeslagen</i> in de balk; bij de volgende keer opslaan vraagt de pagina het opnieuw. Afvinken, Code omzetten en Naar een nieuw jaar vragen dit niet.</p>
     <p>Rechts kies je wat je naast de tekst ziet: <b>Opgemaakt</b> (de tekst zoals in het tabblad Document, met werkdruk- en notitielabels; het werkdruklabel toont hier de frequentie en de uren per keer, zonder de uren per jaar; een groene streep bij taken die meetellen en een oranje bij onvolledige; een werkdruklabel springt naar die regel in de tekst), <b>Controle</b> (de tabel "Zo wordt het gelezen" met frequentie, uren en uren per jaar per taak) of <b>Beide</b>. Boven de tekst staat de opzet van een werkdruktaak; staat je cursor op een taak, dan licht het onderdeel op waarin je typt, en kleuren ontbrekende onderdelen rood. Klik op een taak in de tabel of de opmaak om ernaartoe te springen; dubbelklik op een rij in de tabel om de taak te bewerken. Je keuze blijft staan tot je zelf een andere kiest. De link <i>Hoe schrijf ik een taak?</i> rechts boven de tekst opent het hulponderdeel over de opzet van een taak. Met <i>Wijzigingen weggooien</i> in de werkbalk zet je de tekst terug naar wat er in het bestand staat.</p>
     <p>Opslaan doe je met <kbd>Ctrl</kbd>+<kbd>S</kbd> of door op het oranje label <i>Niet opgeslagen</i> in de balk te klikken. In Edge en Chrome schrijft de pagina direct in het bestand; de browser vraagt één keer per sessie om toestemming. In Firefox en Safari downloadt diezelfde opslagactie het bestand: zet het gedownloade bestand dan zelf over het oude. Zolang er iets niet is opgeslagen, staat <i>Niet opgeslagen</i> in de balk en waarschuwt de browser bij het sluiten.</p>
+    <p><b>Wat je nog niet hebt opgeslagen, raak je niet kwijt als de computer uitvalt.</b> Ongeveer een seconde na elke wijziging zet de pagina de hele niet-opgeslagen tekst in <code>werkdruk_niet_opgeslagen.md</code>, in je map naast werkdruk.md. Je hoeft er niets voor te doen; of het gelukt is, zie je als je de muis op <i>Niet opgeslagen</i> houdt. <code>werkdruk.md</code> zelf verandert pas als je opslaat; dan komt de tekst erin en gaat het tijdelijke bestand weg. Dat gebeurt ook als je de wijzigingen weggooit of het bestand opnieuw inlaadt. Is de pagina gesloten zonder op te slaan (de stroom viel uit, de browser liep vast, of je sloot het tabblad toch), dan staat het bestand er nog. Open je de map daarna, dan vraagt de pagina of je de wijzigingen wilt terugzetten. <i>Terugzetten</i> (ook <kbd>Esc</kbd> en <kbd>Enter</kbd>) zet ze terug als <i>Niet opgeslagen</i>: je kijkt ze na en slaat op, of je gooit ze alsnog weg met <i>Wijzigingen weggooien</i> in Document. <i>Weggooien</i> haalt het bestand weg en laat werkdruk.md zoals het is. Is werkdruk.md na het bewaren nog door een ander programma gewijzigd, dan zegt de vraag dat erbij. Dit werkt alleen met een map waarin de pagina kan schrijven (Edge en Chrome); in Firefox en Safari, met een los bestand, het voorbeeld en de lege pagina kan de pagina nergens schrijven en blijft opslaan of downloaden de enige manier om iets te bewaren. De daginvoer, afvinken en de instellingen schrijft de pagina altijd al direct weg.</p>
     <p>Wijzigt een ander programma het bestand terwijl hier nog niet-opgeslagen wijzigingen staan, dan kies je of je je eigen wijzigingen houdt (bij opslaan overschrijf je dan de schijf) of de versie van schijf laadt. Maakt een ander programma het bestand leeg, dan vraagt de pagina na een paar seconden wat je wilt: je tekst houden (met <kbd>Ctrl</kbd>+<kbd>S</kbd> zet je hem terug in het bestand) of het lege bestand laden.</p>
     <p>Na elke opslagactie kleurt de balk kort groen: <i>Opgeslagen</i> betekent dat het bestand op je schijf is bijgewerkt, <i>Gedownload</i> dat er een bestand in je downloadmap staat, en <i>Bijgewerkt (alleen in geheugen)</i> dat de wijziging nog in geen enkel bestand staat, omdat er geen map is gekozen.</p>
   </section>
@@ -5116,6 +5130,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li>Een bijlage open je met <kbd>Ctrl</kbd>+klik (op een Mac <kbd>Cmd</kbd>+klik) op de link in je notities, of met een gewone klik in het tabblad Dossier. Het bestand opent in een nieuw tabblad; wat de browser niet zelf kan tonen, biedt hij aan als download. De link is een pad vanaf de plek van het HTML-bestand. Hij werkt dus als het bestand van de pagina (<code>index.html</code>, tot v358 <code>werkdruk-in-beeld.html</code>) in je gegevensmap staat, naast werkdruk.md. Staat het HTML-bestand ergens anders, dan staat de bijlage wel in de map, maar opent de link niet.</li>
       <li><i>Dossier</i> sluit het venster en toont alles over deze code in het tabblad Dossier (heb je nog niet opgeslagen, dan vraagt de pagina eerst of je dat wilt weggooien).</li>
       <li>Opslaan met de knop, met <kbd>Ctrl</kbd>+<kbd>S</kbd> of met een klik op het oranje label <i>Niet opgeslagen · opslaan</i> bovenaan, dat net als in de balk verschijnt zodra je iets wijzigt; dat slaat alleen de notities op, niet werkdruk.md. <kbd>Esc</kbd> sluit; heb je nog niet opgeslagen, dan vraagt de pagina eerst of je dat wilt weggooien. Sluit je het venster terwijl het opslaan nog loopt (dat merk je alleen op een trage schijf), dan wacht het venster tot het opslaan klaar is en sluit het daarna vanzelf, zonder vraag; zolang het wacht, staat er <i>Opslaan… het venster sluit daarna</i>. Mislukt het opslaan, dan blijft het venster open met de melding en kun je het opnieuw proberen.</li>
+      <li>Wat je in het notitievenster nog niet hebt opgeslagen, raak je niet kwijt als de computer uitvalt: ongeveer een seconde na elke wijziging staat de hele tekst in <code>notities/123456_niet_opgeslagen.md</code>, naast de notitie (alleen met een map waarin de pagina kan schrijven). De notitie zelf verandert pas als je opslaat; dan gaat het tijdelijke bestand weg, net als wanneer je sluit en voor weggooien kiest. Staat het er nog als je de map opent, dan vraagt de pagina of je de notities wilt terugzetten: <i>Terugzetten</i> opent het notitievenster met die tekst als <i>Niet opgeslagen</i>, <i>Weggooien</i> haalt het bestand weg. Staan er van meer codes zulke bestanden, dan komt de vraag voor de volgende zodra je die notitie opent. Het bestand telt niet als notitie: het staat niet in het Dossier, de zoekresultaten of de Tekstcontrole.</li>
       <li>Wijzigt een ander programma het notitiebestand, dan neemt het venster dat over zolang je zelf niets hebt gewijzigd. Heb je wel iets gewijzigd, dan vraagt het venster bij opslaan of je toch wilt opslaan; doe je dat, dan komt de andere versie eerst bij de versies, zodat je hem kunt bekijken en terugzetten. Kan een notitiebestand niet worden gelezen (bijvoorbeeld omdat de browser geen toestemming meer heeft voor de map), dan opent het venster niet en zie je een melding. Zo kan er nooit een leeg venster over je bestaande notities heen worden opgeslagen.</li>
     </ul>
     <h4>Bestanden en versies</h4>
@@ -5308,6 +5323,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
       <li><code>instellingen.md</code>: je uren per werkdag, parttimedag, verlof, geboorteverlof, feestdagen, verlofplanning, thema, stijl, starttabblad, de zijbalk (in- of uitgeklapt), de weergave van herkende tijd in taken, het vastleggen van externe wijzigingen, en de codes voor notities met het volgnummer. De pagina schrijft erin zodra je iets wijzigt. Lukt dat niet, dan zie je een melding, probeert de pagina het om de paar seconden opnieuw en waarschuwt ze als je de pagina sluit voordat het gelukt is. Het is gewone tekst; pas je het met de hand aan, dan neemt de pagina dat meteen of binnen enkele seconden over. Pas je in Instellingen iets aan terwijl het bestand intussen buiten de pagina is gewijzigd, dan vraagt de pagina wat je wilt: <i>Mijn tekst opslaan</i> (je instellingen zoals ze in de pagina staan, met de eigen aantekeningen zoals de pagina ze het laatst las), <i>instellingen.md van schijf laden</i> (je aanpassing vervalt) of <i>Annuleren</i> (er wordt niets geschreven; je aanpassing blijft in de pagina, bovenaan het venster Instellingen staat dat ze nog niet in instellingen.md staat, de pagina waarschuwt als je haar sluit en vraagt het opnieuw bij je volgende aanpassing). Is het bestand buiten de pagina leeg gemaakt, dan schrijft de pagina je instellingen er zonder vraag weer in. Je kunt er ook eigen aantekeningen in zetten: een regel die de pagina niet gebruikt, blijft bij het opslaan onder dezelfde kop staan, en een eigen kop met tekst komt onderaan. Regels die de pagina wel gebruikt (zoals <code>- Uren per werkdag: 9</code>) schrijft ze zelf opnieuw, met de waarde uit Instellingen.</li>
       <li><code>werkdruk_historie.md</code>, <code>instellingen_historie.md</code> en <code>daginvoer.md</code>: zie Historie en Daginvoer. Lukt het schrijven niet, dan gaat het zoals bij instellingen.md: een melding, om de paar seconden een nieuwe poging, en een waarschuwing als je de pagina sluit voordat het gelukt is.</li>
       <li>De map <code>notities</code> met per code <code>123456.md</code> (de notities) en <code>123456_versies.md</code> (alle opgeslagen versies), en <code>notities_historie.md</code> met de verschillen: zie Notities per code.</li>
+      <li><code>werkdruk_niet_opgeslagen.md</code> en <code>notities/123456_niet_opgeslagen.md</code>: tijdelijke bestanden met wat je nog niet hebt opgeslagen. Ze staan er alleen zolang er iets niet is opgeslagen en gaan weg zodra je opslaat of je wijzigingen weggooit; zie <i>Bewerken en opslaan</i> en <i>Notities per code</i>. Je hoeft er zelf niets mee te doen.</li>
       <li>De map <code>hoofdmap</code>: kopieën van bestanden die je naar het tabblad Document sleept, met een link in werkdruk.md: zie Document en mindmap. De pagina maakt de map pas als er een bestand in komt, schrijft er alleen nieuwe bestanden in (ze overschrijft nooit iets) en leest of controleert er verder niets in.</li>
     </ul>
     <p>Kan een bestand in de map niet worden gelezen (bijvoorbeeld zonder toestemming, of omdat een ander programma het bezet houdt), dan opent de pagina de map niet en schrijft ze er niets in; ze maakt alleen een nieuw bestand als het echt ontbreekt. Alle bestanden zijn UTF-8. Zet een programma een BOM vooraan een bestand (een onzichtbaar teken dat sommige Windows-programma's toevoegen), dan leest de pagina het bestand gewoon en blijft de BOM staan. Is een bestand anders opgeslagen, bijvoorbeeld als ANSI door Kladblok of als UTF-16, dan leest en schrijft de pagina het niet: zo gaan letters als é en ë niet verloren. Je ziet dan een melding met de naam van het bestand. Open het in Kladblok, kies Opslaan als, zet Codering op UTF-8 en sla op; kies daarna de map opnieuw. Na het openen van de map kijkt de pagina ook stil of ze elk bestand heelhuids kan bewaren. Vindt ze een bestand dat halverwege lijkt afgebroken, of waaruit ze bij je eerste wijziging tekst zou laten vallen, dan krijg je één melding en zie je in het tabblad Tekstcontrole welk bestand het is en op welke regel. De pagina verandert zo'n bestand niet vanzelf: je herstelt het zelf in een teksteditor. Elk bestand houdt zijn eigen regeleinden en zijn BOM, ook als de pagina erin schrijft: Windows-regeleinden (CRLF), gewone regeleinden (LF) en die van een oude Mac (alleen CR) blijven zoals ze zijn. Een regel die de pagina toevoegt, krijgt het regeleinde dat in dat bestand het meest voorkomt; staan er twee soorten door elkaar, dan houdt elke regel die er al stond zijn eigen regeleinde. Een nieuw bestand krijgt gewone regeleinden en geen BOM; de kopie bij Naar een nieuw jaar, een notitie die je met Code omzetten een andere code geeft en een archief krijgen de regeleinden van het origineel. Bij Laden (daginvoer of historie) komt het gekozen bestand erin zoals het is. Zet een ander programma alleen de regeleinden of de BOM van een bestand om, dan telt dat niet als wijziging: de pagina meldt en vraagt niets, en schrijft daarna in de nieuwe vorm. Aan de tekst zelf verandert niets. De pagina bewaart niets in de browser: geen cookies, geen browseropslag, ook niet welke map je koos; daarom kies je de map elke keer opnieuw. Wel opent het kiesvenster van Chrome en Edge meestal in de map van de vorige keer: dat onthoudt de browser zelf, de pagina kan er niet bij. Van je bestanden wordt niets verstuurd. Een ingebouwde beveiligingsregel verbiedt de pagina om iets op te halen of te versturen, op één adres na: de vraag naar de nieuwste versie bij GitHub (hieronder). Links die je zelf aanklikt, openen een website.</p>
@@ -10504,7 +10520,47 @@ WIB.kern.document = (function () {
     key = String(key || '');
     return /^[A-Za-z]$/.test(key) && key !== 'n' && key !== 'N' ? key.toLowerCase() : key;
   }
-  return { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, sneltoetsLetter, mmStanden, mmAfwijkingen, inline, reKenmerk, wisselUrgent, wisselUrgentBlok, wisselUrgentBijRegel, blokken, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, historieOpbouw, historieSamen, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, voegDaginvoerSamen, zonderVermelding, platFilter, totaalIndeling, stelSamen, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, takDikte };
+  /* ---------- v375: niet-opgeslagen wijzigingen in werkdruk.md bewaren in de map ----------
+     Zolang er iets niet is opgeslagen, staat de hele niet-opgeslagen tekst in CONCEPT_PAD, naast werkdruk.md. Na opslaan (of
+     weggooien) gaat dat bestand weg. Vindt de pagina het bij het openen van de map, dan is de vorige keer afgesloten zonder
+     op te slaan (bijvoorbeeld door een stroomuitval), en vraagt ze of de wijzigingen terug moeten. Het schermdeel schrijft,
+     leest en verwijdert het bestand via de gegevenslaag; hier staan de beslissingen. */
+  const CONCEPT_PAD = 'werkdruk_niet_opgeslagen.md';
+  function conceptLf(t) { return String(t === null || t === undefined ? '' : t).replace(/\r\n?/g, '\n'); }
+  // Wat moet er met het bestand gebeuren? s: { kan: de pagina kan in de map schrijven en werkdruk.md komt uit die map,
+  // nietOpgeslagen, tekst: de niet-opgeslagen tekst, staat: er staat een bestand (voor zover de pagina weet), bewaard: de tekst
+  // die er het laatst in is gezet (null: onbekend, of het schrijven mislukte) }. Geeft 'schrijf', 'weg' of 'niets'.
+  function conceptStap(s) {
+    if (!s.nietOpgeslagen) return s.staat ? 'weg' : 'niets';
+    if (!s.kan) return 'niets';
+    return s.staat && typeof s.bewaard === 'string' && conceptLf(s.bewaard) === conceptLf(s.tekst) ? 'niets' : 'schrijf';
+  }
+  // Bij het openen van de map. concept: de tekst van het bestand, of null als het er niet is; schijf: de tekst van werkdruk.md.
+  // 'geen' (er is geen bestand), 'weg' (er staat niets in, of hetzelfde als in werkdruk.md: het kan weg) of 'vraag'.
+  function conceptBijOpenen(concept, schijf) {
+    if (concept === null || concept === undefined) return 'geen';
+    const c = conceptLf(concept);
+    return !c.trim() || c === conceptLf(schijf) ? 'weg' : 'vraag';
+  }
+  // wanneer de wijzigingen zijn bewaard, voor de tooltip van het label Niet opgeslagen: 'om 16:42:10' (vandaag) of
+  // 'op 9 dec 2026, 16:42' (een eerdere dag: wat na het openen van de map is teruggezet)
+  function conceptMoment(d, nu) {
+    const vandaag = d.getFullYear() === nu.getFullYear() && d.getMonth() === nu.getMonth() && d.getDate() === nu.getDate();
+    return vandaag ? 'om ' + d.toLocaleTimeString('nl-NL') : 'op ' + d.toLocaleString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+  // De vraag bij het openen (voor WIB.vraag). o: { naam: werkdruk.md, bewaard: wanneer het bestand is geschreven (als tekst;
+  // '' = onbekend), later: wanneer werkdruk.md daarna nog is gewijzigd (als tekst; '' = niet), waar (v375): waar de tekst
+  // terugkomt ('de pagina'; voor een notitie 'het notitievenster') }. Weggooien is de rode knop (ja);
+  // Terugzetten (nee) heeft de focus en is ook Escape: zo gaat er zonder een bewuste klik niets verloren.
+  function conceptVraag(o) {
+    o = o || {};
+    const naam = o.naam || 'werkdruk.md';
+    return { titel: 'Niet-opgeslagen wijzigingen gevonden', ja: 'Weggooien', nee: 'Terugzetten', gevaarlijk: true,
+      tekst: 'In de map staan wijzigingen in ' + naam + ' die de vorige keer niet zijn opgeslagen' + (o.bewaard ? ' (bewaard op ' + o.bewaard + ')' : '') +
+        '. Wil je ze terugzetten? Ze staan dan weer als Niet opgeslagen in ' + (o.waar || 'de pagina') + '; ' + naam + ' verandert pas als je opslaat.' +
+        (o.later ? ' Let op: ' + naam + ' is daarna nog gewijzigd (' + o.later + '). Sla je de teruggezette tekst op, dan vervalt die latere wijziging.' : '') };
+  }
+  return { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, sneltoetsLetter, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, mmStanden, mmAfwijkingen, inline, reKenmerk, wisselUrgent, wisselUrgentBlok, wisselUrgentBijRegel, blokken, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, historieOpbouw, historieSamen, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, voegDaginvoerSamen, zonderVermelding, platFilter, totaalIndeling, stelSamen, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, takDikte };
 })();
 </script>
 <script data-deel="document">
@@ -10520,7 +10576,7 @@ WIB.kern.document = (function () {
 
   const escapeHtml = WIB.hulp.esc;
   // de DOM-vrije logica (markdown, regels, historie, daginvoer) staat sinds v108 in WIB.kern.document
-  const { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, inline, reKenmerk, wisselUrgentBlok, wisselUrgentBijRegel, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, zonderVermelding, platFilter, totaalIndeling, stelSamen, takDikte, mmStanden, mmAfwijkingen, sneltoetsLetter } = WIB.kern.document;
+  const { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, inline, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, reKenmerk, wisselUrgentBlok, wisselUrgentBijRegel, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, zonderVermelding, platFilter, totaalIndeling, stelSamen, takDikte, mmStanden, mmAfwijkingen, sneltoetsLetter } = WIB.kern.document;
 
   /* ---------- Interface ---------- */
 
@@ -11360,7 +11416,7 @@ WIB.kern.document = (function () {
     if (!nietOpgeslagen) return Promise.resolve(true);
     return WIB.vraag({ titel: 'Niet-opgeslagen wijzigingen', tekst: 'Er zijn wijzigingen die nog niet zijn opgeslagen. Die gaan verloren als je een ander bestand opent. Doorgaan?', ja: 'Doorgaan zonder opslaan', gevaarlijk: true });
   }
-  function bijwerkOpslagstatus() { zetNietOpgeslagen(nietOpSchijf || editorVuil()); docStatusBij(); if (window.WIB.werkdruk) WIB.werkdruk.conceptGewijzigd(); }
+  function bijwerkOpslagstatus() { zetNietOpgeslagen(nietOpSchijf || editorVuil()); docStatusBij(); if (window.WIB.werkdruk) WIB.werkdruk.conceptGewijzigd(); planConcept(); }
   const opslagLabel = document.getElementById('opslaglabel');
   const bwTekst = document.getElementById('mdInput');
   const bwNummers = document.getElementById('bw-nummers');
@@ -11386,14 +11442,103 @@ WIB.kern.document = (function () {
     label.hidden = false; label.textContent = tekst; label.classList.toggle('info', info);
     pulsTimer = setTimeout(function () { balk.classList.remove('opgeslagen-puls'); label.hidden = true; label.classList.remove('info'); }, info ? 4000 : ms || 800); // 0,8 s groen + 0,4 s vervagen
   }
+  // de tooltip van het label Niet opgeslagen (v375: met wanneer de wijzigingen in de map zijn bewaard, zie conceptUitleg)
+  function opslagTitel() {
+    return opslagFout && kanSchrijven() ? 'Opslaan mislukt: ' + opslagFout + '. Klik of druk op Ctrl+S om het opnieuw te proberen.' : isIngebouwd() ? 'De ingebouwde tekst kan niet worden opgeslagen. Download de tekst en plak die in het blok ingebouwde-markdown onderaan het HTML-bestand.' : 'Er zijn wijzigingen die nog niet in het bestand staan (Ctrl+S)' + conceptUitleg();
+  }
   function zetNietOpgeslagen(vlag) {
     nietOpgeslagen = vlag;
     opslagLabel.hidden = !vlag;
     document.querySelector('.balk').classList.toggle('let-op', vlag);
     opslagLabel.textContent = kanSchrijven() ? 'Niet opgeslagen · opslaan' : 'Niet opgeslagen · downloaden';
-    opslagLabel.title = opslagFout && kanSchrijven() ? 'Opslaan mislukt: ' + opslagFout + '. Klik of druk op Ctrl+S om het opnieuw te proberen.' : isIngebouwd() ? 'De ingebouwde tekst kan niet worden opgeslagen. Download de tekst en plak die in het blok ingebouwde-markdown onderaan het HTML-bestand.' : 'Er zijn wijzigingen die nog niet in het bestand staan (Ctrl+S)';
+    opslagLabel.title = opslagTitel();
     bwStatus.classList.toggle('vuil', vlag);
     if (vlag) bwStatus.textContent = kanSchrijven() ? 'Niet opgeslagen' : isIngebouwd() ? 'Niet opgeslagen: de ingebouwde tekst kan niet worden opgeslagen; download de tekst en plak die in het HTML-blok' : 'Niet opgeslagen (geen schrijftoegang: Ctrl+S of het label in de balk downloadt het bestand)';
+  }
+  /* ---------- v375: niet-opgeslagen wijzigingen bewaren in de map (werkdruk_niet_opgeslagen.md) ----------
+     Kort na elke wijziging (CONCEPT_WACHT) schrijft de pagina de hele niet-opgeslagen tekst naar CONCEPT_PAD in de map, naast
+     werkdruk.md; werkdruk.md zelf verandert pas als je opslaat. Na opslaan, weggooien of opnieuw inladen is er niets meer
+     niet opgeslagen en gaat het bestand weg. Valt de computer uit, dan blijft het staan, en vraagt de pagina bij het openen
+     van de map of de wijzigingen terug moeten (herstelConcept). Alleen met werkdruk.md uit een map waarin de pagina kan
+     schrijven (Edge en Chrome); de beslissingen staan in de kern (conceptStap, conceptBijOpenen, conceptVraag), het lezen,
+     schrijven en verwijderen loopt via de gegevenslaag.
+     conceptBestand: het bestand zoals de pagina het kent ({ opslag, bewaard: de tekst die erin staat of null, tijd: wanneer
+     het is geschreven of null }); null = er staat er geen. conceptBezet: de controle bij het openen loopt nog (of de vraag staat
+     open): dan wordt er niet geschreven, zodat wat er van de vorige keer staat niet wordt overschreven. */
+  const CONCEPT_WACHT = 1000;
+  let conceptTimer = null, conceptBestand = null, conceptBezet = false;
+  function conceptKan() { return !!bron && bron.via === 'map-fs' && kanSchrijven() && bron.opslag.soort === 'map' && bron.opslag === WIB.gegevens.actieveOpslag(); }
+  function conceptTekst() { return editorVuil() ? bwTekst.value : (laatsteTekst || ''); }
+  // voor de tooltip van het label Niet opgeslagen: staat de tekst van nu in het bestand?
+  function conceptUitleg() {
+    const f = conceptBestand;
+    return f && f.tijd && bron && f.opslag === bron.opslag ? '. Ze zijn ' + conceptMoment(f.tijd, new Date()) + ' bewaard in ' + CONCEPT_PAD + ', zodat je ze niet kwijtraakt als de computer uitvalt' : '';
+  }
+  function planConcept() {
+    clearTimeout(conceptTimer); conceptTimer = null;
+    if (conceptBezet) return;
+    const stap = conceptStap({ kan: conceptKan(), nietOpgeslagen: nietOpgeslagen, tekst: conceptTekst(), staat: !!conceptBestand,
+      bewaard: conceptBestand && bron && conceptBestand.opslag === bron.opslag ? conceptBestand.bewaard : null });
+    if (stap === 'weg') conceptWeg();
+    else if (stap === 'schrijf') conceptTimer = setTimeout(schrijfConcept, CONCEPT_WACHT);
+  }
+  function schrijfConcept() {
+    conceptTimer = null;
+    if (conceptBezet || !nietOpgeslagen || !conceptKan()) return;
+    const opslag = bron.opslag, tekst = conceptTekst();
+    if (conceptBestand && conceptBestand.opslag !== opslag) conceptWeg();   // van een vorige map
+    if (conceptBestand && conceptBestand.bewaard === tekst) return;
+    const f = conceptBestand = { opslag: opslag, bewaard: tekst, tijd: null };
+    // vrij en zonder basis: het bestand is van de pagina en wordt elke keer in zijn geheel vervangen; een fout wacht niet op
+    // een nieuwe poging van de laag (de volgende wijziging schrijft opnieuw)
+    WIB.gegevens.bewerk(CONCEPT_PAD, 'vrij', function () { return { tekst: tekst }; }, { maak: true, basis: null, leegrem: 'bevestigd', onthoud: false, opslag: opslag, vormVan: WERK_PAD })
+      .then(function (u) { if (!u.ok) throw u.fout || new Error(WIB.gegevens.uitleg(u)); })
+      .then(function () {
+        if (conceptBestand !== f) return;
+        f.tijd = new Date();
+        if (nietOpgeslagen) opslagLabel.title = opslagTitel();   // alleen de tooltip: die zegt nu dat de wijzigingen bewaard zijn
+      }, function (e) {
+        if (conceptBestand === f) f.bewaard = null;   // de volgende wijziging probeert het opnieuw
+        WIB.hulp.waarschuw(CONCEPT_PAD + ' schrijven', e);
+        const reden = WIB.hulp.reden(e);
+        if (WIB.hulp.eens('concept|' + reden)) meld('Je niet-opgeslagen wijzigingen konden niet worden bewaard in ' + CONCEPT_PAD + ' (' + reden + '). Ze staan nog in de pagina; sla op met Ctrl+S.');
+      });
+  }
+  // het bestand weghalen (er is niets meer niet opgeslagen); in de wachtrij van het bestand, dus na een schrijfactie die nog loopt
+  function conceptWeg() {
+    clearTimeout(conceptTimer); conceptTimer = null;
+    const f = conceptBestand;
+    if (!f) return Promise.resolve();
+    conceptBestand = null;
+    return WIB.gegevens.verwijder(CONCEPT_PAD, { alsBestaat: true, opslag: f.opslag, onthoud: false })
+      .then(function (u) { if (!u.ok) WIB.hulp.waarschuw(CONCEPT_PAD + ' weghalen', u.fout || new Error(WIB.gegevens.uitleg(u))); }, function (e) { WIB.hulp.waarschuw(CONCEPT_PAD + ' weghalen', e); });
+  }
+  function conceptWanneer(ms) { return ms ? new Date(ms).toLocaleString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; }
+  // Na het openen van de map: staat er nog een bestand van de vorige keer? Het lezen staat in de wachtrij van het bestand
+  // (metOpenstaand), dus na het weghalen van een bestand dat deze pagina zelf nog aan het opruimen is (dezelfde map opnieuw kiezen).
+  function herstelConcept(opslag) {
+    const b = bron;
+    conceptBezet = true;
+    return WIB.gegevens.lees(CONCEPT_PAD, { opslag: opslag, metOpenstaand: true }).then(function (u) {
+      if (bron !== b) return;
+      if (!u.ok) { meld(CONCEPT_PAD + ' kon niet worden gelezen (' + WIB.gegevens.uitleg(u) + '). Daarin staan wijzigingen die de vorige keer niet zijn opgeslagen; de pagina laat het bestand staan.'); return; }
+      const wat = conceptBijOpenen(u.bestaat ? u.tekst : null, laatsteTekst);
+      if (wat === 'geen') return;
+      conceptBestand = { opslag: opslag, bewaard: null, tijd: null };
+      if (wat === 'weg') return conceptWeg();
+      return WIB.vraag(conceptVraag({ naam: b.naam, bewaard: conceptWanneer(u.gewijzigdOp), later: laatsteWijziging > u.gewijzigdOp ? conceptWanneer(laatsteWijziging) : '' })).then(function (weg) {
+        if (bron !== b) return;
+        if (weg) { meld('De niet-opgeslagen wijzigingen van de vorige keer zijn weggegooid.', true); return conceptWeg(); }
+        // terugzetten: als concept, zoals een wijziging van buiten Document (Nieuwe taak); werkdruk.md blijft zoals het is
+        const t = lf(u.tekst);
+        conceptBestand.bewaard = t; conceptBestand.tijd = new Date(u.gewijzigdOp);
+        vulEditor(laatsteTekst || '');
+        bwTekst.value = t;
+        bwTekst.dispatchEvent(new Event('input'));
+        meld('De niet-opgeslagen wijzigingen van de vorige keer zijn teruggezet. Sla op met Ctrl+S of het label Niet opgeslagen in de balk.', true);
+      });
+    }).catch(function (e) { WIB.hulp.waarschuw('niet-opgeslagen wijzigingen terugzetten', e); })
+      .then(function () { conceptBezet = false; planConcept(); });
   }
   // v232: Uitloggen = de pagina opnieuw laden. Zijn er niet-opgeslagen wijzigingen, dan vraagt de browser eerst of je de
   // pagina wilt verlaten (de beforeunload-controles hieronder, in Instellingen en in het notitievenster).
@@ -12322,6 +12467,8 @@ WIB.kern.document = (function () {
           tabMapGewijzigd();   // v245: staat deze map ook in een ander tabblad open?
           controleerBestanden({ opslag: opslag }, true);   // v298: daarna, stil; het openen wacht er niet op
           Promise.resolve(notitiesKlaar).then(meldNaUpdate);   // v349: als de notities zijn ingelezen, zoals de licenties
+          // v375: staan er nog niet-opgeslagen wijzigingen van de vorige keer in de map? v375: daarna die van de notities
+          herstelConcept(opslag).then(function () { return notitiesKlaar; }).then(function () { if (window.WIB.notities && opslag === WIB.gegevens.actieveOpslag()) return WIB.notities.herstelConcepten(); });
         });
       })
       .catch(function (e) {
@@ -13410,6 +13557,7 @@ WIB.kern.document = (function () {
   function toon(naam, tekst, behoud) {
     if (!behoud) { genegeerdeSchijfTekst = null; opslagFout = ''; zoektermen.document = ''; zoekveld.value = ''; wisTreffers(); toonTeller(); opgeslagenTekst = tekst; documentScroll = 0; vorigeHandtekeningen = null; nietOpgeslagen = false; nietOpSchijf = false; bwBasis = bwTekst.value; opslagLabel.hidden = true; document.querySelector('.balk').classList.remove('let-op'); bwStatus.textContent = ''; bwStatus.classList.remove('vuil'); }
     laatsteTekst = tekst;
+    if (!behoud) planConcept();   // v375: er is niets meer niet opgeslagen; wat deze pagina in de vorige map bewaarde, gaat weg
     if (!behoud) docEd.wisGeschiedenis();
     const scroll = tekenDocument(tekst, behoud);
     planTotaal();
@@ -20921,10 +21069,19 @@ WIB.kern.notities = (function () {
   /* ---------- bestandsnamen in de map notities (v143) ---------- */
   // Eén regel voor alle plekken die de map doorlopen: 'ONB-001.md', 'onb-001.MD' en 'ONB-001_Versies.md' worden allemaal
   // herkend. Geeft { code, versies } (code zoals in de naam; de aanroeper maakt er een sleutel van) of null.
+  // v375: 'ONB-001_niet_opgeslagen.md' (de niet-opgeslagen tekst van het notitievenster, zie notitieConceptNaam) is geen
+  // notitie: geen enkele plek die de map doorloopt, leest het als notitie.
   function ontleedNotitieNaam(naam) {
+    if (notitieConceptVan(naam) !== null) return null;
     const m = /^(.+?)(_versies)?\.md$/i.exec(String(naam || ''));
     return m ? { code: m[1], versies: !!m[2] } : null;
   }
+  /* v375: de niet-opgeslagen tekst van het notitievenster staat, zolang hij niet is opgeslagen, in een eigen bestand naast de
+     notitie: 'ONB-001.md' -> 'ONB-001_niet_opgeslagen.md' (zie werkdruk_niet_opgeslagen.md in de documentkern, v375).
+     notitieConceptNaam(bestandsnaam van de notitie) geeft die naam; notitieConceptVan(naam) geeft de code zoals hij in de
+     naam staat, of null als het geen zulk bestand is (hoofdletters maken niet uit). */
+  function notitieConceptNaam(bestandsnaam) { return String(bestandsnaam || '').replace(/\.md$/i, '') + '_niet_opgeslagen.md'; }
+  function notitieConceptVan(naam) { const m = /^(.+)_niet_opgeslagen\.md$/i.exec(String(naam || '')); return m ? m[1] : null; }
   // Bestandsnamen die op dezelfde code uitkomen (kan alleen op een schijf die hoofdletters onderscheidt):
   // geeft [{ sleutel, namen: [...] }] terug, gesorteerd.
   function dubbeleNotitieNamen(namen, sleutel) {
@@ -22035,7 +22192,7 @@ WIB.kern.notities = (function () {
       volg: notitieVolg(versiePad, nieuw, o, function () { return oud; }), na: notitieNa(o), opslag: o.opslag
     });
   }
-  return { licNalopen, notitieOpslaan, notitieAfvinken, zoekAlles, zoekFragment, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
+  return { licNalopen, notitieConceptNaam, notitieConceptVan, notitieOpslaan, notitieAfvinken, zoekAlles, zoekFragment, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, codesIn, kopDatum, dossierVan, dossierLogboek, voorheenRegel, zonderTitel, vervangGekozen, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, koppelingUitTekst, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, vervangCode, bijlagePad, bijlageRegel, systeemBestand, gelijkeNaam, vrijeBijlageNaam, gelijkeBytes, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, versiesZonderNotitie, sleepZonderBestand, HOOFDMAP, bijlagePadIn, bijlageLinkIn, geenBestandMelding, bezigMelding, bijlageMelding };
 })();
 </script>
 <script data-deel="notities">
@@ -22053,7 +22210,8 @@ WIB.kern.notities = (function () {
 (function () {
   'use strict';
   // de DOM-vrije logica (versies, vermeldingen, licenties) staat sinds v108 in WIB.kern.notities
-  const { notitieOpslaan, notitieAfvinken, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, codesIn, dossierVan, dossierLogboek, zoekAlles, bijlagePad, bijlageRegel, gelijkeNaam, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, sleepZonderBestand, geenBestandMelding, bezigMelding, bijlageMelding } = WIB.kern.notities;
+  const { notitieConceptNaam, notitieConceptVan, notitieOpslaan, notitieAfvinken, zoalsInVak, versiesNaarTekst, versiesUitTekst, telIn, analyseer, LIC_DAGEN, leesNlDatum, licStaat, sorteerLicenties, licSorteerStap, licUitTekst, licMetRuw, licNaarTekst, licVerplaats, licVerborgen, licGeen, licLinkHref, licControle, overgangen, ontleedNotitieNaam, dubbeleNotitieNamen, omzetInhoud, codesIn, dossierVan, dossierLogboek, zoekAlles, bijlagePad, bijlageRegel, gelijkeNaam, grootteTekst, bijlageInvoeging, bijlagenLijst, bijlagenToevoegen, leesTeksten, omzetStappen, sleepZonderBestand, geenBestandMelding, bezigMelding, bijlageMelding } = WIB.kern.notities;
+  const { conceptStap, conceptBijOpenen, conceptVraag, conceptMoment } = WIB.kern.document;   // v375: dezelfde beslissingen als voor werkdruk.md (v375)
   const vlak = document.getElementById('notitievenster');
   const bijlageKnop = document.getElementById('nt-bijlage');
   const titelEl = document.getElementById('nt-titel');
@@ -22203,6 +22361,8 @@ WIB.kern.notities = (function () {
     return WIB.gegevens.leesAlle('notities', function (naam) { const o = wat(naam); return !!o && (!kies || kies(o)); }, { metFouten: !!fouten, opslag: notOpslag() }).then(function (l) {
       if (!l.ok) throw l.fout;
       const uit = {
+        // v375: de bestanden met niet-opgeslagen tekst (geen notities; voor de vraag bij het openen van de map)
+        concepten: l.lijst.filter(function (x) { return x.soort === 'bestand' && notitieConceptVan(x.naam) !== null; }).map(function (x) { return x.naam; }),
         namen: l.lijst.filter(function (x) { return x.soort === 'bestand' && wat(x.naam); }).map(function (x) { return x.naam; }),
         bestanden: l.bestanden.map(function (b) { return Object.assign(wat(b.naam), b.fout ? { fout: b.fout } : { tekst: b.tekst }); })
       };
@@ -22228,7 +22388,8 @@ WIB.kern.notities = (function () {
   // v291: alleen de bestanden in de map notities zelf; een bijlage die wordt gekopieerd (notities/<code>/…) telt niet mee (zoals tot v290)
   // v339: ook in de geheugenopslag zonder map
   function notitieBezig() {
-    const bezig = function (x) { return x.wacht && /^notities\/[^/]+$/.test(x.pad); };
+    // v375: het bestand met de niet-opgeslagen tekst (notities/<code>_niet_opgeslagen.md) telt niet mee
+    const bezig = function (x) { const m = /^notities\/([^/]+)$/.exec(x.pad); return x.wacht && !!m && notitieConceptVan(m[1]) === null; };
     return WIB.gegevens.openstaand().some(bezig) || WIB.gegevens.openstaand({ opslag: zonderMap }).some(bezig);
   }
   // zonder map: een gewijzigde notitie moet nog naar de map (v141; v296: de gegevenslaag houdt het bij; v339: na de bewerking)
@@ -22236,9 +22397,10 @@ WIB.kern.notities = (function () {
   // wat de dunne bewerkingen van de kern nodig hebben: de tijd voor de versie en de vermelding in de historie
   function nu() { return new Date(); }
   function scanGevuld() {
-    gevuld = {}; licStatus = {}; licLijsten = {}; bestandsnamen = {};
+    gevuld = {}; licStatus = {}; licLijsten = {}; bestandsnamen = {}; conceptNamen = [];
     return leesNotities(function (o) { return !o.versies; }, true).then(function (l) {
       l.namen.forEach(onthoudNaam);
+      conceptNamen = l.concepten;
       let fout = null;
       l.bestanden.forEach(function (b) { if (b.fout) { fout = fout || b.fout; return; } if (b.tekst.trim()) gevuld[b.code] = true; licStatusZet(b.code, b.tekst); });
       if (fout) throw fout;
@@ -22270,10 +22432,130 @@ WIB.kern.notities = (function () {
     statusEl.textContent = t || '';
     statusEl.classList.toggle('vuil', !!isVuil);
     statusEl.classList.toggle('opslag-label', !!alsKnop);
-    if (alsKnop) { statusEl.setAttribute('role', 'button'); statusEl.tabIndex = 0; statusEl.title = 'Er zijn wijzigingen die nog niet zijn opgeslagen (Ctrl+S)'; }
+    if (alsKnop) { statusEl.setAttribute('role', 'button'); statusEl.tabIndex = 0; statusEl.title = NT_VUIL_TITEL + ntConceptUitleg(); }
     else { statusEl.removeAttribute('role'); statusEl.removeAttribute('tabindex'); statusEl.removeAttribute('title'); }
   }
-  function statusBijwerken() { if (huidig) { if (vuil()) zetStatus('Niet opgeslagen · opslaan', true, true); else zetStatus(huidig.basis ? '' : 'Nog geen notities'); } }
+  function statusBijwerken() { if (huidig) { if (vuil()) zetStatus('Niet opgeslagen · opslaan', true, true); else zetStatus(huidig.basis ? '' : 'Nog geen notities'); } planNtConcept(); }
+  /* ---------- v375: niet-opgeslagen notities bewaren in de map (notities/<code>_niet_opgeslagen.md) ----------
+     Zoals werkdruk_niet_opgeslagen.md voor werkdruk.md (v375, documentdeel): kort na elke wijziging in het notitievenster staat
+     de hele niet-opgeslagen tekst in een eigen bestand naast de notitie; de notitie zelf verandert pas als je opslaat. Na
+     opslaan, of na sluiten met Weggooien, gaat het bestand weg. Staat het er nog bij het openen van de map (de computer viel
+     uit), dan vraagt de pagina of de wijzigingen terug moeten: dan opent het notitievenster met die tekst als Niet opgeslagen
+     (herstelConcepten); bij het openen van een notitie kijkt de pagina ook (herstelNtConcept). Alleen met een map waarin de
+     pagina kan schrijven. De beslissingen komen uit de documentkern (conceptStap, conceptBijOpenen, conceptVraag).
+     ntConcept: het bestand zoals de pagina het kent ({ nr, pad, opslag, bewaard, tijd }); null = er staat er geen. ntConceptBezet:
+     de controle bij het openen loopt (of de vraag staat open): dan wordt er niet geschreven. conceptNamen: de bestanden die
+     scanGevuld in de map vond. */
+  const NT_VUIL_TITEL = 'Er zijn wijzigingen die nog niet zijn opgeslagen (Ctrl+S)', NT_CONCEPT_WACHT = 1000;
+  let ntConcept = null, ntConceptTimer = null, ntConceptBezet = false, conceptNamen = [];
+  function ntConceptPad(nr) { return 'notities/' + notitieConceptNaam(naamVoor(nr)); }
+  function ntConceptHier() { return !!ntConcept && !!huidig && ntConcept.nr === huidig.nr && ntConcept.opslag === WIB.gegevens.actieveOpslag(); }
+  function ntConceptUitleg() {
+    return ntConceptHier() && ntConcept.tijd && ntConcept.bewaard === ta.value ? '. Ze zijn ' + conceptMoment(ntConcept.tijd, new Date()) + ' bewaard in ' + ntConcept.pad + ', zodat je ze niet kwijtraakt als de computer uitvalt' : '';
+  }
+  function planNtConcept() {
+    clearTimeout(ntConceptTimer); ntConceptTimer = null;
+    if (ntConceptBezet) return;
+    const kan = !!huidig && !!map, isVuil = kan && vuil();
+    if (ntConcept && !ntConceptHier()) ntConceptWeg();   // van een andere notitie of een andere map
+    const stap = conceptStap({ kan: kan, nietOpgeslagen: isVuil, tekst: ta.value, staat: !!ntConcept, bewaard: ntConcept ? ntConcept.bewaard : null });
+    if (stap === 'weg') ntConceptWeg();
+    else if (stap === 'schrijf') ntConceptTimer = setTimeout(schrijfNtConcept, NT_CONCEPT_WACHT);
+  }
+  function schrijfNtConcept() {
+    ntConceptTimer = null;
+    if (ntConceptBezet || !huidig || !map || !vuil()) return;
+    if (ntConcept && !ntConceptHier()) ntConceptWeg();
+    const nr = huidig.nr, tekst = ta.value, opslag = WIB.gegevens.actieveOpslag(), pad = ntConceptPad(nr);
+    if (ntConcept && ntConcept.bewaard === tekst) return;
+    const f = ntConcept = { nr: nr, pad: pad, opslag: opslag, bewaard: tekst, tijd: null };
+    WIB.gegevens.bewerk(pad, 'vrij', function () { return { tekst: tekst }; }, { maak: true, basis: null, leegrem: 'bevestigd', onthoud: false, opslag: opslag, vormVan: notitiePad(nr) })
+      .then(function (u) { if (!u.ok) throw u.fout || new Error(WIB.gegevens.uitleg(u)); })
+      .then(function () {
+        if (ntConcept !== f) return;
+        f.tijd = new Date();
+        if (statusEl.classList.contains('opslag-label')) statusEl.title = NT_VUIL_TITEL + ntConceptUitleg();   // de tooltip zegt nu dat ze bewaard zijn
+      }, function (e) {
+        if (ntConcept === f) f.bewaard = null;   // de volgende wijziging probeert het opnieuw
+        WIB.hulp.waarschuw(pad + ' schrijven', e);
+        const reden = WIB.hulp.reden(e);
+        if (WIB.hulp.eens('ntconcept|' + reden)) meld('Je niet-opgeslagen notities bij ' + nr + ' konden niet worden bewaard in ' + pad + ' (' + reden + '). Ze staan nog in het notitievenster; sla op met Ctrl+S.');
+      });
+  }
+  function ntConceptWeg() {
+    clearTimeout(ntConceptTimer); ntConceptTimer = null;
+    const f = ntConcept;
+    if (!f) return Promise.resolve();
+    ntConcept = null;
+    return WIB.gegevens.verwijder(f.pad, { alsBestaat: true, opslag: f.opslag, onthoud: false })
+      .then(function (u) { if (!u.ok) WIB.hulp.waarschuw(f.pad + ' weghalen', u.fout || new Error(WIB.gegevens.uitleg(u))); }, function (e) { WIB.hulp.waarschuw(f.pad + ' weghalen', e); });
+  }
+  function ntWanneer(ms) { return ms ? new Date(ms).toLocaleString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; }
+  // de niet-opgeslagen tekst terug in het venster (van huidig), zoals een oude versie terugzetten (zetTerug)
+  function ntZetConcept(tekst, gewijzigdOp) {
+    ntConcept.bewaard = zoalsInVak(tekst); ntConcept.tijd = new Date(gewijzigdOp);
+    ta.value = tekst;
+    renderLic();
+    bekeken = null;
+    zetWeergave('opmaak');
+    statusBijwerken();
+    focusVeld().focus();
+    meld('De niet-opgeslagen notities bij ' + huidig.nr + ' van de vorige keer zijn teruggezet. Sla op met Ctrl+S of het label Niet opgeslagen in het notitievenster.');
+  }
+  // de vraag voor het bestand van één notitie. u: het gelezen bestand; basis en lm: de notitie zoals ze op schijf staat.
+  // Geeft 'geen', 'weg' (het bestand is weggehaald) of 'terug' (het bestand blijft; de aanroeper zet de tekst terug).
+  function ntConceptKeuze(nr, pad, opslag, u, basis, lm) {
+    const wat = conceptBijOpenen(u.bestaat ? u.tekst : null, basis);
+    if (wat === 'geen') return Promise.resolve('geen');
+    ntConcept = { nr: nr, pad: pad, opslag: opslag, bewaard: null, tijd: null };
+    if (wat === 'weg') return ntConceptWeg().then(function () { return 'weg'; });
+    const naam = 'notities/' + naamVoor(nr);
+    return WIB.vraag(conceptVraag({ naam: naam, waar: 'het notitievenster', bewaard: ntWanneer(u.gewijzigdOp), later: lm > u.gewijzigdOp ? ntWanneer(lm) : '' })).then(function (weg) {
+      if (!weg) return 'terug';
+      meld('De niet-opgeslagen notities bij ' + nr + ' van de vorige keer zijn weggegooid.');
+      return ntConceptWeg().then(function () { return 'weg'; });
+    });
+  }
+  // Bij het openen van een notitie (met een map): staat er nog niet-opgeslagen tekst van de vorige keer? Het lezen staat in
+  // de wachtrij van het bestand (metOpenstaand), dus na het weghalen dat deze pagina zelf nog doet.
+  function herstelNtConcept(nr) {
+    const h = huidig, opslag = WIB.gegevens.actieveOpslag(), pad = ntConceptPad(nr);
+    ntConceptBezet = true;
+    return WIB.gegevens.lees(pad, { opslag: opslag, metOpenstaand: true }).then(function (u) {
+      if (huidig !== h) return;
+      if (!u.ok) { meld(pad + ' kon niet worden gelezen (' + WIB.gegevens.uitleg(u) + '). Daarin staan notities die de vorige keer niet zijn opgeslagen; de pagina laat het bestand staan.'); return; }
+      return ntConceptKeuze(nr, pad, opslag, u, h.basis || h.sjabloon, h.lm).then(function (keuze) {
+        if (keuze === 'terug' && huidig === h) ntZetConcept(u.tekst, u.gewijzigdOp);
+      });
+    }).catch(function (e) { WIB.hulp.waarschuw('niet-opgeslagen notities terugzetten', e); })
+      .then(function () { ntConceptBezet = false; planNtConcept(); });
+  }
+  // Na het openen van de map: voor elk bestand dat scanGevuld vond de vraag, een voor een. Bij Terugzetten opent het
+  // notitievenster met die tekst; de bestanden daarna blijven staan tot je die notitie opent (of de map opnieuw opent).
+  function herstelConcepten() {
+    const namen = conceptNamen.slice(), opslag = WIB.gegevens.actieveOpslag();
+    conceptNamen = [];
+    const volgende = function () {
+      if (!namen.length || !map || isOpen() || opslag !== WIB.gegevens.actieveOpslag()) return Promise.resolve();
+      const nr = sleutel(notitieConceptVan(namen.shift())), pad = ntConceptPad(nr);
+      let terug = false;
+      ntConceptBezet = true;   // tot dit bestand is afgehandeld, wordt er niets geschreven of weggehaald
+      return Promise.all([WIB.gegevens.lees(pad, { opslag: opslag, metOpenstaand: true }), lees(nr)]).then(function (r) {
+        const u = r[0];
+        if (!u.ok) { meld(pad + ' kon niet worden gelezen (' + WIB.gegevens.uitleg(u) + '). Daarin staan notities die de vorige keer niet zijn opgeslagen; de pagina laat het bestand staan.'); return; }
+        return ntConceptKeuze(nr, pad, opslag, u, r[1].tekst, r[1].lm).then(function (keuze) {
+          if (keuze !== 'terug') return;
+          terug = true;
+          // open kijkt niet nog eens (zonderHerstel): de keuze is al gemaakt
+          return Promise.resolve(open(nr, '', null, true)).then(function () {
+            if (huidig && huidig.nr === nr && ntConcept) ntZetConcept(u.tekst, u.gewijzigdOp);
+          });
+        });
+      }).then(function () { ntConceptBezet = false; planNtConcept(); }, function (e) { ntConceptBezet = false; planNtConcept(); throw e; })
+        .then(function () { return terug ? undefined : volgende(); });
+    };
+    return volgende().catch(function (e) { WIB.hulp.waarschuw('niet-opgeslagen notities terugzetten', e); });
+  }
   function toonOpmaak(tekst) {
     indeling();
     if (wysiwyg() && !bekeken && weergave === 'opmaak') { editor.teken(tekst); return; }
@@ -22292,14 +22574,15 @@ WIB.kern.notities = (function () {
   }
   /* v307: bijFout (alleen na Code omzetten): wat er gebeurt als de notitie niet kan worden gelezen, in plaats van de gewone
      melding (zie rondOmzetAf) */
-  function open(nr, titel, bijFout) {
+  // zonderHerstel (v375): niet kijken naar niet-opgeslagen tekst van de vorige keer (herstelConcepten heeft de vraag al gesteld)
+  function open(nr, titel, bijFout, zonderHerstel) {
     if (!nr) return;
     editorBij();
     // altijd de genormaliseerde code (v151): met kleine letters zag Code omzetten "2026-abc" en "2026-ABC" als twee codes,
     // voegde de notities met zichzelf samen en ruimde daarna het (ene) bestand op, waardoor de notities verdwenen
     nr = sleutel(nr);
     // v283: loopt het opslaan nog, dan eerst wachten; mislukt het (of komt er een vraag), dan blijft het venster zoals het is
-    if (opslaanLoopt && isOpen()) return wachtOpOpslaan().then(function (door) { return door ? open(nr, titel, bijFout) : false; });
+    if (opslaanLoopt && isOpen()) return wachtOpOpslaan().then(function (door) { return door ? open(nr, titel, bijFout, zonderHerstel) : false; });
     return (isOpen() && vuil() && huidig.nr !== nr ? WIB.vraag({ tekst: 'De notities bij ' + huidig.nr + ' zijn nog niet opgeslagen. Weggooien en ' + nr + ' openen?', titel: 'Niet-opgeslagen notities', ja: 'Weggooien en openen', gevaarlijk: true }) : Promise.resolve(true)).then(function (ok) {
       if (!ok) return false;
       return lees(nr).then(function (r) {
@@ -22320,6 +22603,7 @@ WIB.kern.notities = (function () {
         statusBijwerken();
         if (wysiwyg()) editor.naarEind();
         else { const eind = ta.value.length; ta.setSelectionRange(eind, eind); ta.scrollTop = ta.scrollHeight; }
+        if (map && !zonderHerstel) herstelNtConcept(nr);   // v375: staat er nog niet-opgeslagen tekst van de vorige keer?
       }).catch(function (e) {
         omzetWacht(false);   // v335
         if (bijFout) return bijFout(e);
@@ -22371,6 +22655,7 @@ WIB.kern.notities = (function () {
       vlak.hidden = true;
       WIB.venster.sluit(vlak);
       huidig = null;
+      planNtConcept();   // v375: gesloten (zonder wijzigingen, of met Weggooien): het bestand met de niet-opgeslagen tekst gaat weg
       return true;
     });
   }
@@ -22406,6 +22691,7 @@ WIB.kern.notities = (function () {
       gevuld[nr] = !!tekst.trim(); licStatusZet(nr, tekst); werkLabelsBij();
       if (!hier()) { if (WIB.document.tab() === 'dossier') toonDossier(); return; }   // het venster is intussen gesloten: opgeslagen, maar er is geen venster meer om bij te werken
       huidig.basis = tekst; huidig.lm = lm; huidig.buiten = null; huidig.leesFout = null;
+      planNtConcept();   // v375: opgeslagen: het bestand met de niet-opgeslagen tekst gaat weg (of volgt wat je intussen typte)
       if (WIB.document.tab() === 'licenties') toonLicenties();
       if (WIB.document.tab() === 'overgang') toonOvergang();   // v261
       if (WIB.document.tab() === 'dossier') toonDossier();   // v218
@@ -22895,6 +23181,7 @@ WIB.kern.notities = (function () {
     omzetWacht(true, naar);
     if (omzet) { omzet.bezig = false; sluitOmzet(); }
     huidig = null;
+    planNtConcept();   // v375
     /* v307: kan de notitie na het omzetten niet worden gelezen, dan sluit het venster: er hangt geen notitie meer aan, en wat
        je erin zou typen, kon nergens heen (opslaan deed niets, sluiten vroeg niets). De omzetting zelf is gelukt en blijft staan;
        de melding zegt dat allebei. */
@@ -23775,6 +24062,7 @@ WIB.kern.notities = (function () {
     zetMap: function (dir) { map = dir || null; zonderMap = maakZonderMap(); voorbeeldActief = false; const m = document.getElementById('lic-melding'); if (m) m.remove(); return scanGevuld().then(function () { if (dir) meldLicenties(); }); },
     licStatus: function (nr) { return licStatus[nr] || null; },
     toonLicenties: toonLicenties, zoekInAlles: zoekInAlles,
+    herstelConcepten: herstelConcepten,   // v375: na het openen van de map, voor niet-opgeslagen notities van de vorige keer
     toonDossier: toonDossier,
     toonOvergang: toonOvergang,
     openDossier: openDossier,
