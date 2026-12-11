@@ -2627,6 +2627,18 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v376</span> Typen, plakken en knippen in punten en taken zonder vreemde sprongen <span class="datum">11 dec 2026</span></h2><ul>
+      <li><span class="soort herstel">herstel</span>Selecteerde je in Document of het notitievenster een hele taak (drie keer klikken, <kbd>Shift</kbd>+<kbd>pijl omlaag</kbd> vanaf het begin, of slepen tot vooraan de volgende regel) en typte, plakte of drukte je op <kbd>Enter</kbd>, dan bleef er een lege taak staan, kwam je tekst vast aan de taak eronder, en raakte die taak zijn vinkje, afvinking en urgent kwijt. Nu vervang je alleen de tekst van de geselecteerde taak: ze houdt haar vinkje en urgent, en de taak eronder blijft zoals ze was. Met <kbd>Enter</kbd> blijft de taak leeg staan, zodat je er iets nieuws in typt. Zijn er meer punten geselecteerd, dan gaan de andere weg, zoals bij knippen.</li>
+      <li><span class="soort herstel">herstel</span>Plakte je tekst van meer regels over hele punten, dan plakte de laatste regel aan het punt erna (<code>- tweegamma</code>). Elke regel wordt nu een eigen punt.</li>
+      <li><span class="soort herstel">herstel</span>Plakte je punten of taken vooraan een alinea direct onder een genummerde lijst, dan werden ze doorgenummerd (<code>3. alfa</code>, <code>3. [ ] taak</code>). Ze sluiten nu alleen aan bij een lijst van dezelfde soort; anders komen ze als eigen lijst boven de alinea. Vooraan een kop onder een lijst sluiten ze aan zonder lege regel ertussen.</li>
+      <li><span class="soort herstel">herstel</span>Geplakte tekst met een regeleinde aan het eind (zoals uit Excel, Outlook of een website) splitste het punt in tweeën of gaf een lege taak, en lege regels in geplakte tekst gaven een leeg punt of een losse alinea buiten de lijst. Regeleinden aan het begin en eind tellen nu niet mee, en in een punt geven lege regels geen leeg punt. In een alinea blijft een lege regel een grens tussen alinea's; in een codeblok blijft de tekst zoals hij is.</li>
+      <li><span class="soort herstel">herstel</span><kbd>Delete</kbd> aan het eind van een regel direct boven een kop voegde de kop samen met die regel: de kop verdween, met zijn verborgen codes (zoals <code>&lt;!-- uitgeklapt --&gt;</code>), en alles eronder viel onder de kop erboven. <kbd>Delete</kbd> doet daar nu niets. Wil je toch samenvoegen, selecteer dan van het eind van de regel tot in de kop en druk op <kbd>Delete</kbd>.</li>
+      <li><span class="soort herstel">herstel</span><kbd>Backspace</kbd> vooraan een punt met subpunten voegde het meteen samen met de regel erboven, terwijl een punt zonder subpunten eerst een alinea werd. Nu wordt ook een punt met subpunten eerst een alinea; de subpunten blijven als lijst onder die alinea staan (een niveau hoger). Nog een <kbd>Backspace</kbd> voegt samen, zoals bij elk punt.</li>
+      <li><span class="soort herstel">herstel</span>Voegde je een urgente regel samen met de regel erboven (<kbd>Delete</kbd>, <kbd>Backspace</kbd>, of een selectie weghalen, knippen of overschrijven), dan verdween <code>&lt;!-- urgent --&gt;</code> zonder melding. Was een van de twee regels urgent, dan blijft de samengevoegde regel nu urgent.</li>
+      <li><span class="soort herstel">herstel</span>Knipte je alle tekst van een gewoon punt (bijvoorbeeld na een dubbelklik op het enige woord), dan bleef er een leeg punt <code>- </code> in het bestand staan. Het punt gaat nu helemaal weg, zoals bij drie keer klikken en knippen. Bij een taak, een punt met subpunten of een punt met een code blijft het zoals het was: het lege vakje, de subpunten en de code blijven staan.</li>
+      <li><span class="soort herstel">herstel</span>Overschreef je een werkdruktaak met een code (drie keer klikken op <i>Migratie</i> en typen), dan stond je tekst op het scherm tegen de code aan (<code>600200nieuw</code>), terwijl het bestand een spatie had. Scherm en bestand zijn nu gelijk.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: elf nieuwe tests (één in Node, tien in een echte browser, in Document en het notitievenster); ze falen op v375. Vijf bestaande tests volgen het nieuwe gedrag van <kbd>Delete</kbd> boven een kop, <kbd>Backspace</kbd> vooraan een punt met subpunten, urgent bij samenvoegen en alle tekst van een punt knippen. De golden masters zijn ongewijzigd. Hulp bijgewerkt (Document en mindmap).</li>
+      <li>Handmatige actie: geen.</li></ul></div>
     <div class="release"><h2><span class="versie">v375</span> Wat je nog niet hebt opgeslagen, staat in een tijdelijk bestand in je map <span class="datum">10 dec 2026</span></h2><ul>
       <li><span class="soort nieuw">nieuw</span>Valt de computer uit (of loopt de browser vast) terwijl er nog <i>Niet opgeslagen</i> staat, dan ben je je wijzigingen niet meer kwijt. Ongeveer een seconde na elke wijziging zet de pagina de hele niet-opgeslagen tekst in <code>werkdruk_niet_opgeslagen.md</code>, in je map naast werkdruk.md. Je hoeft er niets voor te doen.</li>
       <li><code>werkdruk.md</code> zelf verandert pas als je opslaat, op elke manier die er al was (<kbd>Ctrl</kbd>+<kbd>S</kbd>, het label <i>Niet opgeslagen</i>, afvinken). Dan komt de tekst in werkdruk.md en gaat het tijdelijke bestand weg. Het gaat ook weg als je de wijzigingen weggooit, het bestand opnieuw inlaadt of een andere map kiest en doorgaat zonder opslaan.</li>
@@ -5072,7 +5084,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h3>Document en mindmap</h3>
     <p>Het tabblad <b>Document</b> toont <code>werkdruk.md</code> als opgemaakte tekst. Elke kop vormt met de inhoud eronder een sectie die je met een klik op het pijltje vóór de kop in- en uitklapt. Standaard staan <code>##</code>- en <code>###</code>-koppen ingeklapt; klap je een <code>###</code> open, dan klapt alles eronder volledig uit. Bovenaan staat een inklapbare index met alle koppen, met de knoppen <i>Alles inklappen</i> en <i>Alles uitklappen</i>; elke kop heeft een link <i>naar index</i>. In de index staat bij koppen met afvinkbare taken de voortgang, bijvoorbeeld 3/5. Die telt ook mee terwijl je typt of afvinkt in tekst die nog niet is opgeslagen. Achter een werkdruktaak staat een label met de frequentie, de uren per keer en de uren per jaar, bijvoorbeeld <i>wekelijks · 2,00 u · 104,00 u per jaar</i>; klik erop om de cursor in die taak te zetten (staat het tabblad Bewerken aan, dan opent de taak daar).</p>
     <p>In elke werkdruktaak zie je welke woorden de pagina <b>als tijd leest</b>: de frequentie (<code>maandelijks</code>, <code>2x per week</code>), de uren (<code>6 uur</code>, <code>1u30</code>) en bij wanneer alleen de woorden die zijn herkend. Standaard zijn ze onderstreept. Zo zie je meteen of de pagina leest wat jij bedoelt: in <code>na overleg met Jan</code> is alleen <i>Jan</i> gemarkeerd, want dat telt als januari. In de tekst van een link wordt niets gemarkeerd, want die telt niet mee. Is bij wanneer wel iets ingevuld maar niets herkend, dan staat er een golflijn in de waarschuwingskleur onder; de taak wordt dan gelijkmatig verdeeld. De markering staat ook onder een eigenschapregel (<code>Wanneer: maandag</code>), in een kop die zelf een taak is en in een kop die zijn frequentie doorgeeft (<i>Wekelijkse taken</i>); niet in tabellen en niet bij wat niet meetelt. Het is alleen beeld: aan je tekst verandert niets, en de markering loopt kort na het typen mee. In Instellingen kies je bij <i>Herkende tijd in taken</i> hoe het eruitziet: <i>Uit</i>, <i>Onderstreept</i>, <i>Stippellijn</i>, <i>Gekleurde tekst</i> of <i>Markeerstift</i>. Bij <i>Uit</i> verdwijnt ook de golflijn. De markering werkt in Chrome, Edge en Brave. In een andere of oudere browser zie je haar mogelijk niet, of alleen bij <i>Gekleurde tekst</i> en <i>Markeerstift</i>; verder werkt alles gewoon.</p>
-    <p>Je kunt direct in <b>Document</b> bewerken: klik in de tekst en typ. <kbd>Enter</kbd> in een opsommingspunt geeft een nieuw punt (in een taak een nieuwe taak; een nieuw punt wordt niet vanzelf urgent), <kbd>Enter</kbd> in een leeg punt springt een niveau terug of maakt er een alinea onder de lijst van, <kbd>Enter</kbd> aan het eind van een kop geeft een gewone alinea onder die kop (staat de kop ingeklapt, dan klapt hij open), <kbd>Enter</kbd> vooraan een afgevinkte taak zet een lege, open taak erboven (het vinkje blijft bij de tekst), <kbd>Backspace</kbd> vooraan een taak haalt het vinkje weg (ook met de cursor direct achter het vinkje), <kbd>Backspace</kbd> vooraan een punt met tekst haalt eerst het opsommingsteken weg (het punt wordt een alinea; een subpunt springt een niveau terug) en voegt pas bij de volgende <kbd>Backspace</kbd> samen met de regel erboven (een leeg punt gaat in één keer weg, en een punt met subpunten voegt meteen samen), <kbd>Delete</kbd> aan het eind van een regel haalt de tekst van het punt of de taak eronder naar die regel (zonder vinkje), voeg je twee punten samen (met <kbd>Backspace</kbd>, <kbd>Delete</kbd> of door een selectie over punten heen weg te halen, te knippen of te overschrijven), dan komen de subpunten van het laatste punt onder het samengevoegde punt, <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten een punt in- en uitspringen (heb je meer punten geselecteerd, dan allemaal; het eerste punt van een lijst kan niet inspringen), de pijltjes links en rechts slaan het vakje van een taak over, en <kbd>Ctrl</kbd>+<kbd>B</kbd> en <kbd>Ctrl</kbd>+<kbd>I</kbd> maken tekst vet of schuin. Schuin direct tegen een letter of cijfer (midden in een woord), en vet of schuin met zowel een <code>*</code> als een <code>_</code> erin, kan in het bestand niet als opmaak worden bewaard: je ziet het tot je opslaat, en daarna staat alleen de tekst er, zonder losse tekens. Vet mag wel midden in een woord staan. Plakken gaat als platte tekst. Knip of kopieer je in deze pagina een stuk van een regel met een link erin, dan komt de link (en vet of schuin in dat stuk) bij het plakken mee. Knippen, kopiëren en plakken werken zoals in een tekstverwerker. Selecteer je een stuk tekst binnen één regel, dan gaat alleen die tekst mee, met vet, schuin en links; plakken zet hem op de plek van de cursor. Selecteer je een heel punt of een hele taak (drie keer klikken, of vanaf het begin van de regel <kbd>Shift</kbd>+<kbd>pijl omlaag</kbd>) of meer dan één regel (punten, taken, alinea's), dan gaan ze als geheel mee: met hun vinkje, urgent en subpunten, maar zonder werkdruklabels of "naar index". Knip je hele punten, dan verdwijnen ze helemaal en blijft er geen leeg punt achter; subpunten die je niet hebt geselecteerd, blijven staan. Met <kbd>Delete</kbd> of <kbd>Backspace</kbd> gaat het net zo. Begint een punt of kop met een code, dan hoort die code bij het begin van de regel: hij gaat met zijn punt mee, en het punt eronder houdt zijn eigen code. Plak je ze met de cursor vooraan een regel, dan komen ze boven die regel; staat de cursor elders in de regel, dan komen ze onder het punt of de alinea. Staat de cursor nog niet in een regel (bijvoorbeeld in een notitie die je net hebt geopend), dan komen ze onder de laatste regel. Zo plak je punten uit Document ook in het notitievenster, met subpunten en links. Zo verplaats je taken met <kbd>Ctrl</kbd>+<kbd>X</kbd> en <kbd>Ctrl</kbd>+<kbd>V</kbd>. Plak je tekst met meer regels in een taak, dan wordt elke regel een taak. Een opsomming die je uit Word of Outlook plakt, wordt een echte opsomming. Andersom kun je wat je hier kopieert in Word, Outlook of een mail plakken: een opsomming blijft een opsomming, met vet, schuin en links, en een vinkje wordt ☐ of ☑. <kbd>Enter</kbd> in een codeblok geeft een nieuwe regel in de code; in een tabelcel kan dat niet, want een tabel in markdown heeft één regel per rij. Links, codelabels en werkdruklabels kun je niet doortypen, wel aanklikken. Een link met een geblokkeerd adres (zoals <code>javascript:</code>) staat er als gewone tekst: je kunt hem niet aanklikken en niet doortypen, maar hij blijft in het bestand staan. Bij een codelabel vooraan een regel zetten <kbd>Home</kbd>, een klik en de pijltjes omhoog en omlaag de cursor achter het label, vóór de tekst; <kbd>Enter</kbd> op die plek zet een lege regel boven de regel, en de code blijft bij haar tekst. Met <kbd>pijl links</kbd> stap je van daar vóór het label; <kbd>pijl rechts</kbd> zet de cursor weer erachter, en nog een keer <kbd>pijl links</kbd> gaat naar het eind van de regel erboven. Wat je vóór het label typt, komt vóór de code. Die staat dan niet meer vooraan en is geen label meer zodra je de regel verlaat. Vóór het label werken de toetsen zoals vooraan elke regel: <kbd>Enter</kbd> zet een lege regel erboven, <kbd>Backspace</kbd> haalt eerst het vinkje en dan het opsommingsteken weg en voegt daarna samen met de regel erboven (de code blijft staan, als tekst), <kbd>Delete</kbd> haalt de code weg, <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten het punt in- en uitspringen, en <kbd>Shift</kbd>+<kbd>pijl links</kbd> selecteert het regeleinde ervoor. Sta je achter het label, dan selecteert <kbd>Shift</kbd>+<kbd>pijl links</kbd> eerst het label zelf. Achter "naar index" bij een kop en achter het werkdruklabel van een taak kun je de cursor niet zetten, hij blijft aan het eind van de tekst (ook met <kbd>End</kbd>). De werkdruklabels rekenen mee terwijl je typt: wijzig je de uren of de frequentie van een taak, dan staat even later het nieuwe getal erachter, en een nieuwe taak krijgt een label zodra frequentie en uren er staan. De werkbalk bovenaan blijft onder de balk staan als je scrolt. Hij heeft dezelfde knoppen als Bewerken, die werken op de plek van de cursor: <i>+ Nieuwe taak</i> (de taak komt standaard bij de cursor, onder het punt, de kop of de alinea; in het invulvenster kun je bij <i>Onder kop</i> ook een andere plek kiezen), <i>+ Volgnummer</i> (het nummer komt vooraan het punt, de kop of de alinea, ook in een citaat), <i>✎ Taak bewerken</i> (<kbd>F2</kbd>), <i>Urgent</i> (het punt, de alinea of de kop; staat de code op een eigen regel onder het punt, dan haalt Urgent hem daar weg), <i>Taak</i> (een nieuwe taak onder het punt, met de cursor erin; in een genummerde lijst met het volgende nummer, in een citaat binnen het citaat), <i>Punt</i> (hetzelfde, maar dan een gewoon opsommingspunt zonder vinkje; ook onder een taak), <i>Taak ⇄ punt</i> (van het punt bij de cursor een taak met vinkje maken, of van een taak weer een gewoon punt; een alinea wordt een taak; met een selectie wissel je alle punten erin tegelijk, ook een punt met subpunten, en de selectie blijft staan; urgent, subpunten en de rest van de regel blijven; op een lege regel, zoals net na <kbd>Enter</kbd> achter een kop, maken <i>Taak</i> en <i>Taak ⇄ punt</i> van die regel een taak) en <i>In/uitgeklapt</i>: daarmee bepaal je hoe de kop bij de cursor opent als de pagina wordt geladen, met elke klik de volgende stand: <i>gesloten</i>, <i>geopend</i> of <i>standaard</i> (<code>##</code>- en <code>###</code>-koppen dicht, andere open); de sectie volgt meteen en een melding noemt de stand. Met de keuzelijst <i>Alinea / Kop 1–6</i> zet je de regel bij de cursor om naar een alinea of een kop van niveau 1 tot en met 6; de lijst laat zien wat er nu staat. Een opsommingspunt zonder subpunten kan ook een kop worden. Staat er geen lege regel boven de nieuwe kop, dan komt die erbij. Verder <b>B</b> en <i>I</i> voor vet en schuin, <i>Link</i> (de kettingschakel), de pijltjes <i>Ongedaan maken</i> en <i>Opnieuw</i> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> en <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>; na ongedaan maken staat de cursor weer waar hij vóór de wijziging stond), <i>Wijzigingen weggooien</i>, en de status: of er iets niet is opgeslagen. <i>Link</i> maakt een link of bewerkt er een. Selecteer je tekst, dan wordt die tekst de link; zonder selectie komt de link bij de cursor. Selecteer je een link (of een deel ervan), of staat de cursor er direct voor of achter, dan pas je de tekst en het adres aan of haal je de link weg; de tekst blijft dan staan. Een adres is een webadres (<code>https://…</code> of <code>www.…</code>), een mailadres of een pad naar een bestand; spaties en haakjes daarin worden <code>%20</code>, <code>%28</code> en <code>%29</code>. Laat je de tekst ongewijzigd, dan blijft opmaak als vet erin staan. Opslaan gaat zoals in Bewerken, met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i>. Lukt opslaan niet (bijvoorbeeld zonder toestemming, of omdat een ander programma het bestand bezet houdt), dan zie je dat met de reden in de status en in een melding; je tekst blijft staan en <kbd>Ctrl</kbd>+<kbd>S</kbd> probeert het opnieuw. Alleen wat je wijzigt, verandert in <code>werkdruk.md</code>: de rest van het bestand blijft teken voor teken gelijk, ook de tekens van je opsommingen en de verborgen codes. Zijn er niet-opgeslagen wijzigingen, dan hoort een vinkje daarbij en wordt het pas met de rest opgeslagen. Met <kbd>Esc</kbd> stop je met typen, zodat de sneltoetsen weer werken. Typ of plak je een code, zoals <code>- </code> of <code># </code> vooraan een regel, <code>*nadruk*</code>, <code>!!urgent!!</code> of <code>&lt;!-- urgent --&gt;</code>, dan staat die eerst letterlijk op het scherm. Zodra je de regel verlaat (met de pijltjes of door ergens anders te klikken), bij opslaan en als je terugkomt in Document, toont Document de echte vorm: een punt, een kop, nadruk of urgent. Wat je dan ziet, is wat er in <code>werkdruk.md</code> komt. Een project- of TPO-code die je vooraan een punt of kop typt, wordt op hetzelfde moment een label dat de notities opent. De index bovenaan volgt je koppen terwijl je typt. Onder de werkbalk staat, net als in Bewerken, de <i>opzet van een werkdruktaak</i>: staat de cursor in een taak, dan licht het deel op dat je bewerkt (taak, frequentie, uur per keer, wanneer, locatie of opmerkingen) en zijn ontbrekende delen gemarkeerd; met <i>Hoe schrijf ik een taak?</i> open je de uitleg.</p>
+    <p>Je kunt direct in <b>Document</b> bewerken: klik in de tekst en typ. <kbd>Enter</kbd> in een opsommingspunt geeft een nieuw punt (in een taak een nieuwe taak; een nieuw punt wordt niet vanzelf urgent), <kbd>Enter</kbd> in een leeg punt springt een niveau terug of maakt er een alinea onder de lijst van, <kbd>Enter</kbd> aan het eind van een kop geeft een gewone alinea onder die kop (staat de kop ingeklapt, dan klapt hij open), <kbd>Enter</kbd> vooraan een afgevinkte taak zet een lege, open taak erboven (het vinkje blijft bij de tekst), <kbd>Backspace</kbd> vooraan een taak haalt het vinkje weg (ook met de cursor direct achter het vinkje), <kbd>Backspace</kbd> vooraan een punt met tekst haalt eerst het opsommingsteken weg (het punt wordt een alinea; een subpunt springt een niveau terug) en voegt pas bij de volgende <kbd>Backspace</kbd> samen met de regel erboven (een leeg punt gaat in één keer weg; heeft het punt subpunten, dan blijven die als lijst onder de alinea staan), <kbd>Delete</kbd> aan het eind van een regel haalt de tekst van het punt of de taak eronder naar die regel (zonder vinkje; staat er een kop onder, dan doet <kbd>Delete</kbd> niets, zodat de kop niet per ongeluk verdwijnt: wil je hem toch samenvoegen, selecteer dan van het eind van de regel tot in de kop en druk op <kbd>Delete</kbd>), voeg je twee punten samen (met <kbd>Backspace</kbd>, <kbd>Delete</kbd> of door een selectie over punten heen weg te halen, te knippen of te overschrijven), dan komen de subpunten van het laatste punt onder het samengevoegde punt (en was een van de twee urgent, dan blijft het samengevoegde punt urgent), <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten een punt in- en uitspringen (heb je meer punten geselecteerd, dan allemaal; het eerste punt van een lijst kan niet inspringen), de pijltjes links en rechts slaan het vakje van een taak over, en <kbd>Ctrl</kbd>+<kbd>B</kbd> en <kbd>Ctrl</kbd>+<kbd>I</kbd> maken tekst vet of schuin. Schuin direct tegen een letter of cijfer (midden in een woord), en vet of schuin met zowel een <code>*</code> als een <code>_</code> erin, kan in het bestand niet als opmaak worden bewaard: je ziet het tot je opslaat, en daarna staat alleen de tekst er, zonder losse tekens. Vet mag wel midden in een woord staan. Plakken gaat als platte tekst. Knip of kopieer je in deze pagina een stuk van een regel met een link erin, dan komt de link (en vet of schuin in dat stuk) bij het plakken mee. Knippen, kopiëren en plakken werken zoals in een tekstverwerker. Selecteer je een stuk tekst binnen één regel, dan gaat alleen die tekst mee, met vet, schuin en links; plakken zet hem op de plek van de cursor. Selecteer je een heel punt of een hele taak (drie keer klikken, of vanaf het begin van de regel <kbd>Shift</kbd>+<kbd>pijl omlaag</kbd>) of meer dan één regel (punten, taken, alinea's), dan gaan ze als geheel mee: met hun vinkje, urgent en subpunten, maar zonder werkdruklabels of "naar index". Knip je hele punten, dan verdwijnen ze helemaal en blijft er geen leeg punt achter; subpunten die je niet hebt geselecteerd, blijven staan. Dat geldt ook als je alle tekst van een gewoon punt selecteert (bijvoorbeeld met een dubbelklik op het enige woord) en knipt; bij een taak blijft het lege vakje staan, zodat je er iets anders in kunt typen. Typ, plak of druk je op <kbd>Enter</kbd> terwijl hele punten of taken geselecteerd zijn, dan vervang je alleen de tekst van het eerste punt: het houdt zijn vinkje en urgent, de andere geselecteerde punten gaan weg en het punt eronder blijft zoals het was. Met <kbd>Delete</kbd> of <kbd>Backspace</kbd> gaat het net zo. Begint een punt of kop met een code, dan hoort die code bij het begin van de regel: hij gaat met zijn punt mee, en het punt eronder houdt zijn eigen code. Plak je ze met de cursor vooraan een regel, dan komen ze boven die regel; staat de cursor elders in de regel, dan komen ze onder het punt of de alinea. Staat de cursor nog niet in een regel (bijvoorbeeld in een notitie die je net hebt geopend), dan komen ze onder de laatste regel. Zo plak je punten uit Document ook in het notitievenster, met subpunten en links. Zo verplaats je taken met <kbd>Ctrl</kbd>+<kbd>X</kbd> en <kbd>Ctrl</kbd>+<kbd>V</kbd>. Plak je tekst met meer regels in een taak, dan wordt elke regel een taak. Een regeleinde aan het begin of eind van geplakte tekst (zoals uit Excel, Outlook of een website) telt niet mee, en in een punt geven lege regels geen leeg punt. Plak je punten vooraan een alinea of kop direct onder een lijst, dan sluiten ze alleen aan bij die lijst als die van dezelfde soort is; opsommingspunten onder een genummerde lijst worden dus geen genummerde punten. Een opsomming die je uit Word of Outlook plakt, wordt een echte opsomming. Andersom kun je wat je hier kopieert in Word, Outlook of een mail plakken: een opsomming blijft een opsomming, met vet, schuin en links, en een vinkje wordt ☐ of ☑. <kbd>Enter</kbd> in een codeblok geeft een nieuwe regel in de code; in een tabelcel kan dat niet, want een tabel in markdown heeft één regel per rij. Links, codelabels en werkdruklabels kun je niet doortypen, wel aanklikken. Een link met een geblokkeerd adres (zoals <code>javascript:</code>) staat er als gewone tekst: je kunt hem niet aanklikken en niet doortypen, maar hij blijft in het bestand staan. Bij een codelabel vooraan een regel zetten <kbd>Home</kbd>, een klik en de pijltjes omhoog en omlaag de cursor achter het label, vóór de tekst; <kbd>Enter</kbd> op die plek zet een lege regel boven de regel, en de code blijft bij haar tekst. Met <kbd>pijl links</kbd> stap je van daar vóór het label; <kbd>pijl rechts</kbd> zet de cursor weer erachter, en nog een keer <kbd>pijl links</kbd> gaat naar het eind van de regel erboven. Wat je vóór het label typt, komt vóór de code. Die staat dan niet meer vooraan en is geen label meer zodra je de regel verlaat. Vóór het label werken de toetsen zoals vooraan elke regel: <kbd>Enter</kbd> zet een lege regel erboven, <kbd>Backspace</kbd> haalt eerst het vinkje en dan het opsommingsteken weg en voegt daarna samen met de regel erboven (de code blijft staan, als tekst), <kbd>Delete</kbd> haalt de code weg, <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten het punt in- en uitspringen, en <kbd>Shift</kbd>+<kbd>pijl links</kbd> selecteert het regeleinde ervoor. Sta je achter het label, dan selecteert <kbd>Shift</kbd>+<kbd>pijl links</kbd> eerst het label zelf. Achter "naar index" bij een kop en achter het werkdruklabel van een taak kun je de cursor niet zetten, hij blijft aan het eind van de tekst (ook met <kbd>End</kbd>). De werkdruklabels rekenen mee terwijl je typt: wijzig je de uren of de frequentie van een taak, dan staat even later het nieuwe getal erachter, en een nieuwe taak krijgt een label zodra frequentie en uren er staan. De werkbalk bovenaan blijft onder de balk staan als je scrolt. Hij heeft dezelfde knoppen als Bewerken, die werken op de plek van de cursor: <i>+ Nieuwe taak</i> (de taak komt standaard bij de cursor, onder het punt, de kop of de alinea; in het invulvenster kun je bij <i>Onder kop</i> ook een andere plek kiezen), <i>+ Volgnummer</i> (het nummer komt vooraan het punt, de kop of de alinea, ook in een citaat), <i>✎ Taak bewerken</i> (<kbd>F2</kbd>), <i>Urgent</i> (het punt, de alinea of de kop; staat de code op een eigen regel onder het punt, dan haalt Urgent hem daar weg), <i>Taak</i> (een nieuwe taak onder het punt, met de cursor erin; in een genummerde lijst met het volgende nummer, in een citaat binnen het citaat), <i>Punt</i> (hetzelfde, maar dan een gewoon opsommingspunt zonder vinkje; ook onder een taak), <i>Taak ⇄ punt</i> (van het punt bij de cursor een taak met vinkje maken, of van een taak weer een gewoon punt; een alinea wordt een taak; met een selectie wissel je alle punten erin tegelijk, ook een punt met subpunten, en de selectie blijft staan; urgent, subpunten en de rest van de regel blijven; op een lege regel, zoals net na <kbd>Enter</kbd> achter een kop, maken <i>Taak</i> en <i>Taak ⇄ punt</i> van die regel een taak) en <i>In/uitgeklapt</i>: daarmee bepaal je hoe de kop bij de cursor opent als de pagina wordt geladen, met elke klik de volgende stand: <i>gesloten</i>, <i>geopend</i> of <i>standaard</i> (<code>##</code>- en <code>###</code>-koppen dicht, andere open); de sectie volgt meteen en een melding noemt de stand. Met de keuzelijst <i>Alinea / Kop 1–6</i> zet je de regel bij de cursor om naar een alinea of een kop van niveau 1 tot en met 6; de lijst laat zien wat er nu staat. Een opsommingspunt zonder subpunten kan ook een kop worden. Staat er geen lege regel boven de nieuwe kop, dan komt die erbij. Verder <b>B</b> en <i>I</i> voor vet en schuin, <i>Link</i> (de kettingschakel), de pijltjes <i>Ongedaan maken</i> en <i>Opnieuw</i> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> en <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>; na ongedaan maken staat de cursor weer waar hij vóór de wijziging stond), <i>Wijzigingen weggooien</i>, en de status: of er iets niet is opgeslagen. <i>Link</i> maakt een link of bewerkt er een. Selecteer je tekst, dan wordt die tekst de link; zonder selectie komt de link bij de cursor. Selecteer je een link (of een deel ervan), of staat de cursor er direct voor of achter, dan pas je de tekst en het adres aan of haal je de link weg; de tekst blijft dan staan. Een adres is een webadres (<code>https://…</code> of <code>www.…</code>), een mailadres of een pad naar een bestand; spaties en haakjes daarin worden <code>%20</code>, <code>%28</code> en <code>%29</code>. Laat je de tekst ongewijzigd, dan blijft opmaak als vet erin staan. Opslaan gaat zoals in Bewerken, met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i>. Lukt opslaan niet (bijvoorbeeld zonder toestemming, of omdat een ander programma het bestand bezet houdt), dan zie je dat met de reden in de status en in een melding; je tekst blijft staan en <kbd>Ctrl</kbd>+<kbd>S</kbd> probeert het opnieuw. Alleen wat je wijzigt, verandert in <code>werkdruk.md</code>: de rest van het bestand blijft teken voor teken gelijk, ook de tekens van je opsommingen en de verborgen codes. Zijn er niet-opgeslagen wijzigingen, dan hoort een vinkje daarbij en wordt het pas met de rest opgeslagen. Met <kbd>Esc</kbd> stop je met typen, zodat de sneltoetsen weer werken. Typ of plak je een code, zoals <code>- </code> of <code># </code> vooraan een regel, <code>*nadruk*</code>, <code>!!urgent!!</code> of <code>&lt;!-- urgent --&gt;</code>, dan staat die eerst letterlijk op het scherm. Zodra je de regel verlaat (met de pijltjes of door ergens anders te klikken), bij opslaan en als je terugkomt in Document, toont Document de echte vorm: een punt, een kop, nadruk of urgent. Wat je dan ziet, is wat er in <code>werkdruk.md</code> komt. Een project- of TPO-code die je vooraan een punt of kop typt, wordt op hetzelfde moment een label dat de notities opent. De index bovenaan volgt je koppen terwijl je typt. Onder de werkbalk staat, net als in Bewerken, de <i>opzet van een werkdruktaak</i>: staat de cursor in een taak, dan licht het deel op dat je bewerkt (taak, frequentie, uur per keer, wanneer, locatie of opmerkingen) en zijn ontbrekende delen gemarkeerd; met <i>Hoe schrijf ik een taak?</i> open je de uitleg.</p>
     <p><b>Een bestand bij je document bewaren.</b> Sleep een of meer bestanden vanuit de Verkenner (Mac: de Finder) naar het tabblad <b>Document</b>. Tijdens het slepen staat er <i>Laat los om het bestand in hoofdmap/ te bewaren en een link in het document te zetten</i>. De pagina zet een kopie in de map <code>hoofdmap</code>, naast <code>werkdruk.md</code> (de map komt er bij het eerste bestand), en zet een link naar het bestand in je document, met de bestandsnaam als tekst. Laat je het los op een punt of taak, dan komt de link achter de tekst van dat punt, op dezelfde regel (heeft het punt subpunten, dan achter de eerste regel; staat er <code>&lt;!-- urgent --&gt;</code> achteraan, dan ervoor). Er komt dus geen punt bij, en de taak blijft dezelfde taak: de tekst van een link telt nooit als frequentie, uren of wanneer. Laat je het los op een kop, alinea, tabel of codeblok, dan komt de link als losse regel eronder; zo'n regel is geen taak. Laat je het naast de tekst los, dan gaat het net zo bij het blok waar de cursor staat, en staat de cursor niet in het document, dan komt de link als losse regel onderaan. Meer bestanden tegelijk komen achter elkaar op die regel. Sla daarna het document op om de link te bewaren; met <i>Ongedaan maken</i> haal je de link weer weg (het bestand blijft in <code>hoofdmap</code> staan). Een klik op de link opent het bestand; dat werkt als het bestand van de pagina (<code>index.html</code>, tot v358 <code>werkdruk-in-beeld.html</code>) in je gegevensmap staat, net als bij de bijlagen van een project. Er wordt nooit een bestand overschreven: staat er al een bestand met die naam en dezelfde inhoud, dan komt er alleen een link bij; is de inhoud anders, dan krijgt het nieuwe bestand een volgnummer, zoals <code>offerte (2).pdf</code>. Lukt het kopiëren niet, dan blijft er geen half bestand en geen link achter en lees je per bestand waarom. Er wordt één keer tegelijk gekopieerd: wat je neerzet terwijl het kopiëren nog loopt, noemt de melding, en dat sleep je daarna opnieuw. Zolang er een map open is waarin de pagina kan schrijven, vervangt een bestand dat je neerzet nooit je document en blijft je map open. Zet je het in een ander tabblad neer (ook <code>instellingen.md</code>), dan zegt een melding dat je het in Document kunt neerzetten, of via <b>Bron</b> een ander bestand kunt openen; staat er een venster open, dan gebeurt er niets. Een map die je naar de pagina sleept, opent die map, zoals altijd. Geeft de browser geen bestand door (zo gaat dat vaak bij een bijlage uit een mailprogramma of vanaf een webpagina), dan zegt een melding dat; bewaar het bestand dan eerst in een map en sleep het van daaruit. Zonder zo'n map (geen map gekozen, een map die alleen gelezen kan worden, zoals in Firefox en Safari, een los bestand of het voorbeeld) opent een bestand dat je neerzet als document, zoals altijd.</p>
     <p>Wijzigt een ander programma (bijvoorbeeld Kladblok) het bestand, dan ververst de pagina: meteen als de browser wijzigingen zelf kan melden, anders binnen enkele seconden. Wijs het label <i>Ververst automatisch</i> onderaan de zijbalk aan om te zien welke van de twee. Gewijzigde secties lichten oranje op en krijgen een oranje stip; met de knop <i>n secties gewijzigd</i> of de toets <kbd>w</kbd> spring je erlangs.</p>
     <p>Het tabblad <b>Mindmap</b> toont de koppen als een boom rond de <code>#</code>-kop. Klik op een tak om hem uit te klappen (zijn er onder de tak nog punten verborgen, dan worden die meteen getoond); klik nogmaals om hem in te klappen. Dubbelklik om naar die plek in het document te gaan, sleep om te verplaatsen en scroll om te zoomen. Standaard zie je koppen 1 tot en met 3; een gestippeld bolletje geeft het aantal verborgen opsommingspunten (klik erop of druk op <kbd>p</kbd>). Een kop met de naam "Verwerkt" of met <code>&lt;!-- ingeklapt --&gt;</code> start dicht. De knoppen boven de mindmap: <i>Passend</i> (alles in beeld), <i>+</i> en <i>−</i> (zoomen), <i>Alles uitklappen</i>, <i>Alles inklappen</i>, <i>Standaard</i> (terug naar koppen 1 tot en met 3, zonder opsommingen), <i>Opsommingen: aan/uit</i> (de punten onder de koppen wel of niet tonen), <i>Taken: aan/uit</i> (bij elke kop het aantal afgevinkte taken en alle taken eronder, zoals 1/2; standaard uit), <i>Projectnummers: aan/uit</i> (de code vooraan een kop of punt, zoals 482828 of 2026-117, wel of niet tonen; welke codes dat zijn, stel je in bij Instellingen → Codes voor notities; standaard uit) en <i>Dikte naar uren: aan/uit</i> (de lijn naar een tak wordt dikker naarmate er meer uren per jaar aan werkdruktaken onder staan; standaard aan). Ook als de projectnummers uit staan, vind je een kop of punt met het zoekveld op zijn nummer, en zie je het volledige nummer als je de knoop aanwijst.</p>
@@ -9619,6 +9631,15 @@ WIB.kern.document = (function () {
     return uit.join('\n');
   }
 
+  /* Geplakte platte tekst opschonen (v376). Regeleinden van Windows (\r\n) en oude Macs (\r) worden \n, en een regeleinde
+     aan het begin of eind gaat weg: een regel uit een andere app eindigt vaak met een regeleinde, en dat splitste het punt of
+     gaf een lege taak. Plak je in een punt (inPunt), dan tellen lege regels niet: een lege regel gaf een leeg punt of een losse
+     alinea buiten de lijst. In een alinea blijft een lege regel een grens tussen alinea's. Spaties en tabs blijven staan. */
+  function plakSchoon(tekst, inPunt) {
+    const kaal = String(tekst || '').replace(/\r\n?/g, '\n').replace(/^(?:[ \t]*\n)+/, '').replace(/(?:\n[ \t]*)+$/, '');
+    return inPunt ? kaal.replace(/\n[ \t]*(?=\n)/g, '') : kaal;
+  }
+
   // De HTML van een selectie voor het klembord (v263): alleen de structuur (lijsten, alinea's, koppen, vet, schuin, links),
   // zonder wat de pagina zelf toevoegt. Een vinkje wordt ☐ of ☑. Zo blijft een opsomming in Word, Outlook of een mail een
   // opsomming. Werkt op dezelfde minimale knoopinterface als het terugzetten naar markdown.
@@ -10560,7 +10581,7 @@ WIB.kern.document = (function () {
         '. Wil je ze terugzetten? Ze staan dan weer als Niet opgeslagen in ' + (o.waar || 'de pagina') + '; ' + naam + ' verandert pas als je opslaat.' +
         (o.later ? ' Let op: ' + naam + ' is daarna nog gewijzigd (' + o.later + '). Sla je de teruggezette tekst op, dan vervalt die latere wijziging.' : '') };
   }
-  return { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, sneltoetsLetter, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, mmStanden, mmAfwijkingen, inline, reKenmerk, wisselUrgent, wisselUrgentBlok, wisselUrgentBijRegel, blokken, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, historieOpbouw, historieSamen, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, voegDaginvoerSamen, zonderVermelding, platFilter, totaalIndeling, stelSamen, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, takDikte };
+  return { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, sneltoetsLetter, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, mmStanden, mmAfwijkingen, inline, reKenmerk, wisselUrgent, wisselUrgentBlok, wisselUrgentBijRegel, blokken, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, historieOpbouw, historieSamen, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, voegDaginvoerSamen, zonderVermelding, platFilter, totaalIndeling, stelSamen, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, plakSchoon, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, takDikte };
 })();
 </script>
 <script data-deel="document">
@@ -10576,7 +10597,7 @@ WIB.kern.document = (function () {
 
   const escapeHtml = WIB.hulp.esc;
   // de DOM-vrije logica (markdown, regels, historie, daginvoer) staat sinds v108 in WIB.kern.document
-  const { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, inline, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, reKenmerk, wisselUrgentBlok, wisselUrgentBijRegel, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, zonderVermelding, platFilter, totaalIndeling, stelSamen, takDikte, mmStanden, mmAfwijkingen, sneltoetsLetter } = WIB.kern.document;
+  const { lint, lintNaUpdate, naUpdateTelling, naUpdateZin, linkMd, linkUitMd, inlineMd, inline, CONCEPT_PAD, conceptStap, conceptBijOpenen, conceptVraag, conceptMoment, reKenmerk, wisselUrgentBlok, wisselUrgentBijRegel, losMarkdown, regelsOnder, regelsBoven, linkInvoeging, lijstUitTekst, plakSchoon, klembordHtml, vormVan, wisselTaak, tekstsoortRegels, markdownNaarHtml, scanRegels, regelDiff, maakVermelding, serialiseerHistorie, parseHistorie, bomVan, parseDaginvoer, daginvoerVoorloop, serialiseerDaginvoer, daginvoerOpslaan, daginvoerToevoegen, daginvoerArchiveren, daginvoerVervangen, historieBijschrijven, historieHerschrijven, historieVervangen, historieLeegmaken, archiefBijschrijven, jaarovergangOpslaan, samenMetVorige, laatsteTaakAantal, vinkAf, zonderVermelding, platFilter, totaalIndeling, stelSamen, takDikte, mmStanden, mmAfwijkingen, sneltoetsLetter } = WIB.kern.document;
 
   /* ---------- Interface ---------- */
 
@@ -13669,7 +13690,7 @@ WIB.kern.document = (function () {
   window.WIB.editor = { maak: function (o) {
     const el = o.el;
     let basis = '', vuil = new WeakSet(), gewijzigd = false, timer = null, terugS = [], vooruitS = [], voorPlek = null;
-    let onzeker = false, bewerkt = null, vormT = null, muis = false, muisDoel = null, muisY = 0, comp = false, taakEnter = null, enterBlok = null, aan = false, getypt = false, samenEind = null, labelsWeg = false, eigenOpdracht = false, drieklik = null, lijstNaad = null, pijlBezig = false, voorLabel = null;
+    let onzeker = false, bewerkt = null, vormT = null, muis = false, muisDoel = null, muisY = 0, comp = false, taakEnter = null, enterBlok = null, aan = false, getypt = false, samenEind = null, urgentEind = false, labelsWeg = false, eigenOpdracht = false, drieklik = null, lijstNaad = null, pijlBezig = false, voorLabel = null;
     const melding = function (t) { if (o.melding) o.melding(t); };
     const status = function () { if (o.status) o.status(); };
     const geenCursor = function () { return 'Zet eerst de cursor in de tekst' + (o.inHet ? ' van ' + o.inHet : '') + '.'; };
@@ -14339,6 +14360,34 @@ WIB.kern.document = (function () {
       r.setEnd(eind.startContainer, eind.startOffset);
       return true;
     }
+    /* v376: hele punten geselecteerd (drie keer klikken, Shift+pijl omlaag vanaf het begin, slepen tot vooraan het volgende
+       punt) en dan typen, plakken of Enter: alleen de tekst van het eerste punt wordt vervangen. Dat punt houdt zijn vinkje en
+       soort; de andere hele punten in de selectie gaan weg, zoals bij knippen (knipPunten). Het punt waar de selectie vooraan
+       eindigt, blijft zoals het was. Voorheen bleef er een lege taak staan en kwam de tekst vast aan dat volgende punt, dat
+       zijn vinkje, [x] en urgent kwijtraakte (eindVoorTaak). Daarna is de tekst van het eerste punt geselecteerd: typen of
+       plakken vervangt die zoals binnen één regel (de opmaak van urgent blijft); met wis gaat ze eerst weg (Enter). Geeft
+       true als dat zo is gedaan. */
+    function helePuntenLeeg(wis) {
+      const k = selectie();
+      if (!k || !k.punt || !(k.klik || k.eindLeeg) || !k.punt.isConnected) return false;
+      const A = k.punt;
+      if (A.querySelector(':scope > p, :scope > pre, :scope > table, :scope > blockquote')) return false;
+      if (!k.klik) {
+        const alle = Array.prototype.slice.call(el.querySelectorAll(CURSORBLOK)), iA = alle.indexOf(A), iB = alle.indexOf(k.slot);
+        if (iB <= iA) return false;
+        const rest = alle.slice(iA + 1, iB), R = rest.filter(function (x) { return x.tagName === 'LI'; });
+        if (rest.some(function (x) { return x.tagName !== 'LI' && R.indexOf(x.closest('li')) < 0; })) return false;
+        if (R.length && !knipPunten({ punt: R[0], slot: k.slot, bereik: k.bereik, klik: false, eindLeeg: true })) return false;
+      }
+      drieklik = null;
+      const van = beginVanTekst(A), tot = eindVanTekst(A), r = document.createRange();
+      r.setStart(van.startContainer, van.startOffset);
+      if (r.comparePoint(tot.startContainer, tot.startOffset) > 0) r.setEnd(tot.startContainer, tot.startOffset);
+      el.focus({ preventScroll: true });
+      zetCursor(r);
+      if (wis && !r.collapsed) opdracht('delete');
+      return true;
+    }
 
     /* ---------- Enter en Backspace zoals in een tekstverwerker (v186) ---------- */
     // v193: een afbeelding (ook een niet geladen afbeelding) en een nummerlabel tellen als inhoud; in een opsommingspunt
@@ -14441,6 +14490,40 @@ WIB.kern.document = (function () {
       los.forEach(function (k) { span.appendChild(k); });
       herstel(c);
     }
+    /* v376: voegen twee regels samen (Delete aan het eind van de bovenste, Backspace vooraan de onderste, een selectie van de
+       ene tot in de andere weghalen, knippen of overschrijven) en was de onderste urgent, dan bleef alleen de bovenste over,
+       zonder urgent. Urgent blijft nu als een van beide regels urgent was. urgentVan kijkt vóór het samenvoegen,
+       urgentNaSamen zet het daarna op de regel met de cursor. */
+    function isUrgent(x) { return !!x && (x.tagName === 'LI' ? x.classList.contains('heeft-urgent') : x.tagName === 'P' && x.classList.contains('urgent')); }
+    function urgentVan(r) {
+      if (!r) return false;
+      const a = blokBij(r.startContainer), b = blokBij(r.endContainer);
+      return !!a && !!b && a !== b && el.contains(a) && el.contains(b) && (isUrgent(a) || isUrgent(b));
+    }
+    function urgentNaSamen(urg) {
+      const sel = window.getSelection(), blok = urg && sel && sel.rangeCount ? blokBij(sel.anchorNode) : null;
+      if (blok && el.contains(blok) && !isUrgent(blok)) {
+        if (blok.tagName === 'P' && !blok.closest('li')) { blok.classList.add('urgent'); vuil.add(blok); }
+        else if (blok.tagName === 'LI') {
+          // de eigen tekst van het punt in de omhulling van urgent, zoals bij het tekenen (zonder het vakje en de subpunten)
+          const eigen = [];
+          for (let k = blok.firstChild; k; k = k.nextSibling) {
+            if (k.nodeType === 1 && k.matches('input')) continue;
+            if (k.nodeType === 1 && (k.matches(TOEVOEGSEL) || /^(UL|OL|P|DIV|BR)$/.test(k.tagName))) break;
+            eigen.push(k);
+          }
+          const c = bewaar(), span = document.createElement('span');
+          span.className = 'urgent';
+          blok.classList.add('heeft-urgent');
+          if (eigen.length) blok.insertBefore(span, eigen[0]); else blok.insertBefore(span, blok.querySelector(':scope > ul, :scope > ol, :scope > br'));
+          eigen.forEach(function (k) { span.appendChild(k); });
+          span.querySelectorAll('span.urgent:not(.kop-urgent)').forEach(function (u) { u.replaceWith.apply(u, Array.prototype.slice.call(u.childNodes)); });
+          vuil.add(blok);
+          herstel(c);
+        }
+      }
+      urgentSamen(liBij());
+    }
     function doelBereik(e) {
       const d = e.getTargetRanges ? e.getTargetRanges()[0] : null;
       if (d) { const r = document.createRange(); r.setStart(d.startContainer, d.startOffset); r.setEnd(d.endContainer, d.endOffset); return r; }
@@ -14521,9 +14604,9 @@ WIB.kern.document = (function () {
     /* v264: Backspace vooraan een punt met tekst voegde het meteen samen met de regel erboven. Zoals in een tekstverwerker
        gaat nu eerst het punt zelf weg: een subpunt springt een niveau terug (zoals Shift+Tab), een punt op het hoogste niveau
        wordt een alinea (het opsommingsteken verdwijnt, de lijst gaat eronder verder). Nog eens Backspace voegt de alinea
-       samen met de regel erboven, en de lijst is dan weer één lijst. Een leeg punt gaat nog steeds in één keer weg, en een
-       punt op het hoogste niveau mét subpunten voegt meteen samen (de subpunten komen onder het samengevoegde punt, v250):
-       als alinea zou het zijn subpunten kwijtraken. */
+       samen met de regel erboven, en de lijst is dan weer één lijst. Een leeg punt gaat nog steeds in één keer weg.
+       v376: ook een punt op het hoogste niveau mét subpunten wordt een alinea; de subpunten komen een niveau hoger als lijst
+       onder die alinea, vóór de punten die erachter stonden (tot v375 voegde het punt meteen samen met de regel erboven). */
     function backspaceVoorPunt(e) {
       const sel = window.getSelection();
       if (!sel || !sel.isCollapsed) return false;
@@ -14534,17 +14617,18 @@ WIB.kern.document = (function () {
       const voor = document.createRange(); voor.setStart(li, 0); voor.setEnd(sel.anchorNode, sel.anchorOffset);
       if (voor.cloneContents().querySelector('img, .afbeelding-placeholder, .nr-label, a, button')) return false;
       const sub = li.parentNode.parentNode && li.parentNode.parentNode.tagName === 'LI';
-      if (!sub && li.querySelector(':scope > ul, :scope > ol')) return false;
       e.preventDefault();
       if (sub) { const c = bewaar(); if (uitspringen(li) && c) { c.teken = 0; herstel(c); } return true; }
       puntNaarAlinea(li);
       return true;
     }
     function puntNaarAlinea(li) {
-      const lijst = li.parentNode, na = [], p = document.createElement('p');
+      const lijst = li.parentNode, na = [], p = document.createElement('p'), subs = [];
       for (let k = li.nextElementSibling; k; k = k.nextElementSibling) na.push(k);
       Array.prototype.slice.call(li.childNodes).forEach(function (k) {
         if (k.nodeType === 1 && k.matches(TOEVOEGSEL)) return;
+        // v376: subpunten komen niet in de alinea, maar als lijst eronder (zie hieronder)
+        if (k.nodeType === 1 && /^(UL|OL)$/.test(k.tagName)) { subs.push(k); return; }
         // een urgent punt (<!-- urgent -->) wordt een urgente alinea, zonder de omhulling van het punt
         if (k.nodeType === 1 && k.tagName === 'SPAN' && k.classList.contains('urgent') && !k.classList.contains('kop-urgent') && li.classList.contains('heeft-urgent')) { while (k.firstChild) p.appendChild(k.firstChild); return; }
         p.appendChild(k);
@@ -14552,13 +14636,22 @@ WIB.kern.document = (function () {
       if (li.classList.contains('heeft-urgent')) p.className = 'urgent';
       if (p.lastChild && p.lastChild.nodeType === 3) p.lastChild.nodeValue = p.lastChild.nodeValue.replace(/\s+$/, '');
       lijst.parentNode.insertBefore(p, lijst.nextSibling);
-      if (na.length) {
+      // v376: de subpunten een niveau hoger, direct onder de alinea (hun insprong in het bestand verandert); de punten die
+      // erachter stonden, volgen in dezelfde lijst als die van dezelfde soort is
+      let plek = p, laatst = null;
+      subs.forEach(function (s) {
+        zonderBereik(s);
+        if (laatst && laatst.tagName === s.tagName) { while (s.firstChild) laatst.appendChild(s.firstChild); s.remove(); }
+        else { plek.parentNode.insertBefore(s, plek.nextSibling); plek = laatst = s; }
+      });
+      if (na.length && laatst && laatst.tagName === lijst.tagName) na.forEach(function (k) { if (lijst.tagName === 'OL') zonderBereik(k); laatst.appendChild(k); });
+      else if (na.length) {
         const l = document.createElement(lijst.tagName.toLowerCase());
         if (lijst.tagName === 'OL') l.setAttribute('start', String((+(lijst.getAttribute('start') || 1)) + Array.prototype.indexOf.call(lijst.children, li)));
         // v271: de punten eronder houden hun regels uit het bestand, en daarmee hun teken (* of +); voorheen werden ze
         // opnieuw opgebouwd met "-". In een genummerde lijst niet: daar begint de lijst eronder bij een ander nummer.
         na.forEach(function (k) { if (lijst.tagName === 'OL') zonderBereik(k); l.appendChild(k); });
-        p.parentNode.insertBefore(l, p.nextSibling);
+        plek.parentNode.insertBefore(l, plek.nextSibling);
       }
       li.remove();
       if (!lijst.children.length) lijst.remove(); else vuil.add(lijst);
@@ -14596,6 +14689,19 @@ WIB.kern.document = (function () {
       li.classList.remove('taak');
       vuil.add(li);
     }
+    /* v376: Delete aan het eind van een regel (punt, alinea of kop) direct boven een kop doet niets. Voorheen voegde de browser
+       de kop samen met die regel: de koptekst kwam achter de regel en de kop verdween, met zijn verborgen codes
+       (<!-- uitgeklapt -->, urgent). Een selectie over een kop heen weghalen blijft wel samenvoegen: dat is een bewuste keuze. */
+    function deleteVoorKop(e) {
+      const sel = window.getSelection();
+      if (!sel || !sel.rangeCount || !sel.isCollapsed) return false;
+      const blok = blokBij(sel.anchorNode);
+      if (!blok || !el.contains(blok) || blok.closest('pre, td, th') || !heeftTekst(blok) || tekstNaCursor(blok)) return false;
+      const alle = Array.prototype.slice.call(el.querySelectorAll(CURSORBLOK)), volgend = alle[alle.indexOf(blok) + 1];
+      if (!volgend || !/^H[1-6]$/.test(volgend.tagName)) return false;
+      e.preventDefault();
+      return true;
+    }
     // v250: Delete aan het eind van een regel met een taak eronder deed niets (de browser voegt niet samen met een blok dat
     // met een vinkje begint). Nu komt de tekst van de taak achter de regel, zonder vinkje, zoals bij Backspace vooraan de taak.
     function deleteVoorTaak(e) {
@@ -14612,11 +14718,11 @@ WIB.kern.document = (function () {
       const naad = naadBij(blok);
       if (vak) vakWeg(volgend, vak);
       const r = document.createRange(); r.setStart(sel.anchorNode, sel.anchorOffset); r.setEnd(volgend, 0);
-      const samen = samenVan(r);
+      const samen = samenVan(r), urg = urgentVan(r);
       toevoegselsWeg(r);
       zetCursor(eindVanTekst(blok));
       opdracht('forwardDelete');
-      naSamenvoegen(samen); urgentSamen(liBij()); sluitNaad(naad); labelsTerug();
+      naSamenvoegen(samen); urgentNaSamen(urg); sluitNaad(naad); labelsTerug();
       return true;
     }
     // Backspace in een lege kop of alinea (v195): alleen dat blok weg en de cursor aan het eind van het blok erboven. De
@@ -14811,7 +14917,7 @@ WIB.kern.document = (function () {
       if (e.inputType === 'historyUndo') { e.preventDefault(); terug(); return; }
       if (e.inputType === 'historyRedo') { e.preventDefault(); vooruit(); return; }
       if (o.voorInvoer) o.voorInvoer();
-      samenEind = null; lijstNaad = null;
+      samenEind = null; lijstNaad = null; urgentEind = false;
       cursorVoorTerug();   // nooit typen achter "naar index" (v239)
       cursorNaVak();       // en nooit vóór het vakje van een taak (v264)
       uitLabel();          // en nooit in of vóór het codelabel (v271)
@@ -14840,6 +14946,12 @@ WIB.kern.document = (function () {
       // v265: hele punten geselecteerd en Delete of Backspace: de punten gaan zelf weg, net als bij knippen (v263). Voorheen
       // bleef er een lege taak achter en raakte de taak eronder zijn vakje kwijt.
       if (/^deleteContent(Backward|Forward)$/.test(e.inputType)) { const k = selectie(); if (k && k.md && k.punt && knipPunten(k)) { e.preventDefault(); labelsTerug(); return; } }
+      // v376: hele punten geselecteerd en typen of Enter: alleen de tekst van het eerste punt wordt vervangen (zie
+      // helePuntenLeeg); bij Enter gaat alleen die tekst weg en blijft het punt (of de taak, met een leeg vinkje) leeg staan,
+      // zoals in een tekstverwerker. De doelbereiken van deze gebeurtenis gelden dan niet meer (die gingen over de oude
+      // selectie): niet gebruiken voor samenVan hieronder.
+      const heel = /^insert(Text|Paragraph|LineBreak)$/.test(e.inputType) && !window.getSelection().isCollapsed && helePuntenLeeg(e.inputType !== 'insertText');
+      if (heel && e.inputType !== 'insertText') { e.preventDefault(); labelsTerug(); return; }
       if (/^(insert|delete)/.test(e.inputType)) { const s = window.getSelection(), r = s.rangeCount && !s.isCollapsed ? s.getRangeAt(0).cloneRange() : null, grens = regelgrenzen(r); if (eindVoorTaak(r) || grens) zetCursor(r); }
       enterBlok = e.inputType === 'insertParagraph' ? enterVoorLabel() : null;
       if (e.inputType === 'insertParagraph' && enterNaKop(e)) return;
@@ -14849,8 +14961,9 @@ WIB.kern.document = (function () {
       if (e.inputType === 'deleteContentBackward' && backspaceVoorPunt(e)) return;
       { const s = window.getSelection(); lijstNaad = /^delete/.test(e.inputType) && s.rangeCount && s.isCollapsed ? naadBij(blokBij(s.anchorNode)) : null; }
       if (e.inputType === 'deleteContentBackward' && backspaceInLeegBlok(e)) return;
+      if (e.inputType === 'deleteContentForward' && deleteVoorKop(e)) return;
       if (e.inputType === 'deleteContentForward' && deleteVoorTaak(e)) return;
-      if (/^delete/.test(e.inputType) || !window.getSelection().isCollapsed) { const r = doelBereik(e); samenEind = samenVan(r); toevoegselsWeg(r); }
+      if (!heel && (/^delete/.test(e.inputType) || !window.getSelection().isCollapsed)) { const r = doelBereik(e); samenEind = samenVan(r); urgentEind = urgentVan(r); toevoegselsWeg(r); }
       // Enter in een taak geeft weer een taak: het nieuwe punt krijgt een (leeg) vinkje
       const li = e.inputType === 'insertParagraph' ? liBij() : null;
       taakEnter = li && li.querySelector(':scope > input[type="checkbox"]') ? li : null;
@@ -14908,6 +15021,7 @@ WIB.kern.document = (function () {
       const sel = window.getSelection();
       plaatshouderWeg(sel && sel.rangeCount ? blokBij(sel.anchorNode) : null);
       if (samenEind) { const x = samenEind; samenEind = null; naSamenvoegen(x); urgentSamen(liBij()); }
+      if (urgentEind) { urgentEind = false; urgentNaSamen(true); }   // v376
       if (lijstNaad) { const x = lijstNaad; lijstNaad = null; sluitNaad(x); }
       // v277: wat je bij een taak vóór het codelabel typt, zet de browser vóór de spatie achter het vakje. Eindigt het op een
       // spatie, dan staan er twee vóór de code; de oude gaat weg.
@@ -15050,14 +15164,21 @@ WIB.kern.document = (function () {
        zijn tekst begint en voorbij zijn eind gaat: tot vooraan een volgend blok (Shift+pijl omlaag) of door drie keer
        klikken. Dan gaat het punt als punt mee (met zijn vinkje), niet als een stuk tekst. Het blok waar de selectie
        vooraan eindigt, hoort er niet bij. */
-    function selectie() {
+    /* v376: met knip: is alle tekst van één punt geselecteerd (dubbelklik op het enige woord, of van het begin tot het eind),
+       dan telt dat bij knippen als het hele punt, net als drie keer klikken: het punt gaat weg in plaats van leeg te blijven
+       staan. Niet bij kopiëren, en niet bij een punt met subpunten (die zouden hun punt kwijtraken). Ook niet bij een taak
+       (daar blijft het lege vakje staan om in te typen, v253–v255) of een punt met een codelabel (de code is niet
+       geselecteerd en blijft staan, v271). */
+    function selectie(knip) {
       const sel = window.getSelection();
       if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
       const r = sel.getRangeAt(0).cloneRange();
       if (!el.contains(r.commonAncestorContainer)) return null;
       const begin = blokBij(r.startContainer), slot = blokBij(r.endContainer);
       const punt = begin && begin.tagName === 'LI' && el.contains(begin) && vooraanRegel(begin, r.startContainer, r.startOffset) ? begin : null;   // v265: ook direct na het codelabel
-      const klik = !!(punt && drieklik && drieklik.blok === punt && drieklik.tekst === sel.toString());
+      const heelPunt = !!(knip && punt && begin === slot && vooraan(punt, r.startContainer, r.startOffset) && !tekstNa(punt, r.endContainer, r.endOffset) &&
+        !punt.querySelector(':scope > ul, :scope > ol, :scope > p, :scope > input[type="checkbox"]') && !codelabelVan(punt));
+      const klik = !!(punt && ((drieklik && drieklik.blok === punt && drieklik.tekst === sel.toString()) || heelPunt));
       const eindLeeg = !!(begin && slot && begin !== slot && el.contains(slot) && vooraanRegel(slot, r.endContainer, r.endOffset));
       const heel = !!punt && (klik || eindLeeg);
       // begint de selectie vooraan de tekst van een taak (na het vinkje), dan hoort het vinkje erbij
@@ -15188,7 +15309,7 @@ WIB.kern.document = (function () {
       return true;
     }
     function klembord(e, knippen) {
-      const k = selectie();
+      const k = selectie(knippen && aan);
       if (!k) return;
       e.preventDefault();
       e.clipboardData.setData('text/plain', k.tekst);
@@ -15199,11 +15320,11 @@ WIB.kern.document = (function () {
       if (knippen && aan && k.md && k.punt && knipPunten(k)) { labelsTerug(); return; }
       if (knippen && aan) {
         regelgrenzen(k.bereik); eindVoorTaak(k.bereik);
-        const heel = k.md && blokBij(k.bereik.startContainer) !== blokBij(k.bereik.endContainer), eind = samenVan(k.bereik);
+        const heel = k.md && blokBij(k.bereik.startContainer) !== blokBij(k.bereik.endContainer), eind = samenVan(k.bereik), urg = urgentVan(k.bereik);
         toevoegselsWeg(k.bereik);
         const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(k.bereik);
         opdracht('delete');
-        samenEind = null; naSamenvoegen(eind); urgentSamen(liBij());
+        samenEind = null; naSamenvoegen(eind); urgentNaSamen(urg);
         // hele punten geknipt: de browser laat een leeg punt (of lege taak) achter; dat hoort niet in het bestand
         const li = heel ? liBij() : null;
         if (li && !heeftTekst(li) && !li.querySelector('ul, ol')) {
@@ -15214,23 +15335,45 @@ WIB.kern.document = (function () {
         labelsTerug();   // pas na het opruimen (v250)
       }
     }
+    // v376: de lijst direct boven dit blok in het bestand (alleen lege regels ertussen), ook als die in een andere sectie staat;
+    // de buitenste lijst, niet een sublijst van het laatste punt. Anders null.
+    function lijstErboven(blok, regels, nr) {
+      const alle = Array.prototype.slice.call(el.querySelectorAll(CURSORBLOK)), vorig = alle[alle.indexOf(blok) - 1];
+      let lijst = vorig && vorig.tagName === 'LI' ? vorig.parentNode : null;
+      while (lijst && lijst.parentNode && lijst.parentNode.closest && lijst.parentNode.closest('ul, ol') && el.contains(lijst.parentNode.closest('ul, ol'))) lijst = lijst.parentNode.closest('ul, ol');
+      if (!lijst || !/^(UL|OL)$/.test(lijst.tagName) || !lijst.hasAttribute('data-tot') || lijst.closest('blockquote') !== blok.closest('blockquote')) return null;
+      const tot = +lijst.getAttribute('data-tot');
+      return tot < nr && !regels.slice(tot + 1, nr).some(function (x) { return x.replace(/[\s>]/g, ''); }) ? lijst : null;
+    }
+    // v376: geplakte platte tekst opgeschoond (plakSchoon in de document-kern); in een codeblok blijft de tekst zoals hij is
+    function plakTekst(t) {
+      const sel = window.getSelection(), n = sel && sel.rangeCount ? sel.anchorNode : null, x = n && (n.nodeType === 1 ? n : n.parentNode);
+      if (x && el.contains(x) && x.closest('pre')) return String(t || '').replace(/\r\n?/g, '\n');
+      return plakSchoon(t, !!liBij() && !inTabelOfCode());
+    }
     el.addEventListener('copy', function (e) { klembord(e, false); });
     el.addEventListener('cut', function (e) { klembord(e, true); });
     // plakken: platte tekst op de plek van de cursor; blokken (zie hierboven) onder het blok bij de cursor
     el.addEventListener('paste', function (e) {
       if (!aan) return;
       e.preventDefault();
-      const cd = e.clipboardData || window.clipboardData, t = cd.getData('text/plain');
-      // v263: tekst uit Word of Outlook met opsommingstekens ("•⇥tekst") komt als echte punten, niet als tekst met een bolletje
-      const md = cd.getData(KLEMBORD_MD) || (t && !inTabelOfCode() ? lijstUitTekst(t) : '');
+      const cd = e.clipboardData || window.clipboardData, ruw = cd.getData('text/plain'), mdKlem = cd.getData(KLEMBORD_MD);
       if (o.voorInvoer) o.voorInvoer();   // execCommand geeft geen beforeinput
+      // v376: hele punten geselecteerd: alleen de tekst van het eerste punt wordt vervangen (zie helePuntenLeeg)
+      { const s = window.getSelection(); if ((ruw || mdKlem) && s && s.rangeCount && !s.isCollapsed) helePuntenLeeg(); }
+      const t = plakTekst(ruw);
+      // v263: tekst uit Word of Outlook met opsommingstekens ("•⇥tekst") komt als echte punten, niet als tekst met een bolletje
+      const md = mdKlem || (t && !inTabelOfCode() ? lijstUitTekst(t) : '');
       if (md) {
         const sel = window.getSelection();
-        if (sel && sel.rangeCount && !sel.isCollapsed) { const r = sel.getRangeAt(0).cloneRange(), grens = regelgrenzen(r); if (eindVoorTaak(r) || grens) zetCursor(r); const eind = samenVan(sel.getRangeAt(0)); toevoegselsWeg(sel.getRangeAt(0)); opdracht('delete'); samenEind = null; naSamenvoegen(eind); }
+        if (sel && sel.rangeCount && !sel.isCollapsed) { const r = sel.getRangeAt(0).cloneRange(), grens = regelgrenzen(r); if (eindVoorTaak(r) || grens) zetCursor(r); const eind = samenVan(sel.getRangeAt(0)), urg = urgentVan(sel.getRangeAt(0)); toevoegselsWeg(sel.getRangeAt(0)); opdracht('delete'); samenEind = null; naSamenvoegen(eind); if (urg) urgentNaSamen(urg); }
         const nieuw = md.replace(/\r\n?/g, '\n').split('\n');
         if (inTabelOfCode()) { melding('Hele punten of alinea\'s kun je niet in een tabel of codeblok plakken.'); return; }
         // v246: staat de cursor nog niet in een regel (een notitie die net open is, een klik in de lege ruimte), dan komen
         // de blokken onder de laatste regel vóór de cursor; voorheen gebeurde er niets, met "Zet eerst de cursor in de tekst"
+        // v376: staat de cursor in een blok met tekst dat nog geen regelnummer heeft (net getypt, zoals een alinea na twee keer
+        // Enter), dan eerst het scherm naar de tekst tekenen; voorheen kwamen de punten dan onder de regel erboven
+        { const s = window.getSelection(), b = s && s.rangeCount && s.isCollapsed ? blokBij(s.anchorNode) : null; if (b && el.contains(b) && !cursorBlok() && heeftTekst(b)) klaar(); }
         if (!cursorBlok() && !cursorInBlokVoor()) { melding(geenCursor()); return; }
         regelActie(function (regels, nr, blok) {
           const eind = blok.hasAttribute('data-tot') ? +blok.getAttribute('data-tot') : nr;
@@ -15243,8 +15386,12 @@ WIB.kern.document = (function () {
           const s = window.getSelection(), hier = s && s.rangeCount && s.isCollapsed ? blokBij(s.anchorNode) : null;
           if (hier === blok && heeftTekst(blok) && vooraanRegel(blok, s.anchorNode, s.anchorOffset)) {
             // boven een alinea of kop direct onder een lijst: punten sluiten aan bij die lijst (onder het laatste punt)
-            const lijst = blok.tagName !== 'LI' && /^\s*(?:[-*+]|\d{1,9}[.)])\s/.test(nieuw[0] || '') ? blok.previousElementSibling : null;
-            const laatste = lijst && /^(UL|OL)$/.test(lijst.tagName) && lijst.hasAttribute('data-tot') ? lijst.lastElementChild : null;
+            // v376: alleen bij een lijst van dezelfde soort (opsomming bij opsomming, genummerd bij genummerd), anders een eigen
+            // lijst boven het blok (voorheen werden opsommingspunten en taken onder een genummerde lijst doorgenummerd). Ook
+            // boven een kop: de lijst staat dan aan het eind van de sectie erboven (voorheen een lege regel tussen de punten).
+            const soort = /^\s*(?:([-*+])|\d{1,9}[.)])\s/.exec(nieuw[0] || '');
+            const lijst = blok.tagName !== 'LI' && soort ? lijstErboven(blok, regels, nr) : null;
+            const laatste = lijst && lijst.tagName === (soort[1] ? 'UL' : 'OL') ? lijst.lastElementChild : null;
             const g = laatste && laatste.hasAttribute('data-regel') ? regelsOnder(regels, +laatste.getAttribute('data-regel'), +lijst.getAttribute('data-tot'), nieuw) : regelsBoven(regels, nr, nieuw);
             return { regels: g.regels, naar: g.at + g.aantal - 1 };
           }
@@ -15262,7 +15409,7 @@ WIB.kern.document = (function () {
       // ook over een selectie over blokken heen: execCommand geeft geen beforeinput
       const over = window.getSelection();
       if (t && over && over.rangeCount && !over.isCollapsed) { const r = over.getRangeAt(0).cloneRange(), grens = regelgrenzen(r); if (eindVoorTaak(r) || grens) zetCursor(r); }
-      const overR = over && over.rangeCount && !over.isCollapsed ? over.getRangeAt(0) : null, eind = samenVan(overR);
+      const overR = over && over.rangeCount && !over.isCollapsed ? over.getRangeAt(0) : null, eind = samenVan(overR), urg = urgentVan(overR);
       if (t && overR) toevoegselsWeg(overR);
       // v260: een stuk regel met een link (uit deze pagina geknipt of gekopieerd) komt terug met de link; in een codeblok als tekst
       const regel = t && !/\n/.test(t) ? cd.getData(KLEMBORD_REGEL) : '', hier = over && over.rangeCount ? over.anchorNode : null;
@@ -15277,7 +15424,8 @@ WIB.kern.document = (function () {
         opdracht('insertText', t);
         if (lijst && lijst.isConnected) Array.prototype.forEach.call(lijst.children, function (x) { if (waren.indexOf(x) < 0 && x.tagName === 'LI' && !x.querySelector(':scope > input[type="checkbox"]')) vakIn(x); });
       }
-      if (t && eind) { samenEind = null; naSamenvoegen(eind); urgentSamen(liBij()); }
+      if (t && eind) { samenEind = null; naSamenvoegen(eind); }
+      if (t && (eind || urg)) urgentNaSamen(urg);
       labelsTerug();
       setTimeout(function () { const s = window.getSelection(); bewerkt = s && s.rangeCount ? blokBij(s.anchorNode) : null; }, 0);
     });
