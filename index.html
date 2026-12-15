@@ -689,6 +689,9 @@ tr.jump:hover td { background: var(--accent-soft); }
   .document h1, .document h2, .document h3, .document h4, .document h5, .document h6 {
     font-weight: 600; line-height: 1.2; letter-spacing: -0.012em;
     margin: 1.8em 0 .5em;
+    /* v378: na een sprong staat de kop direct onder de balk bovenaan Document. --kopmarge is gemeten: de onderkant van die
+       balk plus 8 px, min de scroll-padding-top van html (die telt de browser er zelf bij op) */
+    scroll-margin-top: var(--kopmarge, 16px);
   }
   
   /* Zes duidelijk verschillende kopniveaus: grootte, gewicht, lettertype en kleur verschillen per niveau */
@@ -761,49 +764,50 @@ tr.jump:hover td { background: var(--accent-soft); }
   }
   .document .afbeelding-placeholder b { color: var(--inkt); font-weight: 500; }
   
-  /* Index van koppen */
-.inhoud {
-    margin: 0; padding: 28px 48px 0;
-    font-family: var(--font-body); font-size: var(--fs-l);
+  /* Kruimelpad (v378): waar je bent in het document, met een uitklaplijst van alle koppen; in de balk bovenaan Document */
+.kruimelbalk {
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+    padding: 5px 48px; border-bottom: 1px solid var(--line); font-family: var(--font-body);
   }
-  .inhoud details {
-    border: 1px solid var(--lijn); border-radius: 10px;
-    background: var(--vlak); padding: 0;
+  .kruimel-keuze { flex: 1 1 14em; min-width: 0; display: flex; }
+  .kruimel-knop {
+    display: inline-flex; align-items: center; gap: 8px; max-width: 100%; min-width: 0;
+    font: inherit; font-size: var(--fs-m); color: var(--ink); text-align: left;
+    background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 4px 8px; margin-left: -9px; cursor: pointer;
   }
-  .inhoud summary {
-    cursor: pointer; padding: 12px 18px; font-weight: 600;
-    list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  .kruimel-knop:hover, .kruimel-knop[aria-expanded="true"] { border-color: var(--line); background: var(--surface); }
+  .kruimel-knop:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* een te lang pad wordt ingekort met …: eerst de bovenliggende koppen, pas daarna de kop zelf */
+  .kruimel-pad { display: flex; min-width: 0; overflow: hidden; white-space: nowrap; }
+  .kruimel-pad > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; flex: 0 1 auto; }
+  .kruimel-pad > .kr-kop { flex-shrink: 0; max-width: 100%; }
+  .kruimel-pad .kr-boven, .kruimel-lijst .kr-boven { color: var(--muted); }
+  .kruimel-pad.kr-geen { color: var(--muted); font-style: italic; }
+  .kruimel-pijl { flex: none; color: var(--accent); font-size: var(--fs-s); font-weight: 700; line-height: 1; }
+  .kruimel-knoppen { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+  .kruimelbalk .knop { font-size: var(--fs-m); padding: 4px 10px; }
+  .kruimelbalk .kr-smal { display: none; }
+  .kruimel-lijst {
+    position: absolute; z-index: 5; left: 48px; top: calc(100% + 2px); width: min(720px, calc(100% - 96px));
+    max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px; list-style: none;
+    background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; box-shadow: var(--shadow);
+    font-size: var(--fs-m);
   }
-  .inhoud summary::-webkit-details-marker { display: none; }
-  .inhoud summary::before {
-    content: ''; width: 7px; height: 7px;
-    border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent);
-    transform: rotate(-45deg); transition: transform .15s;
+  .kruimel-lijst li { display: flex; align-items: baseline; gap: 4px; padding: 5px 8px; border-radius: 5px; cursor: pointer; }
+  .kruimel-lijst .kr-tekst { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+  .kruimel-lijst .voortgang, .kruimel-lijst .wijzigpunt { flex: none; }
+  .kruimel-lijst li[data-niveau="1"] { font-weight: 600; }
+  .kruimel-lijst li:hover { background: var(--accent-soft); }
+  .kruimel-lijst li:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--accent-soft); }
+  .kruimel-lijst li[aria-selected="true"] .kr-kop { color: var(--accent); }
+  @media (max-width: 720px) {
+    .kruimelbalk { padding-left: 16px; padding-right: 16px; flex-wrap: nowrap; }
+    .kruimel-keuze { flex-basis: 0; }
+    .kruimelbalk .kr-breed { display: none; }
+    .kruimelbalk .kr-smal { display: inline; }
+    .kruimel-lijst { left: 16px; width: calc(100% - 32px); }
   }
-  .inhoud details[open] summary::before { transform: rotate(45deg); }
-  .inhoud summary span { color: var(--grijs); font-weight: 400; }
-  .inhoud ol {
-    list-style: none; margin: 0; padding: 4px 18px 14px;
-  }
-  .inhoud li { padding: 3px 0; }
-  .inhoud li[data-niveau="1"] { font-weight: 600; }
-  .inhoud li[data-niveau="1"]:not(:first-child) { margin-top: 6px; }
-  .inhoud li[data-niveau="2"] { padding-left: 16px; }
-  .inhoud li[data-niveau="3"] { padding-left: 32px; font-size: var(--fs-l); }
-  .inhoud li[data-niveau="4"] { padding-left: 48px; font-size: var(--fs-l); }
-  .inhoud li[data-niveau="5"] { padding-left: 64px; font-size: var(--fs-m); }
-  .inhoud li[data-niveau="6"] { padding-left: 80px; font-size: var(--fs-m); }
-  .inhoud li[data-niveau="5"] a, .inhoud li[data-niveau="6"] a { color: var(--grijs); }
-  .inhoud a { color: var(--inkt); text-decoration: none; }
-  .inhoud a:hover { color: var(--accent); text-decoration: underline; }
-  .document h1, .document h2, .document h3, .document h4, .document h5, .document h6, #inhoud { scroll-margin-top: calc(var(--balkhoogte, 64px) + 16px); }
-  .terug {
-    font-family: var(--font-body); font-size: var(--fs-s); font-weight: 400; color: var(--grijs);
-    text-decoration: none; margin-left: 10px; vertical-align: middle;
-    text-transform: none; letter-spacing: normal;
-  }
-  .terug:hover { color: var(--accent); }
-  @media print { .terug { display: none; } }
+  @media print { .kruimelbalk { display: none; } }
 
   
   /* Inklapbare secties */
@@ -821,13 +825,6 @@ tr.jump:hover td { background: var(--accent-soft); }
   .sectie.ingeklapt > .kop-inklap { color: var(--grijs); }
   .sectie.ingeklapt > .sectie-inhoud { display: none; }
   .sectie > .kop-inklap:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-  .inhoud-knoppen { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }   /* v363: breekt af op een telefoon */
-  .inhoud-knoppen button {
-    font: inherit; font-size: var(--fs-m); font-weight: 500; color: var(--accent);
-    background: var(--accent-zacht); border: 1px solid transparent; border-radius: 6px;
-    padding: 4px 10px; cursor: pointer;
-  }
-  .inhoud-knoppen button:hover { border-color: var(--accent); }
   @media print { .sectie.ingeklapt > .sectie-inhoud { display: block; } .sectie > .kop-inklap::before { display: none; } .doc-werkbalk { display: none !important; } }
   /* Bewerken in Document (v173): de koptekst is te bewerken; in- en uitklappen gaat met het pijltje ervoor */
   .document[contenteditable="true"] { outline: none; }
@@ -878,7 +875,7 @@ tr.jump:hover td { background: var(--accent-soft); }
 
   
   /* 2. Voortgang van taken */
-/* sinds v177 alleen nog in de index, niet meer bij de kop zelf */
+/* sinds v177 alleen nog in de index (sinds v378 de koppenlijst van het kruimelpad), niet meer bij de kop zelf */
 .voortgang {
     display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; vertical-align: middle;
     font-family: var(--font-body); font-size: var(--fs-xs); font-weight: 500; color: var(--grijs);
@@ -1160,7 +1157,6 @@ tr.jump:hover td { background: var(--accent-soft); }
   
   /* Filter: alleen urgent */
 .filter-urgent .sectie:not(.u-toon), .filter-urgent .sectie-inhoud > :not(.u-toon):not(.sectie), .filter-urgent.document > :not(.u-toon):not(.sectie), .filter-urgent li:not(.u-toon) { display: none !important; }
-  .inhoud.filter-urgent li:not(.u-toon) { display: none !important; }
   .filter-melding { padding: 24px 48px; font-family: var(--font-body); color: var(--grijs); }
   .knop:disabled { opacity: .45; cursor: not-allowed; }
   .knop:disabled:hover { border-color: transparent; }
@@ -1194,7 +1190,7 @@ tr.jump:hover td { background: var(--accent-soft); }
     .document { padding: 0; }
   }
   @media (max-width: 640px) {
-    .leeg, .document, .colofon, .inhoud, .urgentblok { padding-left: 20px; padding-right: 20px; }
+    .leeg, .document, .colofon, .urgentblok { padding-left: 20px; padding-right: 20px; }
   }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
@@ -1305,7 +1301,7 @@ body {
 
 
 /* inhoud gecentreerd, Bewerken en Mindmap over de volle breedte */
-#hoofd > .document, #hoofd > .inhoud, #hoofd > .colofon, #hoofd > .filter-melding, #hoofd > .historie, #hoofd > .releasenotes { max-width: none; }
+#hoofd > .document, #hoofd > .colofon, #hoofd > .filter-melding, #hoofd > .historie, #hoofd > .releasenotes { max-width: none; }
 
 /* beginscherm: begrensde breedte, gecentreerd */
 #hoofd > .leeg { max-width: 1240px; margin-left: auto; margin-right: auto; }
@@ -2552,9 +2548,18 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <button type="button" class="linkish bw-weg" id="doc-weg" hidden>Wijzigingen weggooien</button>
     <span class="bw-status" id="doc-status" aria-live="polite"></span>
   </div>
+  <nav class="kruimelbalk" id="kruimelbalk" aria-label="Waar je bent in het document" hidden>
+    <div class="kruimel-keuze">
+      <button type="button" class="kruimel-knop" id="kruimel-knop" aria-haspopup="listbox" aria-expanded="false" aria-controls="kruimel-lijst" title="Alle koppen van het document; kies er een om ernaartoe te gaan (i)"><span class="kruimel-pad kr-geen" id="kruimel-pad"><span>Begin van het document</span></span><span class="kruimel-pijl" aria-hidden="true">▾</span></button>
+      <ul class="kruimel-lijst" id="kruimel-lijst" role="listbox" aria-label="Koppen in het document" hidden></ul>
+    </div>
+    <span class="kruimel-knoppen">
+      <button type="button" class="knop" id="doc-alles-in" aria-label="Alles inklappen" title="Alle secties inklappen; de #-koppen blijven open ([)"><span class="kr-breed">Alles inklappen</span><span class="kr-smal" aria-hidden="true">Inklappen</span></button>
+      <button type="button" class="knop" id="doc-alles-uit" aria-label="Alles uitklappen" title="Alle secties uitklappen (])"><span class="kr-breed">Alles uitklappen</span><span class="kr-smal" aria-hidden="true">Uitklappen</span></button>
+    </span>
+  </nav>
   <p class="layoutline bw-opzet" id="docLayoutLine">Opzet van een werkdruktaak: <code><span data-f="0">- taak</span> - <span data-f="1">frequentie</span> - <span data-f="2">uur per keer</span> - <span data-f="3">wanneer</span> - <span data-f="4">locatie</span> - <span data-f="5">opmerkingen</span></code><span class="sr-only" id="docLayoutNow" aria-live="polite"></span><button type="button" class="linkish" data-act="help-format">Hoe schrijf ik een taak?</button></p>
   </div>
-  <nav class="inhoud" id="inhoud" aria-label="Inhoud van het document" hidden></nav>
   <p class="filter-melding" id="filtermelding" hidden>Er zijn geen urgente items in dit bestand.</p>
   <section class="urgentblok" id="urgentblok" tabindex="-1" aria-label="Urgente items" hidden></section>
   <article class="document" id="document" hidden></article>
@@ -2627,6 +2632,12 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
     <h1>Release notes</h1>
     <p>Elke versie is een opgeleverd bestand. Vanaf v82 zijn Werkdruk in beeld en EBS (Extern Brein Systeem) samengevoegd tot één pagina en loopt de nummering van EBS door. De geschiedenis van beide projecten staat ongewijzigd onder de nieuwe versies. Nieuwste bovenaan. Per punt: <span class="soort nieuw">nieuw</span> = nieuwe of gewijzigde functionaliteit, <span class="soort herstel">herstel</span> = reparatie.</p>
 
+    <div class="release"><h2><span class="versie">v378</span> Kruimelpad in plaats van de index <span class="datum">15 dec 2026</span></h2><ul>
+      <li><span class="soort nieuw">nieuw</span>De inklapbare index boven het document en de link <i>naar index</i> achter elke kop zijn weg. In de plaats daarvan staat in Document onder de werkbalk een kruimelpad: het pad van de kop waar je bent, met de koppen erboven (<i>Dienstverlening &gt; Dienst 1</i>). Het volgt de cursor, en anders de kop waar je naartoe scrolt; boven de eerste kop staat <i>Begin van het document</i>. Het pad blijft met de werkbalk bovenaan staan. Een te lang pad wordt ingekort, eerst bij de koppen erboven.</li>
+      <li><span class="soort nieuw">nieuw</span>Een klik op het pad (of de toets <kbd>i</kbd>) opent een lijst met alle koppen, elk met zijn volledige pad, de voortgang (3/5) en het punt van een gewijzigde sectie; met <i>Alleen urgent</i> aan alleen de koppen met urgente items. Met de pijltjes kies je een kop, <kbd>Enter</kbd> springt ernaartoe (ingeklapte secties erboven klappen open) en <kbd>Esc</kbd> of een klik ernaast sluit de lijst. <i>Alles inklappen</i> en <i>Alles uitklappen</i> staan rechts in dezelfde balk.</li>
+      <li><span class="soort herstel">herstel</span>Na een sprong naar een kop (vanuit de index, een interne link, <kbd>j</kbd>/<kbd>k</kbd> of <i>n secties gewijzigd</i>) verdween de kop achter de werkbalk, omdat de pagina alleen rekening hield met de balk bovenaan. De kop staat nu direct onder de werkbalk, het kruimelpad en de opzetregel, ook op een smal scherm en als de werkbalk over twee regels loopt.</li>
+      <li><span class="soort nieuw">nieuw</span>Tests: zes in het nieuwe <code>tests/kruimelpad.browser.test.js</code> (de balk op zijn plek en geen index meer, de lijst met paden en het toetsenbord, de dichte balk bij scrollen en cursor, de sprong op 1400, 1000 en 400 px, Alles in- en uitklappen, en voortgang, wijzigpunt en Alleen urgent in de lijst); ze falen op v377. Bestaande tests die de index of "naar index" verwachtten, volgen het kruimelpad (v172, v173, v176, v177, v239, v256, v273 en de toets <kbd>i</kbd>). De golden masters zijn ongewijzigd. Hulp bijgewerkt: Document, Bewerken in Document, Alleen urgent en de sneltoetsen.</li>
+      <li>Handmatige actie: geen.</li></ul></div>
     <div class="release"><h2><span class="versie">v377</span> Plakken in een urgente taak en in een genummerde lijst <span class="datum">12 dec 2026</span></h2><ul>
       <li><span class="soort herstel">herstel</span>Plakte je in Document of het notitievenster tekst van meer regels aan het eind van een urgente taak, dan kwam de laatste regel vet in het bestand (<code>- [ ] **y** &lt;!-- urgent --&gt;</code>), terwijl het scherm iets anders liet zien. In Document en het notitievenster ging het bovendien verschillend. Nu zijn alle regels die uit het plakken komen gewone urgente taken, zonder vet, in beide gelijk, net als bij plakken midden in de taak.</li>
       <li><span class="soort herstel">herstel</span>Kopieerde je een genummerd punt en plakte je het in een genummerde lijst, dan hield het zijn nummer van het klembord (<code>1. eerste</code> onder <code>2. tweede</code>). Het telt nu door (<code>3. eerste</code>), en de punten eronder schuiven mee als ze netjes opliepen. Een lijst waarin overal <code>1.</code> staat, laat de pagina zo; subpunten houden hun eigen nummer. Hetzelfde geldt voor de knoppen <i>Taak</i> en <i>Punt</i> in een genummerde lijst: de punten eronder schuiven nu een nummer op.</li>
@@ -5087,9 +5098,9 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
 
   <section id="h-doc">
     <h3>Document en mindmap</h3>
-    <p>Het tabblad <b>Document</b> toont <code>werkdruk.md</code> als opgemaakte tekst. Elke kop vormt met de inhoud eronder een sectie die je met een klik op het pijltje vóór de kop in- en uitklapt. Standaard staan <code>##</code>- en <code>###</code>-koppen ingeklapt; klap je een <code>###</code> open, dan klapt alles eronder volledig uit. Bovenaan staat een inklapbare index met alle koppen, met de knoppen <i>Alles inklappen</i> en <i>Alles uitklappen</i>; elke kop heeft een link <i>naar index</i>. In de index staat bij koppen met afvinkbare taken de voortgang, bijvoorbeeld 3/5. Die telt ook mee terwijl je typt of afvinkt in tekst die nog niet is opgeslagen. Achter een werkdruktaak staat een label met de frequentie, de uren per keer en de uren per jaar, bijvoorbeeld <i>wekelijks · 2,00 u · 104,00 u per jaar</i>; klik erop om de cursor in die taak te zetten (staat het tabblad Bewerken aan, dan opent de taak daar).</p>
+    <p>Het tabblad <b>Document</b> toont <code>werkdruk.md</code> als opgemaakte tekst. Elke kop vormt met de inhoud eronder een sectie die je met een klik op het pijltje vóór de kop in- en uitklapt. Standaard staan <code>##</code>- en <code>###</code>-koppen ingeklapt; klap je een <code>###</code> open, dan klapt alles eronder volledig uit. Bovenaan, onder de werkbalk, staat het <b>kruimelpad</b>: het pad van de kop waar je bent, met alle koppen erboven, bijvoorbeeld <i>Dienstverlening &gt; Dienst 1</i>. Staat de cursor in het document, dan is dat de kop van de cursor; anders de kop waar je naartoe hebt gescrold. Boven de eerste kop staat er <i>Begin van het document</i>. Klik op het pad (of druk <kbd>i</kbd>) voor een lijst met alle koppen, elk met zijn volledige pad. Kies je een kop, dan klappen de secties erboven open en staat die kop direct onder de werkbalk. In de lijst ga je met <kbd>pijl omlaag</kbd> en <kbd>pijl omhoog</kbd>, <kbd>Enter</kbd> springt naar de kop en <kbd>Esc</kbd> sluit de lijst; een klik ernaast sluit hem ook. Rechts in de balk staan de knoppen <i>Alles inklappen</i> en <i>Alles uitklappen</i> (op een smal scherm <i>Inklappen</i> en <i>Uitklappen</i>). In de lijst staat bij koppen met afvinkbare taken de voortgang, bijvoorbeeld 3/5. Die telt ook mee terwijl je typt of afvinkt in tekst die nog niet is opgeslagen. Is werkdruk.md buiten de pagina gewijzigd, dan staat bij een gewijzigde kop een punt, in het document en in de lijst. Met <b>Alleen urgent</b> toont de lijst alleen de koppen met urgente items. Achter een werkdruktaak staat een label met de frequentie, de uren per keer en de uren per jaar, bijvoorbeeld <i>wekelijks · 2,00 u · 104,00 u per jaar</i>; klik erop om de cursor in die taak te zetten (staat het tabblad Bewerken aan, dan opent de taak daar).</p>
     <p>In elke werkdruktaak zie je welke woorden de pagina <b>als tijd leest</b>: de frequentie (<code>maandelijks</code>, <code>2x per week</code>), de uren (<code>6 uur</code>, <code>1u30</code>) en bij wanneer alleen de woorden die zijn herkend. Standaard zijn ze onderstreept. Zo zie je meteen of de pagina leest wat jij bedoelt: in <code>na overleg met Jan</code> is alleen <i>Jan</i> gemarkeerd, want dat telt als januari. In de tekst van een link wordt niets gemarkeerd, want die telt niet mee. Is bij wanneer wel iets ingevuld maar niets herkend, dan staat er een golflijn in de waarschuwingskleur onder; de taak wordt dan gelijkmatig verdeeld. De markering staat ook onder een eigenschapregel (<code>Wanneer: maandag</code>), in een kop die zelf een taak is en in een kop die zijn frequentie doorgeeft (<i>Wekelijkse taken</i>); niet in tabellen en niet bij wat niet meetelt. Het is alleen beeld: aan je tekst verandert niets, en de markering loopt kort na het typen mee. In Instellingen kies je bij <i>Herkende tijd in taken</i> hoe het eruitziet: <i>Uit</i>, <i>Onderstreept</i>, <i>Stippellijn</i>, <i>Gekleurde tekst</i> of <i>Markeerstift</i>. Bij <i>Uit</i> verdwijnt ook de golflijn. De markering werkt in Chrome, Edge en Brave. In een andere of oudere browser zie je haar mogelijk niet, of alleen bij <i>Gekleurde tekst</i> en <i>Markeerstift</i>; verder werkt alles gewoon.</p>
-    <p>Je kunt direct in <b>Document</b> bewerken: klik in de tekst en typ. <kbd>Enter</kbd> in een opsommingspunt geeft een nieuw punt (in een taak een nieuwe taak; een nieuw punt wordt niet vanzelf urgent), <kbd>Enter</kbd> in een leeg punt springt een niveau terug of maakt er een alinea onder de lijst van, <kbd>Enter</kbd> aan het eind van een kop geeft een gewone alinea onder die kop (staat de kop ingeklapt, dan klapt hij open), <kbd>Enter</kbd> vooraan een afgevinkte taak zet een lege, open taak erboven (het vinkje blijft bij de tekst), <kbd>Backspace</kbd> vooraan een taak haalt het vinkje weg (ook met de cursor direct achter het vinkje), <kbd>Backspace</kbd> vooraan een punt met tekst haalt eerst het opsommingsteken weg (het punt wordt een alinea; een subpunt springt een niveau terug) en voegt pas bij de volgende <kbd>Backspace</kbd> samen met de regel erboven (een leeg punt gaat in één keer weg; heeft het punt subpunten, dan blijven die als lijst onder de alinea staan), <kbd>Delete</kbd> aan het eind van een regel haalt de tekst van het punt of de taak eronder naar die regel (zonder vinkje; staat er een kop onder, dan doet <kbd>Delete</kbd> niets, zodat de kop niet per ongeluk verdwijnt: wil je hem toch samenvoegen, selecteer dan van het eind van de regel tot in de kop en druk op <kbd>Delete</kbd>), voeg je twee punten samen (met <kbd>Backspace</kbd>, <kbd>Delete</kbd> of door een selectie over punten heen weg te halen, te knippen of te overschrijven), dan komen de subpunten van het laatste punt onder het samengevoegde punt (en was een van de twee urgent, dan blijft het samengevoegde punt urgent), <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten een punt in- en uitspringen (heb je meer punten geselecteerd, dan allemaal; het eerste punt van een lijst kan niet inspringen), de pijltjes links en rechts slaan het vakje van een taak over, en <kbd>Ctrl</kbd>+<kbd>B</kbd> en <kbd>Ctrl</kbd>+<kbd>I</kbd> maken tekst vet of schuin. Schuin direct tegen een letter of cijfer (midden in een woord), en vet of schuin met zowel een <code>*</code> als een <code>_</code> erin, kan in het bestand niet als opmaak worden bewaard: je ziet het tot je opslaat, en daarna staat alleen de tekst er, zonder losse tekens. Vet mag wel midden in een woord staan. Plakken gaat als platte tekst. Knip of kopieer je in deze pagina een stuk van een regel met een link erin, dan komt de link (en vet of schuin in dat stuk) bij het plakken mee. Knippen, kopiëren en plakken werken zoals in een tekstverwerker. Selecteer je een stuk tekst binnen één regel, dan gaat alleen die tekst mee, met vet, schuin en links; plakken zet hem op de plek van de cursor. Selecteer je een heel punt of een hele taak (drie keer klikken, of vanaf het begin van de regel <kbd>Shift</kbd>+<kbd>pijl omlaag</kbd>) of meer dan één regel (punten, taken, alinea's), dan gaan ze als geheel mee: met hun vinkje, urgent en subpunten, maar zonder werkdruklabels of "naar index". Knip je hele punten, dan verdwijnen ze helemaal en blijft er geen leeg punt achter; subpunten die je niet hebt geselecteerd, blijven staan. Dat geldt ook als je alle tekst van een gewoon punt selecteert (bijvoorbeeld met een dubbelklik op het enige woord) en knipt; bij een taak blijft het lege vakje staan, zodat je er iets anders in kunt typen. Typ, plak of druk je op <kbd>Enter</kbd> terwijl hele punten of taken geselecteerd zijn, dan vervang je alleen de tekst van het eerste punt: het houdt zijn vinkje en urgent, de andere geselecteerde punten gaan weg en het punt eronder blijft zoals het was. Met <kbd>Delete</kbd> of <kbd>Backspace</kbd> gaat het net zo. Begint een punt of kop met een code, dan hoort die code bij het begin van de regel: hij gaat met zijn punt mee, en het punt eronder houdt zijn eigen code. Plak je ze met de cursor vooraan een regel, dan komen ze boven die regel; staat de cursor elders in de regel, dan komen ze onder het punt of de alinea. Staat de cursor nog niet in een regel (bijvoorbeeld in een notitie die je net hebt geopend), dan komen ze onder de laatste regel. Zo plak je punten uit Document ook in het notitievenster, met subpunten en links. Zo verplaats je taken met <kbd>Ctrl</kbd>+<kbd>X</kbd> en <kbd>Ctrl</kbd>+<kbd>V</kbd>. Plak je tekst met meer regels in een taak, dan wordt elke regel een taak. Een regeleinde aan het begin of eind van geplakte tekst (zoals uit Excel, Outlook of een website) telt niet mee, en in een punt geven lege regels geen leeg punt. Plak je punten vooraan een alinea of kop direct onder een lijst, dan sluiten ze alleen aan bij die lijst als die van dezelfde soort is; opsommingspunten onder een genummerde lijst worden dus geen genummerde punten. Plak je punten in een genummerde lijst, dan tellen ze door, ook als ze al een nummer hadden; de punten eronder schuiven mee als ze netjes opliepen (staat er overal <code>1.</code>, dan blijft dat zo). Plak je tekst van meer regels in een urgente taak, dan zijn alle regels die daaruit komen urgent. Een opsomming die je uit Word of Outlook plakt, wordt een echte opsomming. Andersom kun je wat je hier kopieert in Word, Outlook of een mail plakken: een opsomming blijft een opsomming, met vet, schuin en links, en een vinkje wordt ☐ of ☑. <kbd>Enter</kbd> in een codeblok geeft een nieuwe regel in de code; in een tabelcel kan dat niet, want een tabel in markdown heeft één regel per rij. Links, codelabels en werkdruklabels kun je niet doortypen, wel aanklikken. Een link met een geblokkeerd adres (zoals <code>javascript:</code>) staat er als gewone tekst: je kunt hem niet aanklikken en niet doortypen, maar hij blijft in het bestand staan. Bij een codelabel vooraan een regel zetten <kbd>Home</kbd>, een klik en de pijltjes omhoog en omlaag de cursor achter het label, vóór de tekst; <kbd>Enter</kbd> op die plek zet een lege regel boven de regel, en de code blijft bij haar tekst. Met <kbd>pijl links</kbd> stap je van daar vóór het label; <kbd>pijl rechts</kbd> zet de cursor weer erachter, en nog een keer <kbd>pijl links</kbd> gaat naar het eind van de regel erboven. Wat je vóór het label typt, komt vóór de code. Die staat dan niet meer vooraan en is geen label meer zodra je de regel verlaat. Vóór het label werken de toetsen zoals vooraan elke regel: <kbd>Enter</kbd> zet een lege regel erboven, <kbd>Backspace</kbd> haalt eerst het vinkje en dan het opsommingsteken weg en voegt daarna samen met de regel erboven (de code blijft staan, als tekst), <kbd>Delete</kbd> haalt de code weg, <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten het punt in- en uitspringen, en <kbd>Shift</kbd>+<kbd>pijl links</kbd> selecteert het regeleinde ervoor. Sta je achter het label, dan selecteert <kbd>Shift</kbd>+<kbd>pijl links</kbd> eerst het label zelf. Achter "naar index" bij een kop en achter het werkdruklabel van een taak kun je de cursor niet zetten, hij blijft aan het eind van de tekst (ook met <kbd>End</kbd>). De werkdruklabels rekenen mee terwijl je typt: wijzig je de uren of de frequentie van een taak, dan staat even later het nieuwe getal erachter, en een nieuwe taak krijgt een label zodra frequentie en uren er staan. De werkbalk bovenaan blijft onder de balk staan als je scrolt. Hij heeft dezelfde knoppen als Bewerken, die werken op de plek van de cursor: <i>+ Nieuwe taak</i> (de taak komt standaard bij de cursor, onder het punt, de kop of de alinea; in het invulvenster kun je bij <i>Onder kop</i> ook een andere plek kiezen), <i>+ Volgnummer</i> (het nummer komt vooraan het punt, de kop of de alinea, ook in een citaat), <i>✎ Taak bewerken</i> (<kbd>F2</kbd>), <i>Urgent</i> (het punt, de alinea of de kop; staat de code op een eigen regel onder het punt, dan haalt Urgent hem daar weg), <i>Taak</i> (een nieuwe taak onder het punt, met de cursor erin; in een genummerde lijst met het volgende nummer, in een citaat binnen het citaat), <i>Punt</i> (hetzelfde, maar dan een gewoon opsommingspunt zonder vinkje; ook onder een taak), <i>Taak ⇄ punt</i> (van het punt bij de cursor een taak met vinkje maken, of van een taak weer een gewoon punt; een alinea wordt een taak; met een selectie wissel je alle punten erin tegelijk, ook een punt met subpunten, en de selectie blijft staan; urgent, subpunten en de rest van de regel blijven; op een lege regel, zoals net na <kbd>Enter</kbd> achter een kop, maken <i>Taak</i> en <i>Taak ⇄ punt</i> van die regel een taak) en <i>In/uitgeklapt</i>: daarmee bepaal je hoe de kop bij de cursor opent als de pagina wordt geladen, met elke klik de volgende stand: <i>gesloten</i>, <i>geopend</i> of <i>standaard</i> (<code>##</code>- en <code>###</code>-koppen dicht, andere open); de sectie volgt meteen en een melding noemt de stand. Met de keuzelijst <i>Alinea / Kop 1–6</i> zet je de regel bij de cursor om naar een alinea of een kop van niveau 1 tot en met 6; de lijst laat zien wat er nu staat. Een opsommingspunt zonder subpunten kan ook een kop worden. Staat er geen lege regel boven de nieuwe kop, dan komt die erbij. Verder <b>B</b> en <i>I</i> voor vet en schuin, <i>Link</i> (de kettingschakel), de pijltjes <i>Ongedaan maken</i> en <i>Opnieuw</i> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> en <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>; na ongedaan maken staat de cursor weer waar hij vóór de wijziging stond), <i>Wijzigingen weggooien</i>, en de status: of er iets niet is opgeslagen. <i>Link</i> maakt een link of bewerkt er een. Selecteer je tekst, dan wordt die tekst de link; zonder selectie komt de link bij de cursor. Selecteer je een link (of een deel ervan), of staat de cursor er direct voor of achter, dan pas je de tekst en het adres aan of haal je de link weg; de tekst blijft dan staan. Een adres is een webadres (<code>https://…</code> of <code>www.…</code>), een mailadres of een pad naar een bestand; spaties en haakjes daarin worden <code>%20</code>, <code>%28</code> en <code>%29</code>. Laat je de tekst ongewijzigd, dan blijft opmaak als vet erin staan. Opslaan gaat zoals in Bewerken, met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i>. Lukt opslaan niet (bijvoorbeeld zonder toestemming, of omdat een ander programma het bestand bezet houdt), dan zie je dat met de reden in de status en in een melding; je tekst blijft staan en <kbd>Ctrl</kbd>+<kbd>S</kbd> probeert het opnieuw. Alleen wat je wijzigt, verandert in <code>werkdruk.md</code>: de rest van het bestand blijft teken voor teken gelijk, ook de tekens van je opsommingen en de verborgen codes. Zijn er niet-opgeslagen wijzigingen, dan hoort een vinkje daarbij en wordt het pas met de rest opgeslagen. Met <kbd>Esc</kbd> stop je met typen, zodat de sneltoetsen weer werken. Typ of plak je een code, zoals <code>- </code> of <code># </code> vooraan een regel, <code>*nadruk*</code>, <code>!!urgent!!</code> of <code>&lt;!-- urgent --&gt;</code>, dan staat die eerst letterlijk op het scherm. Zodra je de regel verlaat (met de pijltjes of door ergens anders te klikken), bij opslaan en als je terugkomt in Document, toont Document de echte vorm: een punt, een kop, nadruk of urgent. Wat je dan ziet, is wat er in <code>werkdruk.md</code> komt. Een project- of TPO-code die je vooraan een punt of kop typt, wordt op hetzelfde moment een label dat de notities opent. De index bovenaan volgt je koppen terwijl je typt. Onder de werkbalk staat, net als in Bewerken, de <i>opzet van een werkdruktaak</i>: staat de cursor in een taak, dan licht het deel op dat je bewerkt (taak, frequentie, uur per keer, wanneer, locatie of opmerkingen) en zijn ontbrekende delen gemarkeerd; met <i>Hoe schrijf ik een taak?</i> open je de uitleg.</p>
+    <p>Je kunt direct in <b>Document</b> bewerken: klik in de tekst en typ. <kbd>Enter</kbd> in een opsommingspunt geeft een nieuw punt (in een taak een nieuwe taak; een nieuw punt wordt niet vanzelf urgent), <kbd>Enter</kbd> in een leeg punt springt een niveau terug of maakt er een alinea onder de lijst van, <kbd>Enter</kbd> aan het eind van een kop geeft een gewone alinea onder die kop (staat de kop ingeklapt, dan klapt hij open), <kbd>Enter</kbd> vooraan een afgevinkte taak zet een lege, open taak erboven (het vinkje blijft bij de tekst), <kbd>Backspace</kbd> vooraan een taak haalt het vinkje weg (ook met de cursor direct achter het vinkje), <kbd>Backspace</kbd> vooraan een punt met tekst haalt eerst het opsommingsteken weg (het punt wordt een alinea; een subpunt springt een niveau terug) en voegt pas bij de volgende <kbd>Backspace</kbd> samen met de regel erboven (een leeg punt gaat in één keer weg; heeft het punt subpunten, dan blijven die als lijst onder de alinea staan), <kbd>Delete</kbd> aan het eind van een regel haalt de tekst van het punt of de taak eronder naar die regel (zonder vinkje; staat er een kop onder, dan doet <kbd>Delete</kbd> niets, zodat de kop niet per ongeluk verdwijnt: wil je hem toch samenvoegen, selecteer dan van het eind van de regel tot in de kop en druk op <kbd>Delete</kbd>), voeg je twee punten samen (met <kbd>Backspace</kbd>, <kbd>Delete</kbd> of door een selectie over punten heen weg te halen, te knippen of te overschrijven), dan komen de subpunten van het laatste punt onder het samengevoegde punt (en was een van de twee urgent, dan blijft het samengevoegde punt urgent), <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten een punt in- en uitspringen (heb je meer punten geselecteerd, dan allemaal; het eerste punt van een lijst kan niet inspringen), de pijltjes links en rechts slaan het vakje van een taak over, en <kbd>Ctrl</kbd>+<kbd>B</kbd> en <kbd>Ctrl</kbd>+<kbd>I</kbd> maken tekst vet of schuin. Schuin direct tegen een letter of cijfer (midden in een woord), en vet of schuin met zowel een <code>*</code> als een <code>_</code> erin, kan in het bestand niet als opmaak worden bewaard: je ziet het tot je opslaat, en daarna staat alleen de tekst er, zonder losse tekens. Vet mag wel midden in een woord staan. Plakken gaat als platte tekst. Knip of kopieer je in deze pagina een stuk van een regel met een link erin, dan komt de link (en vet of schuin in dat stuk) bij het plakken mee. Knippen, kopiëren en plakken werken zoals in een tekstverwerker. Selecteer je een stuk tekst binnen één regel, dan gaat alleen die tekst mee, met vet, schuin en links; plakken zet hem op de plek van de cursor. Selecteer je een heel punt of een hele taak (drie keer klikken, of vanaf het begin van de regel <kbd>Shift</kbd>+<kbd>pijl omlaag</kbd>) of meer dan één regel (punten, taken, alinea's), dan gaan ze als geheel mee: met hun vinkje, urgent en subpunten, maar zonder werkdruklabels. Knip je hele punten, dan verdwijnen ze helemaal en blijft er geen leeg punt achter; subpunten die je niet hebt geselecteerd, blijven staan. Dat geldt ook als je alle tekst van een gewoon punt selecteert (bijvoorbeeld met een dubbelklik op het enige woord) en knipt; bij een taak blijft het lege vakje staan, zodat je er iets anders in kunt typen. Typ, plak of druk je op <kbd>Enter</kbd> terwijl hele punten of taken geselecteerd zijn, dan vervang je alleen de tekst van het eerste punt: het houdt zijn vinkje en urgent, de andere geselecteerde punten gaan weg en het punt eronder blijft zoals het was. Met <kbd>Delete</kbd> of <kbd>Backspace</kbd> gaat het net zo. Begint een punt of kop met een code, dan hoort die code bij het begin van de regel: hij gaat met zijn punt mee, en het punt eronder houdt zijn eigen code. Plak je ze met de cursor vooraan een regel, dan komen ze boven die regel; staat de cursor elders in de regel, dan komen ze onder het punt of de alinea. Staat de cursor nog niet in een regel (bijvoorbeeld in een notitie die je net hebt geopend), dan komen ze onder de laatste regel. Zo plak je punten uit Document ook in het notitievenster, met subpunten en links. Zo verplaats je taken met <kbd>Ctrl</kbd>+<kbd>X</kbd> en <kbd>Ctrl</kbd>+<kbd>V</kbd>. Plak je tekst met meer regels in een taak, dan wordt elke regel een taak. Een regeleinde aan het begin of eind van geplakte tekst (zoals uit Excel, Outlook of een website) telt niet mee, en in een punt geven lege regels geen leeg punt. Plak je punten vooraan een alinea of kop direct onder een lijst, dan sluiten ze alleen aan bij die lijst als die van dezelfde soort is; opsommingspunten onder een genummerde lijst worden dus geen genummerde punten. Plak je punten in een genummerde lijst, dan tellen ze door, ook als ze al een nummer hadden; de punten eronder schuiven mee als ze netjes opliepen (staat er overal <code>1.</code>, dan blijft dat zo). Plak je tekst van meer regels in een urgente taak, dan zijn alle regels die daaruit komen urgent. Een opsomming die je uit Word of Outlook plakt, wordt een echte opsomming. Andersom kun je wat je hier kopieert in Word, Outlook of een mail plakken: een opsomming blijft een opsomming, met vet, schuin en links, en een vinkje wordt ☐ of ☑. <kbd>Enter</kbd> in een codeblok geeft een nieuwe regel in de code; in een tabelcel kan dat niet, want een tabel in markdown heeft één regel per rij. Links, codelabels en werkdruklabels kun je niet doortypen, wel aanklikken. Een link met een geblokkeerd adres (zoals <code>javascript:</code>) staat er als gewone tekst: je kunt hem niet aanklikken en niet doortypen, maar hij blijft in het bestand staan. Bij een codelabel vooraan een regel zetten <kbd>Home</kbd>, een klik en de pijltjes omhoog en omlaag de cursor achter het label, vóór de tekst; <kbd>Enter</kbd> op die plek zet een lege regel boven de regel, en de code blijft bij haar tekst. Met <kbd>pijl links</kbd> stap je van daar vóór het label; <kbd>pijl rechts</kbd> zet de cursor weer erachter, en nog een keer <kbd>pijl links</kbd> gaat naar het eind van de regel erboven. Wat je vóór het label typt, komt vóór de code. Die staat dan niet meer vooraan en is geen label meer zodra je de regel verlaat. Vóór het label werken de toetsen zoals vooraan elke regel: <kbd>Enter</kbd> zet een lege regel erboven, <kbd>Backspace</kbd> haalt eerst het vinkje en dan het opsommingsteken weg en voegt daarna samen met de regel erboven (de code blijft staan, als tekst), <kbd>Delete</kbd> haalt de code weg, <kbd>Tab</kbd> en <kbd>Shift</kbd>+<kbd>Tab</kbd> laten het punt in- en uitspringen, en <kbd>Shift</kbd>+<kbd>pijl links</kbd> selecteert het regeleinde ervoor. Sta je achter het label, dan selecteert <kbd>Shift</kbd>+<kbd>pijl links</kbd> eerst het label zelf. Achter het werkdruklabel van een taak kun je de cursor niet zetten, hij blijft aan het eind van de tekst (ook met <kbd>End</kbd>). Een klik rechts van of net onder een kop zet de cursor aan het eind van die kop. De werkdruklabels rekenen mee terwijl je typt: wijzig je de uren of de frequentie van een taak, dan staat even later het nieuwe getal erachter, en een nieuwe taak krijgt een label zodra frequentie en uren er staan. De werkbalk bovenaan blijft onder de balk staan als je scrolt. Hij heeft dezelfde knoppen als Bewerken, die werken op de plek van de cursor: <i>+ Nieuwe taak</i> (de taak komt standaard bij de cursor, onder het punt, de kop of de alinea; in het invulvenster kun je bij <i>Onder kop</i> ook een andere plek kiezen), <i>+ Volgnummer</i> (het nummer komt vooraan het punt, de kop of de alinea, ook in een citaat), <i>✎ Taak bewerken</i> (<kbd>F2</kbd>), <i>Urgent</i> (het punt, de alinea of de kop; staat de code op een eigen regel onder het punt, dan haalt Urgent hem daar weg), <i>Taak</i> (een nieuwe taak onder het punt, met de cursor erin; in een genummerde lijst met het volgende nummer, in een citaat binnen het citaat), <i>Punt</i> (hetzelfde, maar dan een gewoon opsommingspunt zonder vinkje; ook onder een taak), <i>Taak ⇄ punt</i> (van het punt bij de cursor een taak met vinkje maken, of van een taak weer een gewoon punt; een alinea wordt een taak; met een selectie wissel je alle punten erin tegelijk, ook een punt met subpunten, en de selectie blijft staan; urgent, subpunten en de rest van de regel blijven; op een lege regel, zoals net na <kbd>Enter</kbd> achter een kop, maken <i>Taak</i> en <i>Taak ⇄ punt</i> van die regel een taak) en <i>In/uitgeklapt</i>: daarmee bepaal je hoe de kop bij de cursor opent als de pagina wordt geladen, met elke klik de volgende stand: <i>gesloten</i>, <i>geopend</i> of <i>standaard</i> (<code>##</code>- en <code>###</code>-koppen dicht, andere open); de sectie volgt meteen en een melding noemt de stand. Met de keuzelijst <i>Alinea / Kop 1–6</i> zet je de regel bij de cursor om naar een alinea of een kop van niveau 1 tot en met 6; de lijst laat zien wat er nu staat. Een opsommingspunt zonder subpunten kan ook een kop worden. Staat er geen lege regel boven de nieuwe kop, dan komt die erbij. Verder <b>B</b> en <i>I</i> voor vet en schuin, <i>Link</i> (de kettingschakel), de pijltjes <i>Ongedaan maken</i> en <i>Opnieuw</i> (<kbd>Ctrl</kbd>+<kbd>Z</kbd> en <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>; na ongedaan maken staat de cursor weer waar hij vóór de wijziging stond), <i>Wijzigingen weggooien</i>, en de status: of er iets niet is opgeslagen. <i>Link</i> maakt een link of bewerkt er een. Selecteer je tekst, dan wordt die tekst de link; zonder selectie komt de link bij de cursor. Selecteer je een link (of een deel ervan), of staat de cursor er direct voor of achter, dan pas je de tekst en het adres aan of haal je de link weg; de tekst blijft dan staan. Een adres is een webadres (<code>https://…</code> of <code>www.…</code>), een mailadres of een pad naar een bestand; spaties en haakjes daarin worden <code>%20</code>, <code>%28</code> en <code>%29</code>. Laat je de tekst ongewijzigd, dan blijft opmaak als vet erin staan. Opslaan gaat zoals in Bewerken, met <kbd>Ctrl</kbd>+<kbd>S</kbd> of het label <i>Niet opgeslagen</i>. Lukt opslaan niet (bijvoorbeeld zonder toestemming, of omdat een ander programma het bestand bezet houdt), dan zie je dat met de reden in de status en in een melding; je tekst blijft staan en <kbd>Ctrl</kbd>+<kbd>S</kbd> probeert het opnieuw. Alleen wat je wijzigt, verandert in <code>werkdruk.md</code>: de rest van het bestand blijft teken voor teken gelijk, ook de tekens van je opsommingen en de verborgen codes. Zijn er niet-opgeslagen wijzigingen, dan hoort een vinkje daarbij en wordt het pas met de rest opgeslagen. Met <kbd>Esc</kbd> stop je met typen, zodat de sneltoetsen weer werken. Typ of plak je een code, zoals <code>- </code> of <code># </code> vooraan een regel, <code>*nadruk*</code>, <code>!!urgent!!</code> of <code>&lt;!-- urgent --&gt;</code>, dan staat die eerst letterlijk op het scherm. Zodra je de regel verlaat (met de pijltjes of door ergens anders te klikken), bij opslaan en als je terugkomt in Document, toont Document de echte vorm: een punt, een kop, nadruk of urgent. Wat je dan ziet, is wat er in <code>werkdruk.md</code> komt. Een project- of TPO-code die je vooraan een punt of kop typt, wordt op hetzelfde moment een label dat de notities opent. Het kruimelpad bovenaan volgt je koppen terwijl je typt. Onder de werkbalk staat, net als in Bewerken, de <i>opzet van een werkdruktaak</i>: staat de cursor in een taak, dan licht het deel op dat je bewerkt (taak, frequentie, uur per keer, wanneer, locatie of opmerkingen) en zijn ontbrekende delen gemarkeerd; met <i>Hoe schrijf ik een taak?</i> open je de uitleg.</p>
     <p><b>Een bestand bij je document bewaren.</b> Sleep een of meer bestanden vanuit de Verkenner (Mac: de Finder) naar het tabblad <b>Document</b>. Tijdens het slepen staat er <i>Laat los om het bestand in hoofdmap/ te bewaren en een link in het document te zetten</i>. De pagina zet een kopie in de map <code>hoofdmap</code>, naast <code>werkdruk.md</code> (de map komt er bij het eerste bestand), en zet een link naar het bestand in je document, met de bestandsnaam als tekst. Laat je het los op een punt of taak, dan komt de link achter de tekst van dat punt, op dezelfde regel (heeft het punt subpunten, dan achter de eerste regel; staat er <code>&lt;!-- urgent --&gt;</code> achteraan, dan ervoor). Er komt dus geen punt bij, en de taak blijft dezelfde taak: de tekst van een link telt nooit als frequentie, uren of wanneer. Laat je het los op een kop, alinea, tabel of codeblok, dan komt de link als losse regel eronder; zo'n regel is geen taak. Laat je het naast de tekst los, dan gaat het net zo bij het blok waar de cursor staat, en staat de cursor niet in het document, dan komt de link als losse regel onderaan. Meer bestanden tegelijk komen achter elkaar op die regel. Sla daarna het document op om de link te bewaren; met <i>Ongedaan maken</i> haal je de link weer weg (het bestand blijft in <code>hoofdmap</code> staan). Een klik op de link opent het bestand; dat werkt als het bestand van de pagina (<code>index.html</code>, tot v358 <code>werkdruk-in-beeld.html</code>) in je gegevensmap staat, net als bij de bijlagen van een project. Er wordt nooit een bestand overschreven: staat er al een bestand met die naam en dezelfde inhoud, dan komt er alleen een link bij; is de inhoud anders, dan krijgt het nieuwe bestand een volgnummer, zoals <code>offerte (2).pdf</code>. Lukt het kopiëren niet, dan blijft er geen half bestand en geen link achter en lees je per bestand waarom. Er wordt één keer tegelijk gekopieerd: wat je neerzet terwijl het kopiëren nog loopt, noemt de melding, en dat sleep je daarna opnieuw. Zolang er een map open is waarin de pagina kan schrijven, vervangt een bestand dat je neerzet nooit je document en blijft je map open. Zet je het in een ander tabblad neer (ook <code>instellingen.md</code>), dan zegt een melding dat je het in Document kunt neerzetten, of via <b>Bron</b> een ander bestand kunt openen; staat er een venster open, dan gebeurt er niets. Een map die je naar de pagina sleept, opent die map, zoals altijd. Geeft de browser geen bestand door (zo gaat dat vaak bij een bijlage uit een mailprogramma of vanaf een webpagina), dan zegt een melding dat; bewaar het bestand dan eerst in een map en sleep het van daaruit. Zonder zo'n map (geen map gekozen, een map die alleen gelezen kan worden, zoals in Firefox en Safari, een los bestand of het voorbeeld) opent een bestand dat je neerzet als document, zoals altijd.</p>
     <p>Wijzigt een ander programma (bijvoorbeeld Kladblok) het bestand, dan ververst de pagina: meteen als de browser wijzigingen zelf kan melden, anders binnen enkele seconden. Wijs het label <i>Ververst automatisch</i> onderaan de zijbalk aan om te zien welke van de twee. Gewijzigde secties lichten oranje op en krijgen een oranje stip; met de knop <i>n secties gewijzigd</i> of de toets <kbd>w</kbd> spring je erlangs.</p>
     <p>Het tabblad <b>Mindmap</b> toont de koppen als een boom rond de <code>#</code>-kop. Klik op een tak om hem uit te klappen (zijn er onder de tak nog punten verborgen, dan worden die meteen getoond); klik nogmaals om hem in te klappen. Dubbelklik om naar die plek in het document te gaan, sleep om te verplaatsen en scroll om te zoomen. Standaard zie je koppen 1 tot en met 3; een gestippeld bolletje geeft het aantal verborgen opsommingspunten (klik erop of druk op <kbd>p</kbd>). Een kop met de naam "Verwerkt" of met <code>&lt;!-- ingeklapt --&gt;</code> start dicht. De knoppen boven de mindmap: <i>Passend</i> (alles in beeld), <i>+</i> en <i>−</i> (zoomen), <i>Alles uitklappen</i>, <i>Alles inklappen</i>, <i>Standaard</i> (terug naar koppen 1 tot en met 3, zonder opsommingen), <i>Opsommingen: aan/uit</i> (de punten onder de koppen wel of niet tonen), <i>Taken: aan/uit</i> (bij elke kop het aantal afgevinkte taken en alle taken eronder, zoals 1/2; standaard uit), <i>Projectnummers: aan/uit</i> (de code vooraan een kop of punt, zoals 482828 of 2026-117, wel of niet tonen; welke codes dat zijn, stel je in bij Instellingen → Codes voor notities; standaard uit) en <i>Dikte naar uren: aan/uit</i> (de lijn naar een tak wordt dikker naarmate er meer uren per jaar aan werkdruktaken onder staan; standaard aan). Ook als de projectnummers uit staan, vind je een kop of punt met het zoekveld op zijn nummer, en zie je het volledige nummer als je de knoop aanwijst.</p>
@@ -5125,7 +5136,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
         <tr><td><code>[tekst](#naam-van-kop)</code></td><td>Link naar een kop in hetzelfde bestand: de koptekst in kleine letters, zonder accenten en leestekens, met streepjes voor spaties.</td></tr>
       </tbody>
     </table></div>
-    <p>Met <b>Alleen urgent</b> in de balk zie je alleen de urgente items, met de koppen erboven. De index, de mindmap en het tabblad Taken volgen dit filter.</p>
+    <p>Met <b>Alleen urgent</b> in de balk zie je alleen de urgente items, met de koppen erboven. De lijst met koppen in het kruimelpad, de mindmap en het tabblad Taken volgen dit filter.</p>
   </section>
 
   <section id="h-notities">
@@ -5318,7 +5329,7 @@ html[data-zijbalk="ingeklapt"] { --zijbalk: 60px; }
         <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Vorige / volgende maand, week of dag</td></tr>
         <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Volgende / vorige kop in het document. Op een kop die je zo hebt gekozen, blijven de sneltoetsen werken; klik erin of druk <kbd>e</kbd> om hem te bewerken</td></tr>
         <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Alles inklappen / uitklappen (document en mindmap; in het document blijft de <code>#</code>-kop open)</td></tr>
-        <tr><td><kbd>i</kbd>, <kbd>w</kbd>, <kbd>e</kbd></td><td>Index openen; naar de volgende gewijzigde sectie; Bewerken openen bij de gekozen kop (staat Bewerken uit: de cursor aan het eind van die kop in Document)</td></tr>
+        <tr><td><kbd>i</kbd>, <kbd>w</kbd>, <kbd>e</kbd></td><td>De lijst met koppen van het kruimelpad openen of sluiten; naar de volgende gewijzigde sectie; Bewerken openen bij de gekozen kop (staat Bewerken uit: de cursor aan het eind van die kop in Document)</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Opslaan; in het notitievenster: alleen de notities opslaan</td></tr>
         <tr><td><kbd>F2</kbd></td><td>In Bewerken en typend in Document: de taak bij de cursor bewerken met het invulvenster</td></tr>
         <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd></td><td>Typend in Document: ongedaan maken / opnieuw; de cursor komt terug op de plek van vóór de wijziging</td></tr>
@@ -8784,7 +8795,7 @@ WIB.kern.document = (function () {
   }
 
   // wat Document zelf toevoegt en dus niet in het bestand hoort
-  const reExtra = /(?:^|\s)(?:terug|wd-badge|wijzigpunt|trefferaantal)(?:\s|$)/;
+  const reExtra = /(?:^|\s)(?:wd-badge|wijzigpunt|trefferaantal)(?:\s|$)/;   // v378: zonder terug ("naar index" is weg)
   const reBlokTag = /^(h[1-6]|p|ul|ol|li|pre|table|blockquote|hr|div|section|article)$/;
   function tagVan(n) { return String(n.nodeName || '').toLowerCase(); }
   function kenmerk(n, a) { const v = n.getAttribute ? n.getAttribute(a) : null; return v === undefined ? null : v; }
@@ -9406,7 +9417,7 @@ WIB.kern.document = (function () {
   }
 
   // Markdown van een los stuk Document (een selectie die je kopieert of knipt), zonder bronbereik: alles wordt opnieuw
-  // opgebouwd, met [ ]/[x], <!-- urgent --> en opmaak; wat Document zelf toevoegt (labels, "naar index") valt weg (v185).
+  // opgebouwd, met [ ]/[x], <!-- urgent --> en opmaak; wat Document zelf toevoegt (labels) valt weg (v185).
   function losMarkdown(wortel) {
     const ctx = { bron: [], vuil: function () { return true; }, geraakt: function (n) { return n.nodeType === 1; }, bereik: function () { return null; } };
     return containerMd(blokkenIn(wortel), '', ctx).join('\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\n+$/g, '');
@@ -10637,7 +10648,7 @@ WIB.kern.document = (function () {
   /* ---------- Interface ---------- */
 
   // De balk bovenaan kan in smallere vensters over twee regels lopen; meet de echte hoogte,
-  // zodat sprongen naar de index of een kop nooit onder de balk verdwijnen.
+  // zodat de werkbalk van Document er direct onder blijft staan.
   (function () {
     const balk = document.querySelector('.balk');
     function meet() { document.documentElement.style.setProperty('--balkhoogte', balk.offsetHeight + 'px'); }
@@ -10654,8 +10665,6 @@ WIB.kern.document = (function () {
   const neerzetvlak = document.getElementById('neerzetvlak');
   const fout = document.getElementById('fout');
 
-  const inhoud = document.getElementById('inhoud');
-
   function maakId(tekst, gebruikt) {
     const basis = tekst.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-') || 'kop';
@@ -10665,51 +10674,197 @@ WIB.kern.document = (function () {
     return id;
   }
 
-  function bouwIndex() {
+  /* ---------- Kruimelpad (v378; tot v377 een inklapbare index boven het document en "naar index" bij elke kop) ----------
+     In de balk bovenaan Document staat het pad van de kop waar je bent (Dienstverlening > Dienst 1). Een klik opent een lijst
+     met alle koppen, elk met zijn volledige pad, de voortgang (3/5) en het wijzigpunt; met Alleen urgent alleen de koppen
+     met urgente items. Rechts staan Alles inklappen en Alles uitklappen. */
+  const kruimelbalk = document.getElementById('kruimelbalk');
+  const kruimelKnop = document.getElementById('kruimel-knop');
+  const kruimelPad = document.getElementById('kruimel-pad');
+  const kruimelLijst = document.getElementById('kruimel-lijst');
+  const SCHEIDING = ' > ';
+  let kruimelPaden = {};   // kop-id -> [titel van kop 1, …, titel van de kop zelf]
+  // hoe ver de balken bovenaan het venster reiken als Document gescrold is: de balk en de werkbalk van Document (sticky)
+  function bovenrand() {
+    const boven = document.getElementById('doc-boven');
+    if (boven && !boven.hidden && boven.offsetParent !== null) return (parseFloat(getComputedStyle(boven).top) || 0) + boven.offsetHeight;
+    return document.querySelector('.balk').offsetHeight;
+  }
+  (function () {
+    const boven = document.getElementById('doc-boven');
+    // na de meting van de balk (die waarneming is eerder aangemaakt, dus is --balkhoogte en daarmee scroll-padding-top al bij)
+    function meet() {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      document.documentElement.style.setProperty('--kopmarge', Math.max(0, bovenrand() + 8 - pad) + 'px');
+    }
+    meet();
+    if (window.ResizeObserver) { const oog = new ResizeObserver(meet); oog.observe(boven); oog.observe(document.querySelector('.balk')); }
+    window.addEventListener('resize', meet);
+  })();
+  // het pad als tekst, of als knopen: de bovenliggende koppen grijs, de kop zelf gewoon
+  function padKnopen(pad) {
+    const f = document.createDocumentFragment();
+    if (pad.length > 1) { const b = document.createElement('span'); b.className = 'kr-boven'; b.textContent = pad.slice(0, -1).join(SCHEIDING) + SCHEIDING; f.appendChild(b); }
+    const k = document.createElement('span'); k.className = 'kr-kop'; k.textContent = pad[pad.length - 1]; f.appendChild(k);
+    return f;
+  }
+  function kruimelItem(id) { return id ? kruimelLijst.querySelector('li[data-kop="' + CSS.escape(id) + '"]') : null; }
+  function bouwKruimels() {
     const koppen = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
-    inhoud.innerHTML = '';
-    if (!koppen.length) { inhoud.hidden = true; return; }
-    const gebruikt = {};
-    const lijst = document.createElement('ol');
+    const focus = kruimelLijst.contains(document.activeElement) ? document.activeElement.getAttribute('data-kop') : null;
+    kruimelLijst.innerHTML = '';
+    kruimelPaden = {}; kruimelHuidig = undefined;
+    kruimelbalk.hidden = !koppen.length;
+    if (!koppen.length) { sluitKruimels(false); return; }
+    const gebruikt = {}, stapel = [];   // stapel: [{ niveau, titel }] van de koppen boven deze
     koppen.forEach(function (kop) {
-      const titel = kopTekst(kop);   // v176: ook als de kop al "naar index" heeft (index bijwerken tijdens typen)
+      const titel = kopTekst(kop);
       const id = maakId(titel, gebruikt);
+      const niveau = +kop.tagName.charAt(1);
       kop.id = id;
       kop.setAttribute('data-titel', titel);
+      while (stapel.length && stapel[stapel.length - 1].niveau >= niveau) stapel.pop();
+      const pad = stapel.map(function (x) { return x.titel; }).concat([titel]);
+      stapel.push({ niveau: niveau, titel: titel });
+      kruimelPaden[id] = pad;
       const li = document.createElement('li');
-      li.setAttribute('data-niveau', kop.tagName.charAt(1));
-      const a = document.createElement('a');
-      a.href = '#' + id;
-      a.textContent = titel;
-      li.appendChild(a);
-      lijst.appendChild(li);
-      if (kop.querySelector(':scope > .terug')) return;
-      const terug = document.createElement('a');
-      terug.href = '#inhoud'; terug.className = 'terug'; terug.textContent = 'naar index';
-      terug.setAttribute('aria-label', 'Terug naar de index');
-      kop.appendChild(terug);
+      li.setAttribute('role', 'option'); li.setAttribute('tabindex', '-1'); li.setAttribute('aria-selected', 'false');
+      li.setAttribute('data-kop', id); li.setAttribute('data-niveau', niveau);
+      const t = document.createElement('span'); t.className = 'kr-tekst'; t.appendChild(padKnopen(pad));
+      li.appendChild(t);
+      kruimelLijst.appendChild(li);
     });
-    const details = document.createElement('details');
-    details.open = false; // index standaard ingeklapt
-    const summary = document.createElement('summary');
-    summary.textContent = 'Index ';
-    const telling = document.createElement('span');
-    telling.textContent = koppen.length + (koppen.length === 1 ? ' kop' : ' koppen');
-    summary.appendChild(telling);
-    const knoppen = document.createElement('span');
-    knoppen.className = 'inhoud-knoppen';
-    [['Alles inklappen', true], ['Alles uitklappen', false]].forEach(function (k) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = k[0];
-      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); zetAlles(k[1]); });
-      knoppen.appendChild(b);
-    });
-    summary.appendChild(knoppen);
-    details.appendChild(summary);
-    details.appendChild(lijst);
-    inhoud.appendChild(details);
-    inhoud.hidden = false;
+    const terug = kruimelItem(focus);
+    if (terug) terug.focus({ preventScroll: true });
+    kruimelBij();
   }
+  // De titels bijwerken terwijl je typt (dezelfde koppen, alleen andere tekst); geeft false als de koppen anders zijn
+  function kruimelTitelsBij() {
+    const koppen = Array.prototype.slice.call(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'));
+    const items = Array.prototype.slice.call(kruimelLijst.children);
+    if (koppen.length !== items.length || !koppen.every(function (k, i) { return items[i].getAttribute('data-niveau') === k.tagName.charAt(1); })) return false;
+    const stapel = [];
+    koppen.forEach(function (k, i) {
+      const t = kopTekst(k), niveau = +k.tagName.charAt(1), li = items[i];
+      while (stapel.length && stapel[stapel.length - 1].niveau >= niveau) stapel.pop();
+      const pad = stapel.map(function (x) { return x.titel; }).concat([t]);
+      stapel.push({ niveau: niveau, titel: t });
+      if (k.getAttribute('data-titel') !== t) k.setAttribute('data-titel', t);
+      const id = li.getAttribute('data-kop');
+      if ((kruimelPaden[id] || []).join(SCHEIDING) === pad.join(SCHEIDING)) return;
+      kruimelPaden[id] = pad;
+      const tekst = li.querySelector('.kr-tekst');
+      tekst.textContent = ''; tekst.appendChild(padKnopen(pad));
+      kruimelHuidig = undefined;
+    });
+    kruimelBij();
+    return true;
+  }
+  // De kop waar je nu bent: die van de cursor (als die in beeld in het document staat), anders de laatste kop die bij
+  // scrollen onder de balk bovenaan is gekomen; null boven de eerste kop
+  function huidigeKop() {
+    const grens = bovenrand();
+    const inBeeld = function (x) { const r = x.getBoundingClientRect(); return r.bottom > grens && r.top < window.innerHeight; };
+    const a = document.activeElement;
+    // een kop met de focus (na een sprong, of met j/k aangewezen), zolang hij in beeld is
+    if (a && a.classList && a.classList.contains('kop-inklap') && doc.contains(a) && inBeeld(a)) return a;
+    if (navKop && doc.contains(navKop) && inBeeld(navKop)) return navKop;
+    const sel = window.getSelection();
+    if (a === doc && sel && sel.rangeCount && doc.contains(sel.anchorNode)) {
+      const n = sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentNode;
+      if (inBeeld(n)) {
+        const kop = n.closest('h1, h2, h3, h4, h5, h6');
+        if (kop) return kop;
+        const sec = n.closest('.sectie');
+        if (sec && kopVan(sec)) return kopVan(sec);
+        if (!sec) return null;
+      }
+    }
+    let laatst = null;
+    const koppen = doc.querySelectorAll('h1, h2, h3, h4, h5, h6');
+    for (let i = 0; i < koppen.length; i++) {
+      const k = koppen[i];
+      if (!k.getClientRects().length) continue;   // in een ingeklapte sectie
+      if (k.getBoundingClientRect().top > grens + 24) break;
+      laatst = k;
+    }
+    return laatst;
+  }
+  let kruimelRaam = 0, kruimelHuidig;
+  function kruimelBij() {
+    if (kruimelRaam) return;
+    kruimelRaam = requestAnimationFrame(function () {
+      kruimelRaam = 0;
+      if (kruimelbalk.hidden || kruimelbalk.offsetParent === null) { kruimelHuidig = undefined; return; }
+      const kop = huidigeKop(), id = kop && kruimelPaden[kop.id] ? kop.id : null;
+      const pad = id ? kruimelPaden[id] : null, sleutel = id ? pad.join(SCHEIDING) : '';
+      if (sleutel === kruimelHuidig) return;
+      kruimelHuidig = sleutel;
+      kruimelPad.textContent = '';
+      kruimelPad.classList.toggle('kr-geen', !id);
+      if (id) kruimelPad.appendChild(padKnopen(pad));
+      else { const b = document.createElement('span'); b.textContent = 'Begin van het document'; kruimelPad.appendChild(b); }
+      kruimelKnop.setAttribute('aria-label', (id ? 'Je bent bij ' + sleutel : 'Je bent aan het begin van het document') + '. Alle koppen tonen');
+      kruimelLijst.querySelectorAll('li[aria-selected="true"]').forEach(function (li) { li.setAttribute('aria-selected', 'false'); });
+      const li = kruimelItem(id);
+      if (li) li.setAttribute('aria-selected', 'true');
+    });
+  }
+  window.addEventListener('scroll', kruimelBij, { passive: true });
+  document.addEventListener('selectionchange', kruimelBij);
+  document.addEventListener('focusin', kruimelBij);
+  // de lijst openen en sluiten
+  function kruimelsOpen() { return !kruimelLijst.hidden; }
+  function openKruimels() {
+    if (kruimelbalk.hidden) return;
+    kruimelLijst.hidden = false;
+    kruimelKnop.setAttribute('aria-expanded', 'true');
+    // past in het venster: hooguit tot 12 px boven de onderrand, met een eigen schuifbalk
+    kruimelLijst.style.maxHeight = Math.max(160, window.innerHeight - kruimelKnop.getBoundingClientRect().bottom - 14) + 'px';
+    const li = kruimelLijst.querySelector('li[aria-selected="true"]:not([hidden])') || zichtbareKruimels()[0];
+    if (li) { li.focus({ preventScroll: true }); li.scrollIntoView({ block: 'nearest' }); }
+  }
+  function sluitKruimels(focusTerug) {
+    if (kruimelLijst.hidden) return;
+    const had = kruimelLijst.contains(document.activeElement);
+    kruimelLijst.hidden = true;
+    kruimelKnop.setAttribute('aria-expanded', 'false');
+    if (focusTerug || had) kruimelKnop.focus({ preventScroll: true });
+  }
+  function wisselKruimels() { if (kruimelsOpen()) sluitKruimels(true); else openKruimels(); }
+  function zichtbareKruimels() { return Array.prototype.filter.call(kruimelLijst.children, function (li) { return li.getClientRects().length > 0; }); }
+  function kiesKruimel(li) {
+    const id = li && li.getAttribute('data-kop'), kop = id && document.getElementById(id);
+    sluitKruimels(false);
+    if (!kop) return;
+    openPadNaar(id);
+    springNaar(kop);
+  }
+  kruimelKnop.addEventListener('click', wisselKruimels);
+  kruimelKnop.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openKruimels(); }
+  });
+  kruimelLijst.addEventListener('click', function (e) { const li = e.target.closest('li'); if (li) kiesKruimel(li); });
+  kruimelLijst.addEventListener('keydown', function (e) {
+    const items = zichtbareKruimels(), i = items.indexOf(document.activeElement);
+    let naar = null;
+    if (e.key === 'ArrowDown') naar = items[Math.min(items.length - 1, i + 1)];
+    else if (e.key === 'ArrowUp') naar = items[Math.max(0, i - 1)];
+    else if (e.key === 'Home') naar = items[0];
+    else if (e.key === 'End') naar = items[items.length - 1];
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (i >= 0) kiesKruimel(items[i]); return; }
+    else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); sluitKruimels(true); return; }
+    else if (e.key === 'Tab') { sluitKruimels(false); return; }
+    else return;
+    e.preventDefault(); e.stopPropagation();
+    if (naar) { naar.focus({ preventScroll: true }); naar.scrollIntoView({ block: 'nearest' }); }
+  });
+  // een klik of tik buiten de lijst sluit hem
+  document.addEventListener('pointerdown', function (e) {
+    if (kruimelsOpen() && !kruimelLijst.contains(e.target) && !kruimelKnop.contains(e.target)) sluitKruimels(false);
+  }, true);
+  document.getElementById('doc-alles-in').addEventListener('click', function () { zetAlles(true); kruimelBij(); });
+  document.getElementById('doc-alles-uit').addEventListener('click', function () { zetAlles(false); kruimelBij(); });
 
   // Elke kop wordt een inklapbare sectie die loopt tot de volgende kop van gelijk of hoger niveau.
   function maakInklapbaar() {
@@ -10753,6 +10908,7 @@ WIB.kern.document = (function () {
     if (openen && sectie.getAttribute('data-niveau') === '3') {
       sectie.querySelectorAll('.sectie').forEach(function (sub) { zetSectie(sub, false); });
     }
+    kruimelBij();
   }
   function zetAlles(ingeklapt) {
     // Bij inklappen blijven #-koppen (niveau 1) open; ## en dieper klappen in.
@@ -10762,7 +10918,7 @@ WIB.kern.document = (function () {
   }
 
   doc.addEventListener('click', function (e) {
-    if (e.target.closest('a, .wd-badge, .nr-label')) return;               // links (o.a. "naar index") gewoon laten werken
+    if (e.target.closest('a, .wd-badge, .nr-label')) return;               // links gewoon laten werken
     const kop = e.target.closest('.kop-inklap');
     if (!kop) return;
     // bewerkbaar (v173): alleen het pijltje vóór de kop klapt in of uit; een klik op de tekst zet daar de cursor
@@ -10775,28 +10931,20 @@ WIB.kern.document = (function () {
     }
   });
 
-  // Springen vanuit de index: ingeklapte bovenliggende secties eerst openen.
+  // Springen naar een kop (kruimelpad, interne link): ingeklapte bovenliggende secties eerst openen.
   function openPadNaar(id) {
     const el = id && document.getElementById(id);
     if (!el) return;
-    if (id === 'inhoud') {
-      const d = inhoud.querySelector('details');
-      if (d) d.open = true;
-      return;
-    }
     let sec = el.closest('.sectie');
     while (sec) { zetSectie(sec, false); sec = sec.parentNode.closest('.sectie'); }
   }
-  // Interne sprongen zelf afhandelen in plaats van via de browser: zo wordt altijd rekening gehouden
-  // met de (soms twee regels hoge) balk bovenaan, ongeacht browser of CSS-ondersteuning.
+  // Interne sprongen zelf afhandelen in plaats van via de browser: zo wordt altijd rekening gehouden met de (soms twee
+  // regels hoge) balk bovenaan en, sinds v378, met de werkbalk, het kruimelpad en de opzetregel van Document eronder
+  // (tot v377 alleen met de balk, zodat de kop achter de werkbalk verdween). De kop staat daarna direct onder die balken.
   function springNaar(el) {
-    const balk = document.querySelector('.balk');
-    const top = el.id === 'inhoud'
-      ? 0
-      : el.getBoundingClientRect().top + window.scrollY - balk.offsetHeight - 16;
-    window.scrollTo(0, Math.max(0, top));
-    if (el.id === 'inhoud') { const s = el.querySelector('summary'); if (s) s.focus({ preventScroll: true }); }
-    else el.focus({ preventScroll: true });
+    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - bovenrand() - 8));
+    el.focus({ preventScroll: true });
+    kruimelBij();
     if (el.classList.contains('urgent')) {
       el.classList.remove('flits'); void el.offsetWidth; el.classList.add('flits');
     }
@@ -10814,13 +10962,8 @@ WIB.kern.document = (function () {
   });
   window.addEventListener('hashchange', function () { openPadNaar(decodeURIComponent(location.hash.slice(1))); });
 
-  /* ---------- Hulpjes voor koppen en index ---------- */
+  /* ---------- Hulpjes voor koppen ---------- */
   function kopVan(sec) { return sec.querySelector(':scope > .kop-inklap'); }
-  function inKop(kop, el) { kop.insertBefore(el, kop.querySelector(':scope > .terug')); }
-  function indexItem(id) {
-    const a = inhoud.querySelector('a[href="#' + CSS.escape(id) + '"]');
-    return a ? a.parentNode : null;
-  }
   function openVoorouders(el) {
     let sec = el.closest('.sectie');
     if (sec && el.closest('.kop-inklap')) sec = sec.parentNode.closest('.sectie'); // treffer in de kop zelf
@@ -10846,9 +10989,9 @@ WIB.kern.document = (function () {
 
   function pasFilterToe() {
     doc.querySelectorAll('.u-toon').forEach(function (el) { el.classList.remove('u-toon'); });
-    inhoud.querySelectorAll('.u-toon').forEach(function (el) { el.classList.remove('u-toon'); });
+    kruimelLijst.querySelectorAll('.u-toon').forEach(function (el) { el.classList.remove('u-toon'); });
     doc.classList.toggle('filter-urgent', filterUrgent);
-    inhoud.classList.toggle('filter-urgent', filterUrgent);
+    kruimelLijst.classList.toggle('filter-urgent', filterUrgent);   // v378: de koppenlijst toont dan alleen koppen met urgente items
     filterMelding.hidden = true;
     if (!filterUrgent) return;
     let aantal = 0;
@@ -10862,7 +11005,7 @@ WIB.kern.document = (function () {
         el.classList.add('u-toon');
         if (el.classList.contains('sectie')) {
           zetSectie(el, false); // sectie open, anders blijft het item onzichtbaar
-          const li2 = indexItem(kopVan(el).id);
+          const li2 = kruimelItem(kopVan(el).id);
           if (li2) li2.classList.add('u-toon');
         }
         el = el.parentNode;
@@ -10954,14 +11097,14 @@ WIB.kern.document = (function () {
   }
   // v215: ook tijdens het bewerken (na elke doorgezette wijziging); daarom eerst de oude getallen weg
   function toonVoortgang() {
-    inhoud.querySelectorAll('.voortgang').forEach(function (v) { v.remove(); });
+    kruimelLijst.querySelectorAll('.voortgang').forEach(function (v) { v.remove(); });
     doc.querySelectorAll('.sectie').forEach(function (sec) {
       const vakjes = sec.querySelectorAll('.sectie-inhoud input[type="checkbox"]');
       if (!vakjes.length) return;
       const klaar = Array.prototype.filter.call(vakjes, function (v) { return v.checked; }).length;
-      const kop = kopVan(sec);   // alleen in de index; bij de kop zelf staat hij sinds v177 niet meer
+      const kop = kopVan(sec);   // alleen in de koppenlijst (tot v377 de index); bij de kop zelf staat hij sinds v177 niet meer
       if (!kop) return;   // v185: tijdens bewerken kan een kop zijn samengevoegd met de tekst erboven
-      const li = indexItem(kop.id);
+      const li = kruimelItem(kop.id);
       if (li) li.appendChild(maakVoortgang(klaar, vakjes.length));
     });
   }
@@ -10997,14 +11140,14 @@ WIB.kern.document = (function () {
     gewijzigd.forEach(function (sec) {
       sec.classList.add('gewijzigd');
       const kop = kopVan(sec);
-      inKop(kop, maakPunt(false));
-      const li = indexItem(kop.id);
+      kop.appendChild(maakPunt(false));
+      const li = kruimelItem(kop.id);
       if (li) li.appendChild(maakPunt(false));
       let ouder = sec.parentNode.closest('.sectie');
       while (ouder) {
         if (!ouder.classList.contains('gewijzigd') && !ouder.classList.contains('bevat-wijziging')) {
           ouder.classList.add('bevat-wijziging');
-          inKop(kopVan(ouder), maakPunt(true));
+          kopVan(ouder).appendChild(maakPunt(true));
         }
         ouder = ouder.parentNode.closest('.sectie');
       }
@@ -11031,7 +11174,7 @@ WIB.kern.document = (function () {
   const zoekveld = document.getElementById('zoek');
   const zoekteller = document.getElementById('zoekteller');
   let treffers = [], huidigeTreffer = -1, zoekTimer = null, zoekNodig = false;
-  const NIET_DOORZOEKEN = '.terug, .wijzigpunt, .trefferaantal, .wd-badge';
+  const NIET_DOORZOEKEN = '.wijzigpunt, .trefferaantal, .wd-badge';
 
   function wisTreffers() {
     doc.querySelectorAll('.trefferaantal').forEach(function (n) { n.remove(); });
@@ -11091,7 +11234,7 @@ WIB.kern.document = (function () {
       t.textContent = n;
       t.title = n + (n === 1 ? ' treffer' : ' treffers') + ' in deze ingeklapte sectie';
       t.setAttribute('contenteditable', 'false');
-      inKop(kopVan(sec), t);
+      kopVan(sec).appendChild(t);
     });
     docEd.stil();   // geen bewerking (v173)
     if (treffers.length && springen) gaNaarTreffer(0);
@@ -11104,7 +11247,7 @@ WIB.kern.document = (function () {
     const m = treffers[huidigeTreffer];
     m.classList.add('actief');
     openVoorouders(m);
-    const balkH = document.querySelector('.balk').offsetHeight;
+    const balkH = bovenrand();   // v378: met de werkbalk en het kruimelpad van Document
     const r = m.getBoundingClientRect();
     if (r.top < balkH + 20 || r.bottom > window.innerHeight - 20) {
       window.scrollTo(0, Math.max(0, r.top + window.scrollY - balkH - (window.innerHeight - balkH) / 3));
@@ -11283,7 +11426,7 @@ WIB.kern.document = (function () {
     if (actief >= 0) {
       doelKop = koppen[Math.min(koppen.length - 1, Math.max(0, actief + richting))];
     } else {
-      const grens = document.querySelector('.balk').offsetHeight + 20;
+      const grens = bovenrand() + 20;   // v378: onder de balken bovenaan Document (was: alleen de balk)
       if (richting > 0) {
         doelKop = koppen.find(function (k) { return k.getBoundingClientRect().top > grens + 1; });
       } else {
@@ -11292,12 +11435,6 @@ WIB.kern.document = (function () {
       }
     }
     if (doelKop) springNaar(doelKop);
-  }
-  function wisselIndex() {
-    const d = inhoud.querySelector('details');
-    if (!d) return;
-    d.open = !d.open;
-    if (d.open) springNaar(inhoud);
   }
 
   // cijfers volgen de volgorde van de tabbladen in de balk
@@ -11355,7 +11492,7 @@ WIB.kern.document = (function () {
       'k': function () { volgendeKop(-1); },
       '[': function () { zetAlles(true); },
       ']': function () { zetAlles(false); },
-      'i': wisselIndex,
+      'i': wisselKruimels,   // v378: de koppenlijst van het kruimelpad (tot v377: de index)
       'w': volgendeWijziging,
       'e': function () { const k = opNavKop ? navKop : document.activeElement; navKop = null; openBewerkenBij(k && k.classList && k.classList.contains('kop-inklap') ? k.id : null); }
     }[toets];
@@ -11387,7 +11524,8 @@ WIB.kern.document = (function () {
   // welke vlakken zichtbaar zijn, hangt af van het tabblad en van of er al een bestand is
   function pasVlakkenAan() {
     const isDoc = tabActief === 'document', isWd = isWdTab(tabActief), geladen = heeftBron();
-    [inhoud, urgentblok, doc, colofon, filterMelding].forEach(function (el) { el.classList.toggle('tab-verborgen', !isDoc); });
+    [urgentblok, doc, colofon, filterMelding].forEach(function (el) { el.classList.toggle('tab-verborgen', !isDoc); });
+    if (!isDoc) sluitKruimels(false); else kruimelBij();
     leeg.classList.toggle('tab-verborgen', !((isDoc || isWd) && !geladen));
     docBoven.hidden = !(isDoc && geladen);
     wdVlak.hidden = !(isWd && geladen);
@@ -13574,24 +13712,22 @@ WIB.kern.document = (function () {
   });
   window.addEventListener('resize', function () { if (tabActief === 'mindmap' && mmTransform) mmPassend(); bwAnkers = null; });
 
-  // behoud = true bij automatisch verversen: in-/uitgeklapte secties, index en scrollpositie blijven staan.
+  // behoud = true bij automatisch verversen: in-/uitgeklapte secties en scrollpositie blijven staan.
   // Document (opnieuw) opbouwen uit een tekst. Sinds v173 los van toon(), zodat ook een niet-opgeslagen concept kan
   // worden getekend (ongedaan maken) zonder dat de rest van de pagina denkt dat het bestand is veranderd.
   function tekenDocument(tekst, behoud) {
     docEd.los();
-    let staat = null, scroll = 0, indexOpen = false;
+    let staat = null, scroll = 0;
     if (behoud) {
       staat = {};
       doc.querySelectorAll('.sectie > .kop-inklap').forEach(function (k) {
         staat[k.id] = k.parentNode.classList.contains('ingeklapt');
       });
       scroll = window.scrollY;
-      const d = inhoud.querySelector('details');
-      if (d) indexOpen = d.open;
     }
     doc.innerHTML = markdownNaarHtml(tekst);
     taakAantal = laatsteTaakAantal();
-    bouwIndex();
+    bouwKruimels();
     maakInklapbaar();
     markeerWijzigingen(behoud);
     nummersMarkeren(doc);
@@ -13601,8 +13737,6 @@ WIB.kern.document = (function () {
         if (k.id in staat) zetSectie(k.parentNode, staat[k.id]);
       });
     }
-    const d2 = inhoud.querySelector('details');
-    if (d2) d2.open = indexOpen;
     toonVoortgang();
     bouwUrgent();
     pasFilterToe();
@@ -13703,9 +13837,9 @@ WIB.kern.document = (function () {
   // v260: een stuk van één regel met een link erin gaat ook als markdown van die regel mee, zodat de link het plakken overleeft
   const KLEMBORD_REGEL = 'text/x-wib-regel';
   // wat de pagina zelf in de tekst zet en dus niet te bewerken is (een link blijft aanklikbaar)
-  const EILANDEN = '.nr-label, .terug, .wijzigpunt, .trefferaantal, .wd-badge, input, a, img, .afbeelding-placeholder, .link-geblokkeerd';
-  // wat de pagina toevoegt en dat nooit in het bestand mag komen (werkdruklabels, "naar index", zoektreffers)
-  const TOEVOEGSEL = '.wd-badge, .wijzigpunt, .trefferaantal, .terug';
+  const EILANDEN = '.nr-label, .wijzigpunt, .trefferaantal, .wd-badge, input, a, img, .afbeelding-placeholder, .link-geblokkeerd';
+  // wat de pagina toevoegt en dat nooit in het bestand mag komen (werkdruklabels, wijzigpunt, zoektreffers)
+  const TOEVOEGSEL = '.wd-badge, .wijzigpunt, .trefferaantal';
   const BLOKKEN = 'p, li, h1, h2, h3, h4, h5, h6, pre, table, blockquote, ul, ol';
   const CURSORBLOK = 'h1, h2, h3, h4, h5, h6, p, li, pre, td, th';
   function lf(t) { return String(t || '').replace(/\r\n?/g, '\n'); }
@@ -14782,17 +14916,17 @@ WIB.kern.document = (function () {
       r.collapse(true); sel.removeAllRanges(); sel.addRange(r);
       return true;
     }
-    /* ---------- Een kop met "naar index" erachter (v239) ----------
-       "naar index" is niet te bewerken en staat aan het eind van de kop. De browser kan de cursor erachter zetten (pijl
-       rechts, End, een klik rechts van of onder de kop); wat je daar typt, kwam in de kop terecht, en bij een kop zonder
-       tekst eronder sprong de cursor naar de volgende kop. Daarom blijft de cursor vóór "naar index", en maakt Enter aan
-       het eind van de kop zelf een regel in de sectie van die kop (die dan openklapt). */
-    function terugVan(blok) { return blok ? blok.querySelector(':scope > .terug') : null; }
-    // v242: ook een werkdruklabel staat aan het eind van zijn regel en is niet te bewerken. End en Cmd+pijl rechts zetten de
-    // cursor erin; wat je dan typte, ging zonder melding verloren. Het eerste van de twee (het label staat vóór "naar index").
-    function staartVan(blok) { return blok ? blok.querySelector(':scope > .wd-badge, :scope > .terug') : null; }
-    // staat dit punt in of achter het werkdruklabel of "naar index" van dit blok?
-    function achterTerug(blok, n, offset) {
+    /* ---------- Een kop in Document (v239) ----------
+       Tot v377 stond aan het eind van elke kop in Document "naar index" (niet te bewerken). Daarvoor kwam in v239: End en een
+       klik onder de kop houden de cursor in de kop, pijl rechts aan het eind van de koptekst gaat naar het volgende zichtbare
+       blok, en Enter aan het eind van de kop maakt een regel in de sectie van die kop (die dan openklapt). Dat blijft zo voor
+       elke kop in Document (o.koppenInSecties); in het notitievenster doet de browser het zelf. */
+    function kopInSectie(blok) { return !!(o.koppenInSecties && blok && /^H[1-6]$/.test(blok.tagName)); }
+    // v242: een werkdruklabel staat aan het eind van zijn regel en is niet te bewerken. End en Cmd+pijl rechts zetten de
+    // cursor erin; wat je dan typte, ging zonder melding verloren.
+    function staartVan(blok) { return blok ? blok.querySelector(':scope > .wd-badge') : null; }
+    // staat dit punt in of achter het werkdruklabel van dit blok?
+    function achterStaart(blok, n, offset) {
       const staart = staartVan(blok);
       if (!staart) return false;
       const r = document.createRange(); r.setStart(n, offset); r.collapse(true);
@@ -14806,11 +14940,11 @@ WIB.kern.document = (function () {
       return r;
     }
     function zetCursor(r) { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); }
-    function cursorVoorTerug() {
+    function cursorVoorStaart() {
       const sel = window.getSelection();
       if (!aan || !sel || !sel.rangeCount || !sel.isCollapsed || !el.contains(sel.anchorNode)) return;
       const blok = blokBij(sel.anchorNode);
-      if (blok && achterTerug(blok, sel.anchorNode, sel.anchorOffset)) zetCursor(eindVanTekst(blok));
+      if (blok && achterStaart(blok, sel.anchorNode, sel.anchorOffset)) zetCursor(eindVanTekst(blok));
     }
     // staat er in dit blok nog tekst achter de cursor?
     function tekstNaCursor(blok) {
@@ -14829,13 +14963,13 @@ WIB.kern.document = (function () {
     // End blijft in de kop; pijl rechts aan het eind van de koptekst gaat naar het volgende zichtbare blok
     function kopToets(e) {
       const sel = window.getSelection(), kop = sel && sel.rangeCount ? blokBij(sel.focusNode) : null;
-      if (!kop || !el.contains(kop) || !staartVan(kop)) return;
+      if (!kop || !el.contains(kop) || !(staartVan(kop) || kopInSectie(kop))) return;
       if (e.key === 'End') {
         // de browser eerst laten bewegen (een kop van meer regels), daarna terug als de cursor de kop uit is
         setTimeout(function () {
           const s = window.getSelection();
           if (!aan || !s.rangeCount || !el.contains(s.focusNode) || !el.contains(kop)) return;
-          if (blokBij(s.focusNode) === kop && !achterTerug(kop, s.focusNode, s.focusOffset)) return;
+          if (blokBij(s.focusNode) === kop && !achterStaart(kop, s.focusNode, s.focusOffset)) return;
           const r = eindVanTekst(kop);
           if (e.shiftKey) s.extend(r.startContainer, r.startOffset); else zetCursor(r);
         }, 0);
@@ -14894,7 +15028,7 @@ WIB.kern.document = (function () {
     // een klik in de ruimte onder een kop, dichter bij die kop dan bij het blok eronder: de cursor komt in die kop
     function naMuis() {
       if (!aan) return;
-      cursorVoorTerug();
+      cursorVoorStaart();
       uitLabel();   // v271: niet in het codelabel
       const sel = window.getSelection(), doel = muisDoel;
       if (!sel || !sel.rangeCount || !sel.isCollapsed || !doel || !el.contains(doel) || doel.closest(CURSORBLOK)) return;
@@ -14903,17 +15037,17 @@ WIB.kern.document = (function () {
       const boven = hier.getBoundingClientRect().top;
       if (boven <= muisY) return;
       const vorige = zichtbaarBlok(hier, -1);
-      if (!vorige || !terugVan(vorige)) return;
+      if (!vorige || !kopInSectie(vorige)) return;
       const onder = vorige.getBoundingClientRect().bottom;
       if (onder > muisY || muisY - onder > boven - muisY) return;
       zetCursor(eindVanTekst(vorige));
     }
-    // Enter aan het eind van een kop: een lege regel in de sectie van die kop; "naar index" blijft in de kop
+    // Enter aan het eind van een kop: een lege regel in de sectie van die kop
     function enterNaKop(e) {
       const sel = window.getSelection();
       if (!sel || !sel.rangeCount || !sel.isCollapsed) return false;
       const kop = blokBij(sel.anchorNode);
-      if (!kop || !el.contains(kop) || !/^H[1-6]$/.test(kop.tagName) || !terugVan(kop) || !heeftTekst(kop) || tekstNaCursor(kop)) return false;
+      if (!kop || !el.contains(kop) || !kopInSectie(kop) || !heeftTekst(kop) || tekstNaCursor(kop)) return false;
       e.preventDefault();
       const p = document.createElement('p'); p.appendChild(document.createElement('br'));
       const vlak = kop.nextElementSibling && kop.nextElementSibling.classList.contains('sectie-inhoud') ? kop.nextElementSibling : null;
@@ -14954,7 +15088,7 @@ WIB.kern.document = (function () {
       if (e.inputType === 'historyRedo') { e.preventDefault(); vooruit(); return; }
       if (o.voorInvoer) o.voorInvoer();
       samenEind = null; lijstNaad = null; urgentEind = false;
-      cursorVoorTerug();   // nooit typen achter "naar index" (v239)
+      cursorVoorStaart();   // nooit typen in of achter het werkdruklabel (v239, v242)
       cursorNaVak();       // en nooit vóór het vakje van een taak (v264)
       uitLabel();          // en nooit in of vóór het codelabel (v271)
       // v271: Enter met de cursor direct na het codelabel: de lege regel komt erboven en de code blijft bij haar tekst
@@ -15577,7 +15711,7 @@ WIB.kern.document = (function () {
       const sel = window.getSelection();
       if (!aan || !sel || !sel.rangeCount || !el.contains(sel.anchorNode)) return;
       if (o.bijCursor) { const b = cursorBlok(); o.bijCursor(!b ? '' : /^H[1-6]$/.test(b.tagName) ? b.tagName.charAt(1) : b.tagName === 'P' ? 'p' : ''); }
-      if (!muis) cursorVoorTerug();
+      if (!muis) cursorVoorStaart();
       if (!muis) uitLabel();   // v271: niet in het codelabel (Home, Shift+Home, pijl omhoog en omlaag)
       if (!muis && (!o.actief || o.actief())) naSelectie();
     });
@@ -15654,15 +15788,16 @@ WIB.kern.document = (function () {
       if (lf(docEd.basis()) !== bwTekst.value) docEd.teken(bwTekst.value);
     },
     toonBlok: openSectiesRond,
+    koppenInSecties: true,   // v378: Enter, End, pijl rechts en een klik onder een kop zoals in v239 (toen via "naar index")
     scrollNaar: function (blok) {
       const rect = blok.getBoundingClientRect(), boven = document.querySelector('.balk').offsetHeight + docBoven.offsetHeight;
       if (rect.top < boven || rect.bottom > window.innerHeight) window.scrollTo(0, Math.max(0, rect.top + window.scrollY - boven - 80));
     },
     naarEind: false,
     status: docStatusBij,
-    // v176: de index volgt gewijzigde, nieuwe en verwijderde koppen. Een fout in de index (bijvoorbeeld een kop die met
-    // de tekst erboven is samengevoegd) mag de tekst nooit tegenhouden (v185).
-    naFlush: function () { try { indexBij(); } catch (e) { console.warn('Index bijwerken mislukt', e); } planLabels(); },
+    // v176: de index (sinds v378 het kruimelpad) volgt gewijzigde, nieuwe en verwijderde koppen. Een fout daarin (bijvoorbeeld
+    // een kop die met de tekst erboven is samengevoegd) mag de tekst nooit tegenhouden (v185).
+    naFlush: function () { try { indexBij(); } catch (e) { console.warn('Kruimelpad bijwerken mislukt', e); } planLabels(); },
     labelsNu: labelsNu,
     voorInvoer: function () { if (treffers.length) { zoekveld.value = ''; wisTreffers(); toonTeller(); } },   // zoekmarkeringen eerst weg
     toets: function (e) {
@@ -15697,30 +15832,20 @@ WIB.kern.document = (function () {
     docVooruitKnop.disabled = !docEd.kanVooruit();
     document.getElementById('doc-weg').hidden = !(docEd.gewijzigd() || editorVuil());
   }
-  // De tekst van een kop zonder wat de pagina erbij zet ("naar index", werkdruklabels)
+  // De tekst van een kop zonder wat de pagina erbij zet (werkdruklabels, wijzigpunt, trefferaantal)
   function kopTekst(kop) {
     const k = kop.cloneNode(true);
     k.querySelectorAll(TOEVOEGSEL).forEach(function (x) { x.remove(); });
     return k.textContent.replace(/\s+/g, ' ').trim();
   }
-  // De index bijwerken terwijl je typt: alleen de teksten als de koppen dezelfde zijn, anders opnieuw opbouwen
+  // Het kruimelpad bijwerken terwijl je typt (tot v377 de index): alleen de teksten als de koppen dezelfde zijn, anders opnieuw opbouwen
   function indexBij() {
-    const koppen = Array.prototype.slice.call(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'));
-    const items = Array.prototype.slice.call(inhoud.querySelectorAll('ol > li'));
-    const zelfde = koppen.length === items.length && koppen.every(function (k, i) { return items[i].getAttribute('data-niveau') === k.tagName.charAt(1); });
-    if (zelfde) {
-      koppen.forEach(function (k, i) {
-        const t = kopTekst(k), a = items[i].querySelector('a');
-        if (a && a.textContent !== t) { a.textContent = t; k.setAttribute('data-titel', t); }
-      });
+    if (kruimelTitelsBij()) {
       toonVoortgang();   // v215: een nieuw getypte taak of een vinkje in niet-opgeslagen tekst telt meteen mee
       return;
     }
-    const d = inhoud.querySelector('details'), open = !!(d && d.open);
-    bouwIndex();
-    const d2 = inhoud.querySelector('details');
-    if (d2) d2.open = open;
-    toonVoortgang();   // de voortgang (3/5) in de index
+    bouwKruimels();
+    toonVoortgang();   // de voortgang (3/5) in de koppenlijst
     docEd.stil();
   }
 
@@ -16300,7 +16425,7 @@ WIB.kern.document = (function () {
         b.type = 'button'; b.className = 'nr-label'; b.textContent = m[2];
         b.setAttribute('data-nr', sleutel); b.setAttribute('data-act', 'open-notitie');
         const titel = (li.cloneNode(true));
-        titel.querySelectorAll('ul, ol, .wd-badge, .terug, .wijzigpunt, input').forEach(function (x) { x.remove(); });
+        titel.querySelectorAll('ul, ol, .wd-badge, .wijzigpunt, input').forEach(function (x) { x.remove(); });
         // v275: de titel van nieuwe notities is de naam van de taak (niet de hele regel met frequentie en uren); een kop houdt zijn tekst
         b.setAttribute('data-titel', notitieTitel(titel.textContent, m[2], li.tagName !== 'LI'));
         if (window.WIB.notities && WIB.notities.heeft(sleutel)) b.classList.add('gevuld');
@@ -16431,8 +16556,9 @@ WIB.kern.document = (function () {
     if (filterUrgent && !doel.classList.contains('u-toon')) filterKnop.click();
     openVoorouders(doel);
     if (doel.classList.contains('kop-inklap') && doel.parentNode.classList.contains('ingeklapt')) zetSectie(doel.parentNode, false);
-    const balkH = document.querySelector('.balk').offsetHeight;
-    window.scrollTo(0, Math.max(0, doel.getBoundingClientRect().top + window.scrollY - balkH - 80));
+    // v378: onder de balken bovenaan Document (tot v377: 80 px onder de balk, soms nog achter de werkbalk)
+    window.scrollTo(0, Math.max(0, doel.getBoundingClientRect().top + window.scrollY - bovenrand() - 24));
+    kruimelBij();
     doel.classList.remove('wd-flits'); void doel.offsetWidth; doel.classList.add('wd-flits');
   }
   // De niet-opgeslagen wijzigingen weggooien (Bewerken en, sinds v173, Document): terug naar de tekst van het bestand
@@ -21007,9 +21133,9 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
       for (const regel in spoor.regels) {
         const el = blokOp(regel - 1);
         if (!el) continue;
-        // de tekst van het blok zelf: zonder subpunten, het vakje en wat de pagina toevoegt (labels, "naar index")
+        // de tekst van het blok zelf: zonder subpunten, het vakje en wat de pagina toevoegt (labels, wijzigpunt, zoektreffers)
         const knopen = [];
-        (function loop(n) { n.childNodes.forEach(k => { if (k.nodeType === 3) knopen.push(k); else if (k.nodeType === 1 && !k.matches('ul, ol, input, .wd-badge, .wijzigpunt, .trefferaantal, .terug')) loop(k); }); })(el);
+        (function loop(n) { n.childNodes.forEach(k => { if (k.nodeType === 3) knopen.push(k); else if (k.nodeType === 1 && !k.matches('ul, ol, input, .wd-badge, .wijzigpunt, .trefferaantal')) loop(k); }); })(el);
         const punt = (plek, eind) => {   // teken → tekstknoop en plek daarin (eind: het stuk eindigt hier)
           let n = 0;
           for (const k of knopen) { const l = k.nodeValue.length; if (plek < n + l || (eind && plek === n + l)) return [k, plek - n]; n += l; }
@@ -21066,8 +21192,7 @@ const SAMPLE_MD = "# Mijn werktaken\n\nOpzet per regel: taak - frequentie - uur 
     b.setAttribute('contenteditable', 'false');
     b.innerHTML = html;
     const nest = el.matches('li') ? el.querySelector(':scope > ul, :scope > ol') : null;
-    const terug = el.querySelector(':scope > .terug');
-    let voor = nest || terug || null;
+    let voor = nest || null;
     // v250: eindigt de tekst op een <br> (een leeg punt, of de laatste regel na plakken), dan komt het label vóór die <br>.
     // Erachter stond het op een eigen regel: het punt werd een regel hoger zodra het label verscheen, de tekst eronder
     // versprong, en pijl omlaag sprong naar het eind van het document.
